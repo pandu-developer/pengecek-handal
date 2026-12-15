@@ -6,7 +6,7 @@ import type { AnalysisResult } from "@/lib/types";
 const PLAT_TONES = {
   "Siap Terbit": {
     bg: "bg-hijau-lampu text-lembar",
-    muted: "text-lembar/85",
+    muted: "text-lembar/95",
     border: "border-lembar/25",
     btn: "bg-lembar text-hijau-lampu hover:bg-lembar/90",
     hint: "Artikel sudah memenuhi seluruh poin wajib dan siap diunggah.",
@@ -20,7 +20,7 @@ const PLAT_TONES = {
   },
   "Belum Memenuhi": {
     bg: "bg-merah-rm text-lembar",
-    muted: "text-lembar/85",
+    muted: "text-lembar/95",
     border: "border-lembar/25",
     btn: "bg-lembar text-merah-rm hover:bg-lembar/90",
     hint: "Banyak poin wajib belum terpenuhi. Perbaiki dulu sebelum lanjut.",
@@ -57,12 +57,14 @@ export default function ScoreCard({
     }
 
     const target = result.score;
+    const delay = 480;
     const duration = 360;
     const start = performance.now();
     let raf = 0;
+    setDisplayScore(0);
 
     function step(now: number) {
-      const t = Math.min(1, (now - start) / duration);
+      const t = Math.min(1, Math.max(0, (now - start - delay) / duration));
       setDisplayScore(Math.round(target * t));
       if (t < 1) {
         raf = requestAnimationFrame(step);

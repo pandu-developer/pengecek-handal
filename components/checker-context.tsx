@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import type { AnalysisResult, RuleLocation } from "@/lib/types";
 
 export type PanelTab = "naskah" | "data";
@@ -33,6 +33,9 @@ interface CheckerState {
   /** Pesan galat input yang ditampilkan di atas tabel inspeksi. */
   inputError: string | null;
   setInputError: (message: string | null) => void;
+  /** Menjalankan pemeriksaan ulang yang sama dengan tombol di panel kiri. */
+  periksaUlang: () => void;
+  daftarkanPeriksaUlang: (fn: (() => void) | null) => void;
 }
 
 const CheckerContext = createContext<CheckerState | null>(null);
@@ -46,6 +49,15 @@ export function CheckerProvider({ children }: { children: ReactNode }) {
   const [modeNaskah, setModeNaskah] = useState<NaskahMode>("tulis");
   const [sorot, setSorot] = useState<SorotNaskah | null>(null);
   const [inputError, setInputError] = useState<string | null>(null);
+  const periksaUlangRef = useRef<(() => void) | null>(null);
+
+  const daftarkanPeriksaUlang = useCallback((fn: (() => void) | null) => {
+    periksaUlangRef.current = fn;
+  }, []);
+
+  const periksaUlang = useCallback(() => {
+    periksaUlangRef.current?.();
+  }, []);
 
   const setResult = useCallback((next: AnalysisResult | null) => {
     setResultState(next);
@@ -88,6 +100,8 @@ export function CheckerProvider({ children }: { children: ReactNode }) {
         lihatDiNaskah,
         inputError,
         setInputError,
+        periksaUlang,
+        daftarkanPeriksaUlang,
       }}
     >
       {children}

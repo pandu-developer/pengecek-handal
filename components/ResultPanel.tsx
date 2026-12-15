@@ -8,15 +8,18 @@ import LampStrip from "./LampStrip";
 import ScoreCard from "./ScoreCard";
 import StructurePreview from "./StructurePreview";
 import { useChecker } from "./checker-context";
-import type { AnalysisResult } from "@/lib/types";
+import type { AnalysisResult, RuleResult } from "@/lib/types";
+
+function rulePerluDiperbaiki(rule: RuleResult, manualChecked: boolean): boolean {
+  return (
+    rule.status === "fail" ||
+    rule.status === "warn" ||
+    (rule.status === "info" && !manualChecked)
+  );
+}
 
 function perluDiperbaiki(result: AnalysisResult, manualChecked: boolean): boolean {
-  return result.rules.some(
-    (rule) =>
-      rule.status === "fail" ||
-      rule.status === "warn" ||
-      (rule.status === "info" && !manualChecked),
-  );
+  return result.rules.some((rule) => rulePerluDiperbaiki(rule, manualChecked));
 }
 
 export default function ResultPanel({ result }: { result: AnalysisResult | null }) {
@@ -28,6 +31,7 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
     usang,
     lihatDiNaskah,
     inputError,
+    periksaUlang,
   } = useChecker();
   const [filter, setFilter] = useState<InspectionFilter>("semua");
   const [baru, setBaru] = useState(false);
@@ -38,11 +42,16 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
   const kunci = result?.checkedAt ?? null;
   if (kunci !== terakhir) {
     setTerakhir(kunci);
+    const manualAwal = result?.inputs.featuredImageConfirmed ?? false;
     setFilter(
-      result && perluDiperbaiki(result, result.inputs.featuredImageConfirmed)
-        ? "perlu"
-        : "semua",
+      result && perluDiperbaiki(result, manualAwal) ? "perlu" : "semua",
     );
+    if (result) {
+      const awal =
+        result.rules.find((rule) => rulePerluDiperbaiki(rule, manualAwal)) ??
+        result.rules[0];
+      setSelectedId(awal?.id ?? null);
+    }
     setBaru(Boolean(result));
   }
 
@@ -70,15 +79,23 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 border-b border-garis bg-lembar">
-        <ScoreCard result={result} usang={usang} />
+        <ScoreCard result={result} usang={usang} onReanalyze={periksaUlang} />
       {result && (
         <>
           <LampStrip
             rules={result.rules}
             selectedNo={selected?.no ?? null}
+            animate={baru}
             onSelect={(no) => {
               const found = result.rules.find((r) => r.no === no);
-              if (found) setSelectedId(found.id);
+              if (!found) return;
+              setSelectedId(found.id);
+              if (
+                filter === "perlu" &&
+                !rulePerluDiperbaiki(found, featuredImageConfirmed)
+              ) {
+                setFilter("semua");
+              }
             }}
           />
           <CountLegend rules={result.rules} />
@@ -95,7 +112,7 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(340px,1fr)_minmax(300px,0.8fr)] lg:grid-rows-[minmax(0,1fr)]">
         <div
           ref={tabelRef}
-          className="min-h-0 bg-lembar lg:overflow-auto lg:border-r lg:border-garis"
+          className="min-h-0 bg-lembar lg:overflow-auto lg:border-r lg:border-garis lg:[contain:paint]"
         >
           {inputError && (
             <p
@@ -120,7 +137,7 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
         <div
           ref={detailRef}
           tabIndex={-1}
-          className="min-h-0 bg-lembar outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-baja lg:overflow-auto"
+          className="min-h-0 bg-lembar outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-baja lg:overflow-auto lg:[contain:paint]"
         >
           {result ? (
             selected ? (

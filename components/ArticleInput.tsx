@@ -41,6 +41,7 @@ export default function ArticleInput({
     setSelectedId,
     sorot,
     setInputError,
+    daftarkanPeriksaUlang,
   } = useChecker();
   const [empty, setEmpty] = useState(true);
   const [tags, setTags] = useState("");
@@ -245,6 +246,11 @@ export default function ArticleInput({
     }
   }
 
+  useEffect(() => {
+    daftarkanPeriksaUlang(handleAnalyze);
+    return () => daftarkanPeriksaUlang(null);
+  });
+
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-lembar">
       <div
@@ -389,12 +395,12 @@ export default function ArticleInput({
         >
           Bersihkan
         </button>
-        <label className="ml-auto flex items-center gap-2 text-12 text-baja-sedang">
-          <span>Contoh</span>
+        <label className="ml-auto flex min-w-0 max-w-full items-center gap-2 text-12 text-baja-sedang">
+          <span className="shrink-0">Contoh</span>
           <select
             value={fixtureSlug}
             onChange={(event) => handleLoadFixture(event.target.value)}
-            className="h-9 rounded-kontrol border border-garis bg-lembar px-2 text-13 text-baja"
+            className="h-9 min-w-0 rounded-kontrol border border-garis bg-lembar px-2 text-13 text-baja"
             aria-label="Muat artikel contoh"
           >
             <option value="">Pilih artikel…</option>
