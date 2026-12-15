@@ -136,6 +136,20 @@ body {
   animation: lampu-nyala 120ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
+/* Kilatan satu kali saat "Lihat di naskah" menggulir ke lokasi temuan */
+@keyframes kilat-sorot {
+  from {
+    background-color: rgb(242 183 5 / 0.25);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.kilat-sorot {
+  animation: kilat-sorot 600ms ease-out 1;
+}
+
 /* Hormati preferensi gerak minimal */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -9,7 +9,7 @@
 | ui-01 | Fondasi desain (font, token, lampu, gauge) | ✅ | 2026-12-15 | (commit ini) |
 | ui-02 | Kerangka layout satu layar | ✅ | 2026-12-15 | (commit ini) |
 | ui-03 | Tabel inspeksi dan panel detail | ✅ | 2026-12-15 | (commit ini) |
-| ui-04 | Naskah bertanda dan panel Data | ⬜ | | |
+| ui-04 | Naskah bertanda dan panel Data | ✅ | 2026-12-15 | (commit ini) |
 | ui-05 | Header, dialog acuan, halaman validasi | ⬜ | | |
 | ui-06 | Responsif, cetak, QA akhir | ⬜ | | |
 
@@ -136,3 +136,9 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - **State:** `featuredImageConfirmed` diangkat ke `CheckerProvider` agar tab Data dan panel detail memakai centang yang sama. `ScoreCard` menerima prop `usang?` (belum diaktifkan; disambungkan di UI-04). "Lihat di naskah" masih `console.debug` sampai `NaskahView` dibuat di UI-04.
 - **Verifikasi:** `npm run build` sukses (`/`, `/validasi`, `/gaya`); `npm run verify` identik baseline (96/100 kedua fixture, uji negatif 67/100); `/` dan `/validasi` HTTP 200 via `next start`. Tidak ada browser/tangkapan layar.
 - **Uji manual yang disarankan:** buka `/`, pilih Contoh → hand-sprayer, klik Periksa artikel; cek vonis + filter bawaan; pilih S10 lalu S12; coba panah, Home/End, Enter; centang "Sudah saya periksa"; ganti ke "Semua (13)"; klik "Lihat di naskah" dan cek `console.debug`; pastikan gauge S01, S04, S09, S10, S11 tampil dengan nilai benar.
+
+## Catatan ui-04 (Naskah Bertanda dan Panel Data)
+- **NaskahView (`components/NaskahView.tsx`):** menampilkan artikel hasil bacaan parser (Source Serif 4) dengan tanda tepi kiri dan catatan margin singkat per temuan, `data-lokasi`, serta gulir + kilatan sorot saat "Lihat di naskah" diklik dari panel detail.
+- **Pembersih HTML (`lib/sanitize.ts`):** `sanitizeNaskahHtml` dan `safeUrl` membatasi tag aman dan membersihkan atribut berbahaya (`on*`, `style`, `javascript:` pada `href`).
+- **Mode Tulis/Periksa (`components/ArticleInput.tsx`) & `DataPanel` (`components/DataPanel.tsx`):** tab Naskah otomatis ke mode Periksa setelah analisis dengan tombol "Ubah naskah", `Ctrl/Cmd + Enter` untuk memeriksa, status `usang` ("Periksa ulang") saat naskah/data berubah, dan isi tab Data dipisah ke `DataPanel.tsx`.
+- **Verifikasi:** `npm run build` sukses (6 rute: `/`, `/_not-found`, `/gaya`, `/validasi`) dan `npm run verify` lulus dengan skor 96/100 "Siap Terbit" untuk kedua fixture (uji negatif 67/100), identik baseline.

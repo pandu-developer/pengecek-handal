@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import DataPanel from "./DataPanel";
+import NaskahView from "./NaskahView";
 import { STANDARD } from "@/lib/config";
 import { FIXTURES } from "@/lib/fixtures";
 import { parseArticle, sanitizePastedHtml } from "@/lib/parse";
@@ -19,25 +21,36 @@ const CATEGORY_OPTIONS = [
 const CUSTOM_CATEGORY_KEY = "pengecek:kategori-tambahan";
 const MAX_CATEGORY_LENGTH = 40;
 
-type Tab = "naskah" | "data";
-
 export default function ArticleInput({
   onResult,
 }: {
   onResult: (result: AnalysisResult) => void;
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
-  const { featuredImageConfirmed, setFeaturedImageConfirmed } = useChecker();
-  const [tab, setTab] = useState<Tab>("naskah");
+  const {
+    result,
+    usang,
+    tandaiUsang,
+    featuredImageConfirmed,
+    setFeaturedImageConfirmed,
+    tab,
+    setTab,
+    modeNaskah,
+    setModeNaskah,
+    selectedId,
+    setSelectedId,
+    sorot,
+    setInputError,
+  } = useChecker();
   const [empty, setEmpty] = useState(true);
   const [tags, setTags] = useState("");
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const [uploads, setUploads] = useState<UploadedImage[]>([]);
-  const [error, setError] = useState<string | null>(null);
   const [fixtureSlug, setFixtureSlug] = useState("");
   const [customCategories, setCustomCategories] = useState<string[]>([]);
   const [newCategory, setNewCategory] = useState("");
   const [categoryError, setCategoryError] = useState<string | null>(null);
+  const [fokusEditor, setFokusEditor] = useState(false);
 
   const tagCount = useMemo(
     () => tags.split(/[,\n;]+/).filter((tag) => tag.trim()).length,
@@ -53,7 +66,6 @@ export default function ArticleInput({
   const categoryOk = categories.length >= STANDARD.categories.min;
   const belum = (tagOk ? 0 : 1) + (categoryOk ? 0 : 1) + (featuredImageConfirmed ? 0 : 1);
 
-  // Muat kategori tambahan yang pernah disimpan pengguna.
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(CUSTOM_CATEGORY_KEY);
@@ -69,9 +81,19 @@ export default function ArticleInput({
     }
   }, []);
 
+  useEffect(() => {
+    if (!fokusEditor) return;
+    editorRef.current?.focus();
+    setFokusEditor(false);
+  }, [fokusEditor]);
+
   function refreshEmpty() {
     const el = editorRef.current;
     setEmpty(!el || ((el.textContent ?? "").trim() === "" && !el.querySelector("img")));
+  }
+
+  function tandaiDataBerubah() {
+    if (result) tandaiUsang();
   }
 
   function fillEditor(html: string) {
@@ -87,7 +109,7 @@ export default function ArticleInput({
 
   function handlePaste(event: React.ClipboardEvent<HTMLDivElement>) {
     const html = event.clipboardData.getData("text/html");
-    if (!html) return; // biarkan paste teks polos berjalan normal
+    if (!html) return;
     event.preventDefault();
     const clean = sanitizePastedHtml(html);
     const applied =
@@ -96,6 +118,8 @@ export default function ArticleInput({
       document.execCommand("insertHTML", false, clean);
     if (!applied) editorRef.current?.insertAdjacentHTML("beforeend", clean);
     refreshEmpty();
+    setInputError(null);
+    if (result) tandaiUsang();
   }
 
   function handleLoadFixture(slug: string) {
@@ -107,8 +131,10 @@ export default function ArticleInput({
     setCategories(fixture.categories);
     setUploads([]);
     setFeaturedImageConfirmed(false);
-    setError(null);
+    setModeNaskah("tulis");
     setTab("naskah");
+    setInputError(null);
+    if (result) tandaiUsang();
   }
 
   function handleClear() {
@@ -117,9 +143,12 @@ export default function ArticleInput({
     setCategories(DEFAULT_CATEGORIES);
     setUploads([]);
     setFeaturedImageConfirmed(false);
-    setError(null);
     setFixtureSlug("");
+    setModeNaskah("tulis");
+    setTab("naskah");
+    setInputError(null);
     refreshEmpty();
+    if (result) tandaiUsang();
   }
 
   function handleFiles(files: FileList | null) {
@@ -130,12 +159,14 @@ export default function ArticleInput({
         sizeKb: Math.round(file.size / 1024),
       })),
     );
+    tandaiDataBerubah();
   }
 
   function toggleCategory(value: string) {
     setCategories((current) =>
       current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
     );
+    tandaiDataBerubah();
   }
 
   function persistCustomCategories(next: string[]) {
@@ -165,11 +196,13 @@ export default function ArticleInput({
     persistCustomCategories([...customCategories, value]);
     setCategories((current) => [...current, value]);
     setNewCategory("");
+    tandaiDataBerubah();
   }
 
   function removeCustomCategory(value: string) {
     persistCustomCategories(customCategories.filter((option) => option !== value));
     setCategories((current) => current.filter((item) => item !== value));
+    tandaiDataBerubah();
   }
 
   function handleAnalyze() {
@@ -177,21 +210,38 @@ export default function ArticleInput({
     if (!el) return;
     const text = (el.textContent ?? "").trim();
     if (!text) {
-      setError("Artikel masih kosong. Paste artikel terlebih dahulu.");
+      setInputError("Naskah kosong. Tempel artikel di panel kiri.");
+      setModeNaskah("tulis");
+      setTab("naskah");
+      setFokusEditor(true);
       return;
     }
-    setError(null);
+
+    setInputError(null);
     try {
       const parsed = parseArticle(el.innerHTML);
-      const result = analyze(parsed, {
+      const hasil = analyze(parsed, {
         tags,
         categories,
         uploadedImages: uploads,
         featuredImageConfirmed,
       });
-      onResult(result);
+      onResult(hasil);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan saat memeriksa artikel.");
+      const detail = err instanceof Error && err.message ? ` (${err.message})` : "";
+      setInputError(
+        `Naskah gagal dibaca${detail}. Periksa kembali format HTML atau markdown, lalu coba lagi.`,
+      );
+      setModeNaskah("tulis");
+      setTab("naskah");
+      setFokusEditor(true);
+    }
+  }
+
+  function handleEditorKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      handleAnalyze();
     }
   }
 
@@ -242,7 +292,31 @@ export default function ArticleInput({
           hidden={tab !== "naskah"}
           className="h-full"
         >
-          <div className="relative h-full">
+          {result && modeNaskah === "periksa" && (
+            <>
+              <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-garis bg-lembar px-3 py-1.5">
+                <span className="text-12 text-baja-sedang">Mode periksa</span>
+                <button
+                  type="button"
+                  onClick={() => setModeNaskah("tulis")}
+                  className="h-8 rounded-kontrol px-2 text-12 font-semibold text-baja transition hover:bg-rangka/40"
+                >
+                  Ubah naskah
+                </button>
+              </div>
+              <NaskahView
+                result={result}
+                selectedId={selectedId}
+                onPilihStandar={setSelectedId}
+                sorot={sorot}
+              />
+            </>
+          )}
+
+          <div
+            className="relative h-full"
+            hidden={Boolean(result) && modeNaskah === "periksa"}
+          >
             {empty && (
               <p className="pointer-events-none absolute inset-x-0 top-0 px-3 py-3 text-14 text-baja-sedang">
                 Tempel artikel di sini. Format HTML dan markdown diterima.
@@ -253,8 +327,13 @@ export default function ArticleInput({
               contentEditable
               suppressContentEditableWarning
               onPaste={handlePaste}
-              onInput={refreshEmpty}
-              className="editor h-full px-3 py-3 text-14 text-baja"
+              onInput={() => {
+                refreshEmpty();
+                setInputError(null);
+                if (result) tandaiUsang();
+              }}
+              onKeyDown={handleEditorKeyDown}
+              className="editor h-full max-w-[68ch] px-3 py-3 font-serif text-[16.5px] leading-[1.7] text-baja"
               aria-label="Area paste artikel"
             />
           </div>
@@ -265,163 +344,35 @@ export default function ArticleInput({
           id="panel-data"
           aria-labelledby="tab-data"
           hidden={tab !== "data"}
-          className="space-y-4 p-3"
         >
-          <div>
-            <div className="mb-1 flex items-center justify-between text-12 font-semibold text-baja">
-              <label htmlFor="input-tag">Tag / label artikel</label>
-              <span className={`angka ${tagOk ? "text-hijau-lampu" : "text-merah-rm"}`}>
-                {tagCount} dari minimal {STANDARD.tags.min}
-              </span>
-            </div>
-            <textarea
-              id="input-tag"
-              value={tags}
-              onChange={(event) => setTags(event.target.value)}
-              rows={3}
-              placeholder="hand sprayer, sprayer elektrik, alat semprot pertanian, …"
-              className="w-full resize-y rounded-kontrol border border-garis px-3 py-2 text-13 outline-none focus:border-baja"
-            />
-          </div>
-
-          <div>
-            <div className="mb-1 flex items-center justify-between text-12 font-semibold text-baja">
-              <span>Kategori</span>
-              <span className={`angka ${categoryOk ? "text-hijau-lampu" : "text-merah-rm"}`}>
-                {categories.length} dari minimal {STANDARD.categories.min}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {allCategories.map((option) => {
-                const active = categories.includes(option);
-                const isCustom = customCategories.includes(option);
-                return (
-                  <span
-                    key={option}
-                    className={`inline-flex items-center overflow-hidden rounded-kontrol border text-12 font-medium transition ${
-                      active ? "border-baja bg-rangka text-baja" : "border-garis text-baja-sedang"
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleCategory(option)}
-                      aria-pressed={active}
-                      className="px-2 py-1 transition hover:text-baja"
-                    >
-                      {active ? "✓ " : ""}
-                      {option}
-                    </button>
-                    {isCustom && (
-                      <button
-                        type="button"
-                        onClick={() => removeCustomCategory(option)}
-                        aria-label={`Hapus kategori ${option}`}
-                        title="Hapus kategori ini"
-                        className="border-l border-garis px-2 py-1 text-13 leading-none text-baja-sedang transition hover:text-merah-rm"
-                      >
-                        ×
-                      </button>
-                    )}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              addCustomCategory();
+          <DataPanel
+            tags={tags}
+            tagCount={tagCount}
+            tagOk={tagOk}
+            onTagsChange={(value) => {
+              setTags(value);
+              tandaiDataBerubah();
             }}
-          >
-            <div className="flex gap-2">
-              <input
-                value={newCategory}
-                onChange={(event) => {
-                  setNewCategory(event.target.value);
-                  if (categoryError) setCategoryError(null);
-                }}
-                maxLength={MAX_CATEGORY_LENGTH + 10}
-                placeholder="Tambah kategori sendiri…"
-                aria-label="Tambah kategori sendiri"
-                className="min-w-0 flex-1 rounded-kontrol border border-garis px-3 py-1.5 text-12 outline-none focus:border-baja"
-              />
-              <button
-                type="submit"
-                disabled={!newCategory.trim()}
-                className="shrink-0 rounded-kontrol border border-garis px-3 py-1.5 text-12 font-semibold text-baja transition hover:bg-rangka disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Tambah
-              </button>
-            </div>
-            <p className="mt-1 text-12 text-baja-sedang">
-              Kategori tambahan tersimpan otomatis di browser ini. Tekan × untuk menghapusnya.
-            </p>
-            {categoryError && (
-              <p className="mt-1 text-12 font-medium text-merah-rm">{categoryError}</p>
-            )}
-          </form>
-
-          <div>
-            <label
-              htmlFor="input-gambar"
-              className="mb-1 block text-12 font-semibold text-baja"
-            >
-              Ukur ukuran gambar (opsional, maks {STANDARD.images.maxKb} KB)
-            </label>
-            <input
-              id="input-gambar"
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={(event) => handleFiles(event.target.files)}
-              className="block w-full cursor-pointer rounded-kontrol border border-dashed border-garis bg-rangka/40 px-3 py-2 text-12 text-baja-sedang file:mr-3 file:rounded-kontrol file:border-0 file:bg-rangka file:px-3 file:py-1.5 file:text-12 file:font-semibold file:text-baja"
-            />
-            {uploads.length > 0 && (
-              <ul className="mt-2 divide-y divide-garis border border-garis">
-                {uploads.map((image) => {
-                  const ok = image.sizeKb <= STANDARD.images.maxKb;
-                  return (
-                    <li
-                      key={image.name}
-                      className="flex items-center justify-between gap-2 px-2 py-1 text-12"
-                    >
-                      <span className="truncate text-baja">{image.name}</span>
-                      <span
-                        className={`angka font-semibold ${ok ? "text-hijau-lampu" : "text-merah-rm"}`}
-                      >
-                        {image.sizeKb} KB
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
-
-          <label className="flex items-start gap-2 border border-garis p-2 text-12 text-baja-sedang">
-            <input
-              type="checkbox"
-              checked={featuredImageConfirmed}
-              onChange={(event) => setFeaturedImageConfirmed(event.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#c8102e]"
-            />
-            <span>
-              Gambar unggulan sudah sesuai: foto mesin dari internal link 1, background relevan, dan
-              watermark RM.
-            </span>
-          </label>
+            categories={categories}
+            categoryOk={categoryOk}
+            allCategories={allCategories}
+            customCategories={customCategories}
+            onToggleCategory={toggleCategory}
+            onRemoveCustomCategory={removeCustomCategory}
+            newCategory={newCategory}
+            onNewCategoryChange={(value) => {
+              setNewCategory(value);
+              if (categoryError) setCategoryError(null);
+            }}
+            onAddCategory={addCustomCategory}
+            categoryError={categoryError}
+            uploads={uploads}
+            onFiles={handleFiles}
+            featuredImageConfirmed={featuredImageConfirmed}
+            onFeaturedImageConfirmedChange={setFeaturedImageConfirmed}
+          />
         </div>
       </div>
-
-      {error && (
-        <p
-          role="alert"
-          className="shrink-0 border-t border-garis bg-rose-50 px-3 py-2 text-12 font-medium text-merah-rm"
-        >
-          {error}
-        </p>
-      )}
 
       <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-garis px-3 py-2">
         <button
@@ -429,7 +380,7 @@ export default function ArticleInput({
           onClick={handleAnalyze}
           className="h-9 rounded-kontrol bg-merah-rm px-4 text-13 font-semibold text-lembar transition hover:bg-brand-dark"
         >
-          Periksa artikel
+          {result && usang ? "Periksa ulang" : "Periksa artikel"}
         </button>
         <button
           type="button"

@@ -1,24 +1,94 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
-import type { AnalysisResult } from "@/lib/types";
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import type { AnalysisResult, RuleLocation } from "@/lib/types";
+
+export type PanelTab = "naskah" | "data";
+export type NaskahMode = "tulis" | "periksa";
+
+export interface SorotNaskah {
+  lokasi: RuleLocation;
+  nonce: number;
+}
 
 interface CheckerState {
   result: AnalysisResult | null;
   setResult: (result: AnalysisResult | null) => void;
+  /** Hasil masih ditampilkan, tetapi naskah/data sudah berubah. */
+  usang: boolean;
+  tandaiUsang: () => void;
   /** Status centang manual untuk standar 12 (gambar unggulan). */
   featuredImageConfirmed: boolean;
   setFeaturedImageConfirmed: (value: boolean) => void;
+  /** Baris standar yang dipilih bersama oleh tabel dan naskah. */
+  selectedId: string | null;
+  setSelectedId: (id: string | null) => void;
+  tab: PanelTab;
+  setTab: (tab: PanelTab) => void;
+  modeNaskah: NaskahMode;
+  setModeNaskah: (mode: NaskahMode) => void;
+  /** Permintaan menggulir dan menyorot satu lokasi di NaskahView. */
+  sorot: SorotNaskah | null;
+  lihatDiNaskah: (lokasi: RuleLocation) => void;
+  /** Pesan galat input yang ditampilkan di atas tabel inspeksi. */
+  inputError: string | null;
+  setInputError: (message: string | null) => void;
 }
 
 const CheckerContext = createContext<CheckerState | null>(null);
 
 export function CheckerProvider({ children }: { children: ReactNode }) {
-  const [result, setResult] = useState<AnalysisResult | null>(null);
-  const [featuredImageConfirmed, setFeaturedImageConfirmed] = useState(false);
+  const [result, setResultState] = useState<AnalysisResult | null>(null);
+  const [usang, setUsang] = useState(false);
+  const [featuredImageConfirmed, setFeaturedImageConfirmedState] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tab, setTab] = useState<PanelTab>("naskah");
+  const [modeNaskah, setModeNaskah] = useState<NaskahMode>("tulis");
+  const [sorot, setSorot] = useState<SorotNaskah | null>(null);
+  const [inputError, setInputError] = useState<string | null>(null);
+
+  const setResult = useCallback((next: AnalysisResult | null) => {
+    setResultState(next);
+    setUsang(false);
+    setSelectedId(null);
+    setSorot(null);
+    setModeNaskah(next ? "periksa" : "tulis");
+    if (next) setTab("naskah");
+  }, []);
+
+  const tandaiUsang = useCallback(() => setUsang(true), []);
+
+  const setFeaturedImageConfirmed = useCallback((value: boolean) => {
+    setFeaturedImageConfirmedState(value);
+    setUsang(true);
+  }, []);
+
+  const lihatDiNaskah = useCallback((lokasi: RuleLocation) => {
+    setTab("naskah");
+    setModeNaskah("periksa");
+    setSorot({ lokasi, nonce: Date.now() });
+  }, []);
+
   return (
     <CheckerContext.Provider
-      value={{ result, setResult, featuredImageConfirmed, setFeaturedImageConfirmed }}
+      value={{
+        result,
+        setResult,
+        usang,
+        tandaiUsang,
+        featuredImageConfirmed,
+        setFeaturedImageConfirmed,
+        selectedId,
+        setSelectedId,
+        tab,
+        setTab,
+        modeNaskah,
+        setModeNaskah,
+        sorot,
+        lihatDiNaskah,
+        inputError,
+        setInputError,
+      }}
     >
       {children}
     </CheckerContext.Provider>

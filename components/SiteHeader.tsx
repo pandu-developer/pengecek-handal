@@ -32,7 +32,7 @@ function NavLink({
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const { result } = useChecker();
+  const { result, usang } = useChecker();
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -81,6 +81,14 @@ export default function SiteHeader() {
           </nav>
 
           <div className="ml-auto hidden items-center gap-1 lg:flex">
+            {result && usang && (
+              <span
+                className="mr-1 text-12 font-medium text-kuning-aman"
+                title="Naskah atau data berubah setelah pemeriksaan terakhir."
+              >
+                Hasil usang
+              </span>
+            )}
             <button
               type="button"
               onClick={() => dialogRef.current?.showModal()}

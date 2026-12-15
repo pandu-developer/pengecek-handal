@@ -6,7 +6,7 @@ import DetailStandar from "./DetailStandar";
 import ScoreCard from "./ScoreCard";
 import StructurePreview from "./StructurePreview";
 import { useChecker } from "./checker-context";
-import type { AnalysisResult, RuleLocation } from "@/lib/types";
+import type { AnalysisResult } from "@/lib/types";
 
 function perluDiperbaiki(result: AnalysisResult, manualChecked: boolean): boolean {
   return result.rules.some(
@@ -18,17 +18,24 @@ function perluDiperbaiki(result: AnalysisResult, manualChecked: boolean): boolea
 }
 
 export default function ResultPanel({ result }: { result: AnalysisResult | null }) {
-  const { featuredImageConfirmed, setFeaturedImageConfirmed } = useChecker();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const {
+    featuredImageConfirmed,
+    setFeaturedImageConfirmed,
+    selectedId,
+    setSelectedId,
+    usang,
+    lihatDiNaskah,
+    inputError,
+  } = useChecker();
   const [filter, setFilter] = useState<InspectionFilter>("semua");
   const [baru, setBaru] = useState(false);
   const [terakhir, setTerakhir] = useState<string | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
+  const tabelRef = useRef<HTMLDivElement>(null);
 
   const kunci = result?.checkedAt ?? null;
   if (kunci !== terakhir) {
     setTerakhir(kunci);
-    setSelectedId(null);
     setFilter(
       result && perluDiperbaiki(result, result.inputs.featuredImageConfirmed)
         ? "perlu"
@@ -42,6 +49,11 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
   }, [selectedId, kunci]);
 
   useEffect(() => {
+    if (!inputError) return;
+    tabelRef.current?.scrollTo({ top: 0 });
+  }, [inputError]);
+
+  useEffect(() => {
     if (!baru) return;
     const timer = window.setTimeout(() => setBaru(false), 550);
     return () => window.clearTimeout(timer);
@@ -53,18 +65,25 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
     detailRef.current?.focus();
   }
 
-  function lihatDiNaskah(lokasi: RuleLocation) {
-    console.debug("[Lihat di naskah]", lokasi);
-  }
-
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 border-b border-garis bg-lembar">
-        <ScoreCard result={result} />
+        <ScoreCard result={result} usang={usang} />
       </div>
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(340px,1fr)_minmax(300px,0.8fr)] lg:grid-rows-[minmax(0,1fr)]">
-        <div className="min-h-0 bg-lembar lg:overflow-auto lg:border-r lg:border-garis">
+        <div
+          ref={tabelRef}
+          className="min-h-0 bg-lembar lg:overflow-auto lg:border-r lg:border-garis"
+        >
+          {inputError && (
+            <p
+              role="alert"
+              className="border-b border-garis px-4 py-2 text-12 font-medium text-merah-rm"
+            >
+              {inputError}
+            </p>
+          )}
           <ChecklistList
             result={result}
             selectedId={selectedId}
