@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { STANDARD } from "@/lib/config";
 import { FIXTURES } from "@/lib/fixtures";
 import { parseArticle, sanitizePastedHtml } from "@/lib/parse";
@@ -15,6 +15,8 @@ const CATEGORY_OPTIONS = [
   "Wawasan Mesin",
   "Berita",
 ];
+const CUSTOM_CATEGORY_KEY = "pengecek:kategori-tambahan";
+const MAX_CATEGORY_LENGTH = 40;
 
 export default function ArticleInput({
   onResult,
@@ -29,11 +31,35 @@ export default function ArticleInput({
   const [featured, setFeatured] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fixtureSlug, setFixtureSlug] = useState("");
+  const [customCategories, setCustomCategories] = useState<string[]>([]);
+  const [newCategory, setNewCategory] = useState("");
+  const [categoryError, setCategoryError] = useState<string | null>(null);
 
   const tagCount = useMemo(
     () => tags.split(/[,\n;]+/).filter((tag) => tag.trim()).length,
     [tags],
   );
+
+  const allCategories = useMemo(
+    () => [...CATEGORY_OPTIONS, ...customCategories],
+    [customCategories],
+  );
+
+  // Muat kategori tambahan yang pernah disimpan pengguna.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(CUSTOM_CATEGORY_KEY);
+      if (!raw) return;
+      const parsed: unknown = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        setCustomCategories(
+          parsed.filter((item): item is string => typeof item === "string" && item.trim().length > 0),
+        );
+      }
+    } catch {
+      /* localStorage tidak tersedia — abaikan */
+    }
+  }, []);
 
   function refreshEmpty() {
     const el = editorRef.current;
@@ -101,6 +127,40 @@ export default function ArticleInput({
     setCategories((current) =>
       current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
     );
+  }
+
+  function persistCustomCategories(next: string[]) {
+    setCustomCategories(next);
+    try {
+      window.localStorage.setItem(CUSTOM_CATEGORY_KEY, JSON.stringify(next));
+    } catch {
+      /* localStorage tidak tersedia — data tetap hidup selama sesi */
+    }
+  }
+
+  function addCustomCategory() {
+    const value = newCategory.trim().replace(/\s+/g, " ");
+    if (!value) return;
+    if (value.length > MAX_CATEGORY_LENGTH) {
+      setCategoryError(`Nama kategori maksimal ${MAX_CATEGORY_LENGTH} karakter.`);
+      return;
+    }
+    const duplicate = allCategories.some(
+      (option) => option.toLowerCase() === value.toLowerCase(),
+    );
+    if (duplicate) {
+      setCategoryError("Kategori itu sudah ada.");
+      return;
+    }
+    setCategoryError(null);
+    persistCustomCategories([...customCategories, value]);
+    setCategories((current) => [...current, value]);
+    setNewCategory("");
+  }
+
+  function removeCustomCategory(value: string) {
+    persistCustomCategories(customCategories.filter((option) => option !== value));
+    setCategories((current) => current.filter((item) => item !== value));
   }
 
   function handleAnalyze() {
@@ -221,26 +281,80 @@ export default function ArticleInput({
             {categories.length} / min {STANDARD.categories.min}
           </span>
         </div>
-        <div className="mb-4 flex flex-wrap gap-2">
-          {CATEGORY_OPTIONS.map((option) => {
+        <div className="mb-2 flex flex-wrap gap-2">
+          {allCategories.map((option) => {
             const active = categories.includes(option);
+            const isCustom = customCategories.includes(option);
             return (
-              <button
+              <span
                 key={option}
-                type="button"
-                onClick={() => toggleCategory(option)}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                className={`inline-flex items-center overflow-hidden rounded-full border text-xs font-medium transition ${
                   active
                     ? "border-brand bg-brand/5 text-brand"
-                    : "border-slate-300 text-slate-600 hover:border-slate-400"
+                    : "border-slate-300 text-slate-600"
                 }`}
               >
-                {active ? "✓ " : ""}
-                {option}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(option)}
+                  className={`px-3 py-1 transition ${
+                    active ? "" : "hover:border-slate-400 hover:text-slate-800"
+                  }`}
+                >
+                  {active ? "✓ " : ""}
+                  {option}
+                </button>
+                {isCustom && (
+                  <button
+                    type="button"
+                    onClick={() => removeCustomCategory(option)}
+                    aria-label={`Hapus kategori ${option}`}
+                    title="Hapus kategori ini"
+                    className={`border-l px-2 py-1 text-sm leading-none transition hover:bg-rose-50 hover:text-rose-600 ${
+                      active ? "border-brand/20 text-brand" : "border-slate-200 text-slate-400"
+                    }`}
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
             );
           })}
         </div>
+
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            addCustomCategory();
+          }}
+          className="mb-4"
+        >
+          <div className="flex gap-2">
+            <input
+              value={newCategory}
+              onChange={(event) => {
+                setNewCategory(event.target.value);
+                if (categoryError) setCategoryError(null);
+              }}
+              maxLength={MAX_CATEGORY_LENGTH + 10}
+              placeholder="Tambah kategori sendiri…"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+            />
+            <button
+              type="submit"
+              disabled={!newCategory.trim()}
+              className="shrink-0 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              + Tambah
+            </button>
+          </div>
+          <p className="mt-1 text-[11px] text-slate-400">
+            Kategori tambahan tersimpan otomatis di browser ini. Tekan × untuk menghapusnya.
+          </p>
+          {categoryError && (
+            <p className="mt-1 text-[11px] font-medium text-rose-600">{categoryError}</p>
+          )}
+        </form>
 
         <label className="mb-1 block text-xs font-semibold text-slate-700">
           Ukur ukuran gambar (opsional, maks {STANDARD.images.maxKb} KB)

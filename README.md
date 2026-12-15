@@ -37,7 +37,9 @@ Halaman:
 1. **Paste artikel** ke area editor. Salin langsung dari Google Docs atau Word agar heading, link, dan gambar ikut terbaca.
 2. **Isi data pendukung** yang tidak ada di dalam teks artikel:
    - Tag (minimal 15)
-   - Kategori (minimal 2)
+   - Kategori (minimal 2). Pilih dari daftar, atau tambahkan sendiri lewat kolom
+     **“Tambah kategori sendiri…”**. Kategori buatan sendiri tersimpan otomatis di browser
+     (`localStorage`) dan bisa dihapus lewat tombol **×** pada chip-nya.
    - Upload gambar (opsional) untuk mengukur ukuran file ≤ 150 KB
    - Centang konfirmasi gambar unggulan (manual)
 3. Klik **Periksa Artikel**.
