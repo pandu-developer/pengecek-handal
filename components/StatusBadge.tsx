@@ -1,11 +1,11 @@
 import type { RuleStatus } from "@/lib/types";
 
 type LampStatus = RuleStatus | "belum";
-type LampSize = "sm" | "md";
+type LampSize = "xs" | "sm" | "md";
 
 interface StatusBadgeProps {
   status: LampStatus;
-  /** sm = 10px (baris tabel), md = 14px (detail). */
+  /** xs = 8px (catatan naskah), sm = 10px (panel/legenda), md = 14px (tabel/detail). */
   ukuran?: LampSize;
   /** Bila false, kata tetap ada untuk pembaca layar (sr-only). */
   tampilkanKata?: boolean;
@@ -19,7 +19,7 @@ const LABELS: Record<LampStatus, string> = {
   belum: "Belum diperiksa",
 };
 
-const UKURAN_PX: Record<LampSize, number> = { sm: 10, md: 14 };
+const UKURAN_PX: Record<LampSize, number> = { xs: 8, sm: 10, md: 14 };
 
 function Lamp({ status, px }: { status: LampStatus; px: number }) {
   const common = {

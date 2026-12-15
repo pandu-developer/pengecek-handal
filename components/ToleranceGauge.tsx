@@ -66,18 +66,31 @@ export default function ToleranceGauge({
   const marker = pct(nilai);
 
   const bandStyle: CSSProperties = {
-    left: `${bandStart}%`,
-    width: `${Math.max(bandEnd - bandStart, 0)}%`,
+    left: openKiri ? "12px" : `${bandStart}%`,
+    width:
+      openKanan || openKiri
+        ? `calc(${Math.max(bandEnd - bandStart, 0)}% - 12px)`
+        : `${Math.max(bandEnd - bandStart, 0)}%`,
     backgroundColor: "var(--color-hijau-lampu)",
     opacity: 0.2,
   };
+
+  const fadeSegments: Array<{ left: string; opacity: number }> = [];
   if (openKanan) {
-    bandStyle.maskImage = "linear-gradient(to right, #000 calc(100% - 12px), transparent)";
-    bandStyle.WebkitMaskImage = "linear-gradient(to right, #000 calc(100% - 12px), transparent)";
+    for (let i = 0; i < 6; i += 1) {
+      fadeSegments.push({
+        left: `calc(100% - ${12 - i * 2}px)`,
+        opacity: 0.2 * ((5 - i) / 5),
+      });
+    }
   }
   if (openKiri) {
-    bandStyle.maskImage = "linear-gradient(to left, #000 calc(100% - 12px), transparent)";
-    bandStyle.WebkitMaskImage = "linear-gradient(to left, #000 calc(100% - 12px), transparent)";
+    for (let i = 0; i < 6; i += 1) {
+      fadeSegments.push({
+        left: `${i * 2}px`,
+        opacity: 0.2 * (i / 5),
+      });
+    }
   }
 
   const rentang = adaMin && adaMaks
@@ -107,6 +120,17 @@ export default function ToleranceGauge({
     <div className="w-full" role="img" aria-label={aria}>
       <div className="relative h-1.5 w-full bg-rangka" aria-hidden>
         <span className="absolute inset-y-0" style={bandStyle} />
+        {fadeSegments.map((segment, index) => (
+          <span
+            key={index}
+            className="absolute inset-y-0 w-0.5"
+            style={{
+              left: segment.left,
+              opacity: segment.opacity,
+              backgroundColor: "var(--color-hijau-lampu)",
+            }}
+          />
+        ))}
         <span
           className="absolute top-[-4px] w-0.5"
           style={{

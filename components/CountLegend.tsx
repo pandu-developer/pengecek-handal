@@ -4,20 +4,18 @@ import type { RuleResult } from "@/lib/types";
 import StatusBadge from "./StatusBadge";
 
 interface CountLegendProps {
-  rules: RuleResult[];
+  rules: RuleResult[] | null;
 }
 
 export default function CountLegend({ rules }: CountLegendProps) {
-  const ok = rules.filter((r) => r.status === "ok").length;
-  const warn = rules.filter((r) => r.status === "warn").length;
-  const fail = rules.filter((r) => r.status === "fail").length;
-  const info = rules.filter((r) => r.status === "info").length;
+  const hitung = (status: RuleResult["status"]) =>
+    rules ? rules.filter((r) => r.status === status).length : "-";
 
-  const items: Array<{ status: RuleResult["status"]; label: string; count: number }> = [
-    { status: "ok", label: "Lulus", count: ok },
-    { status: "warn", label: "Peringatan", count: warn },
-    { status: "fail", label: "Gagal", count: fail },
-    { status: "info", label: "Manual", count: info },
+  const items: Array<{ status: RuleResult["status"]; label: string; count: number | string }> = [
+    { status: "ok", label: "Lulus", count: hitung("ok") },
+    { status: "warn", label: "Peringatan", count: hitung("warn") },
+    { status: "fail", label: "Gagal", count: hitung("fail") },
+    { status: "info", label: "Manual", count: hitung("info") },
   ];
 
   return (

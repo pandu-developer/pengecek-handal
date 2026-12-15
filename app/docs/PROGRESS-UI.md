@@ -13,6 +13,7 @@
 | ui-05 | Header, dialog acuan, halaman validasi | ✅ | 2026-12-15 | (commit ini) |
 | ui-06 | Responsif, cetak, QA akhir | ✅ | 2026-12-15 | (commit ini) |
 | ui-07 | Skor, plat inspeksi, panel lampu, perbaikan satu layar | ✅ | 2026-12-15 | (commit ini) |
+| ui-08 | Pengayaan visual tabel, detail, naskah, bilah status | ✅ | 2026-12-15 | (commit ini) |
 
 ## Hasil Audit (diisi ui-00)
 
@@ -166,3 +167,32 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - **Panel Lampu & Legenda (`components/LampStrip.tsx`, `components/CountLegend.tsx`):** 13 sel lampu menyala berurutan saat hasil baru, navigasi panah kiri/kanan/Home/End, memilih sel memilih baris tabel (dan membuka filter Semua bila baris tersembunyi); legenda hitungan Lulus/Peringatan/Gagal/Manual di `ResultPanel.tsx`. Baris ringkasan sementara (Kata/H2/H3/Gambar) diletakkan di bawah legenda.
 - **Pilihan dan filter awal:** hasil baru otomatis memilih baris pertama yang perlu diperbaiki (atau baris pertama bila semua lulus); filter bawaan "Perlu diperbaiki" bila ada, "Semua" bila tidak; filter tidak berpindah sendiri saat centang Manual diubah.
 - **Verifikasi:** `npm run build` sukses (5 rute), `npm run verify` lulus (96/100 kedua fixture, uji negatif 67/100), dan pengujian Edge headless: `scrollHeight = innerHeight` di 1920x900, 1440x900, 1280x720 (keadaan awal, hasil, Semua 13 baris); 390x844 tanpa overflow horizontal (`scrollWidth = 390`), 13 sel lampu satu baris, legenda membungkus rapi; 768x1024 tanpa overflow. Tombol Periksa ulang, centang Manual, dan pemilihan lampu diuji berfungsi.
+
+## Catatan ui-08 (Pengayaan Visual: Tabel, Detail, Naskah, Bilah Status)
+- **Lingkup:** hanya `app/` dan `components/`. Tidak ada perubahan pada `lib/` atau `scripts/` dari UI-08 (`git diff -- lib scripts` kosong). `git diff main -- lib scripts` tetap nonkosong karena perubahan aditif yang sudah ada sebelumnya di branch (`lib/rules.ts`, `lib/sanitize.ts`, `lib/types.ts`; commit `593631e`), bukan bagian UI-08.
+- **A. Header dan pita:** `SiteHeader.tsx` memakai `border-b-2 border-merah-rm`; pita `bg-rangka/45` dengan `border-b border-garis` untuk tab panel kiri dan filter tabel; tab aktif `bg-lembar` dengan `border-t-2 border-t-baja` tanpa garis bawah. Bayangan dropdown menu ponsel dihapus.
+- **B. Tabel inspeksi (`ChecklistList.tsx`):** baris judul kolom No, Titik inspeksi, Hasil ukur, Status; baris minimal 52px dua tingkat (nama + Wajib, ringkasan satu baris `truncate` dengan `title`); kolom hasil ukur memakai `ToleranceGauge` ringkas; kolom status lampu 14px + kata rata kanan; hover, terpilih (latar rangka 40% + garis kiri baja), dan keyboard UI-03 dipertahankan.
+- **C. Detail dua zona (`ResultPanel.tsx`):** zona atas mengikuti isi maksimal 60% (terukur 349px dari 581px = 60%), gulir sendiri, judul detail sticky dari `DetailStandar`; zona bawah "Struktur artikel" selalu tampil, mengisi sisa minimal 35% (terukur 232px = 40%), pita judul 32px, gulir sendiri. Saat belum ada hasil zona bawah menampilkan "Belum ada naskah yang diperiksa." Lampu peringatan jumlah paragraf di luar 2-3 sudah ada di `StructurePreview`.
+- **D. Naskah (`NaskahView.tsx`):** teks terukur 16.5px / line-height 28.05px (1.7) / `max-w-[68ch]`; gutter 44px di desktop dan 32px di ponsel berisi label P1, P2, H2/H3, Gbr1; catatan temuan satu baris di atas blok (lampu 8px + teks 12px berwarna status, `title`/`aria-label` lengkap); garis status 3px di tepi gutter dan menebal menjadi 5px saat standar dipilih; catatan margin lama dihapus; sorot kilat "Lihat di naskah" tetap bekerja.
+  - **Catatan penomoran:** P1 = `parsed.paragraphs` indeks + 1, Gbr1 = `parsed.images` indeks + 1, H2/H3 = level heading. Basis ini sama dengan teks lokasi di `IssueList` ("Paragraf n", "Gambar n", "Heading ..."); tidak diperlukan perubahan `lib/`.
+- **E. Bilah status (`components/StatusBar.tsx`):** tinggi 28px, lebar penuh di dasar halaman, sel dipisah garis 1px: Kata, H2, H3, Gambar, Video, dan Diperiksa hh.mm di kanan; tidak menampilkan "Hasil usang"; ringkasan sementara di bawah legenda dihapus; footer lama di `app/layout.tsx` diganti bilah ini. Responsif: 390px hanya Kata, Gambar, Diperiksa; 768px ke atas semua sel; tidak meluber.
+- **F. Keadaan awal:** plat latar `rangka` "Belum diperiksa" dengan skor "dari 100" bertanda "-"; panel lampu 13 sel padam; legenda berisi "-"; tabel 13 baris nama standar + lampu padam; zona Struktur artikel "Belum ada naskah yang diperiksa."; Naskah mode Tulis dengan petunjuk singkat; bilah status "-" pada nilai.
+- **G. Sebelum/sesudah (1440x900):**
+
+| Elemen | Sebelum (UI-07) | Sesudah (UI-08) |
+|--------|-----------------|-----------------|
+| Plat berwarna dengan skor | Ada saat hasil; keadaan awal abu tanpa "dari 100" | Ada saat hasil; keadaan awal `rangka` dengan "Belum diperiksa", "dari 100", dan "-" |
+| Panel lampu | 13 sel hanya saat hasil | 13 sel selalu ada; padam saat awal, menyala berurutan saat hasil |
+| Legenda hitungan | Angka hanya saat hasil | "-" saat awal, angka saat hasil |
+| Judul kolom tabel | Tidak ada | No, Titik inspeksi, Hasil ukur, Status |
+| Baris dua tingkat | Satu tingkat 40px | Minimal 52px: nama + Wajib, ringkasan terpotong, gauge ringkas, status kanan |
+| Zona Struktur artikel | Hanya tampil bila tidak ada detail terpilih | Selalu tampil di bawah detail, pita 32px, gulir sendiri, pesan keadaan awal |
+| Gutter penomoran | Kolom catatan margin 88px | Gutter 44px/32px dengan P, H2/H3, Gbr |
+| Catatan temuan | Di margin kiri, hingga 3 baris | Satu baris di atas blok, lampu 8px + teks 12px warna status, garis 3px di gutter |
+| Bilah status | Ringkasan sementara di bawah legenda + footer PKL | Bilah status 28px dengan sel Kata/H2/H3/Gambar/Video/Diperiksa |
+| Garis merek di header | Garis bawah 1px baja | Garis bawah 2px merah-rm |
+| Pita tab | Tab dengan garis bawah | Pita rangka 45%, tab aktif lembar + garis atas 2px baja, tanpa garis bawah |
+
+- **QA anti-slop:** pencarian di `app/` dan `components/` untuk `gradient`, `shadow-`, `rounded-2xl`, `uppercase`, `→`, `·` hanya menyisakan `shadow-` pada `StandardDialog.tsx` (dialog, diizinkan). `ToleranceGauge.tsx` tidak lagi memakai gradient mask; efek pudar 12px dibuat dari enam segmen 2px. Tanda tengah dan tanda pisah panjang pada teks UI yang terlihat diganti koma/tanda hubung; warna aksen checkbox memakai token `merah-rm`.
+- **Verifikasi:** `npm run build` sukses (5 rute); tidak ada skrip lint di proyek (sesuai audit UI-00); `npm run verify` lulus (96/100 kedua fixture, uji negatif 67/100, status 13 standar identik baseline). Edge headless: `scrollHeight = innerHeight` di 1920x900, 1440x900, 1280x720 untuk keadaan awal, hasil, Semua 13 baris, dan usang; 768x1024 dan 390x844 tanpa overflow horizontal; bilah status 28px tanpa overflow; teks naskah 16.5px/28.05px; keyboard panah bawah memindahkan fokus baris; "Lihat di naskah" memicu kelas `kilat-sorot`; tangkapan layar lima ukuran dan empat keadaan (belum diperiksa, siap terbit, belum memenuhi, usang) sudah ditinjau.
+- **Area yang masih kosong dan usulan:** pada filter "Perlu diperbaiki" yang hanya berisi 2 baris (misalnya komposter sebelum centang Manual), panel tabel menyisakan ruang putih besar karena baris tidak direntangkan. Usulan isi yang berfungsi: baris penutup tabel "Tidak ada lagi yang perlu diperbaiki" atau tautan "Lihat semua 13 standar". Pada keadaan awal, panel kanan di bawah pesan "Belum ada naskah yang diperiksa." juga masih lapang; usulan: petunjuk singkat cara memuat contoh, tetapi belum ditambahkan agar tidak menambah elemen di luar daftar UI-08.

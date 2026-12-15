@@ -67,7 +67,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="no-print relative flex h-11 shrink-0 items-center border-b border-baja bg-baja text-lembar md:h-12">
+      <header className="no-print relative flex h-11 shrink-0 items-center border-b-2 border-merah-rm bg-baja text-lembar md:h-12">
         <div className="flex w-full items-center gap-4 px-3 lg:px-4">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-kontrol bg-merah-rm text-12 font-bold text-lembar">
@@ -145,7 +145,7 @@ export default function SiteHeader() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="absolute right-3 top-full z-40 mt-1 w-56 border border-garis bg-lembar py-1 text-baja shadow-[0_8px_24px_rgba(30,41,59,0.2)] lg:hidden">
+          <div className="absolute right-3 top-full z-40 mt-1 w-56 border border-garis bg-lembar py-1 text-baja lg:hidden">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}

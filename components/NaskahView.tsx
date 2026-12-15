@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import StatusBadge from "./StatusBadge";
 import { safeUrl } from "@/lib/sanitize";
 import type {
   AnalysisResult,
@@ -133,25 +134,6 @@ function cariIndeksBlok(
   }
 }
 
-function labelLokasiSingkat(lokasi: RuleLocation): string {
-  switch (lokasi.jenis) {
-    case "paragraf":
-      return typeof lokasi.indeks === "number"
-        ? `Paragraf ${lokasi.indeks + 1}`
-        : "Paragraf";
-    case "heading":
-      return "Heading";
-    case "gambar":
-      return typeof lokasi.indeks === "number" ? `Gambar ${lokasi.indeks + 1}` : "Gambar";
-    case "link":
-      return "Tautan";
-    case "bagian":
-      return "Naskah";
-    default:
-      return "Naskah";
-  }
-}
-
 function kelasHeading(level: number): string {
   const dasar = "m-0 font-bold leading-snug text-baja";
   if (level === 1) return `${dasar} text-[1.7rem] leading-tight`;
@@ -187,6 +169,20 @@ function warnaLampu(status: RuleStatus): string {
   if (status === "warn") return "bg-kuning-aman";
   if (status === "info") return "bg-biru-manual";
   return "bg-transparent";
+}
+
+function warnaTeks(status: RuleStatus): string {
+  if (status === "fail") return "text-merah-rm";
+  if (status === "warn") return "text-kuning-teks";
+  if (status === "info") return "text-biru-manual";
+  return "text-baja-sedang";
+}
+
+function labelGutter(block: Block, meta: BlockMeta): string {
+  if (block.kind === "paragraph") return `P${meta.paragraphIndex + 1}`;
+  if (block.kind === "heading") return `H${block.level ?? 2}`;
+  if (block.kind === "image") return `Gbr${meta.imageIndex + 1}`;
+  return "";
 }
 
 export default function NaskahView({
@@ -289,7 +285,7 @@ export default function NaskahView({
   }, [sorot, data]);
 
   return (
-    <div className="px-3 py-4">
+    <div className="px-3 py-4 sm:px-4">
       <div className="font-serif text-[16.5px] leading-[1.7] text-baja">
         {data.blocks.map((block, index) => {
           const marks = data.marksByBlock.get(index) ?? [];
@@ -314,6 +310,7 @@ export default function NaskahView({
           const terpilih = marks.some((mark) => mark.rule.id === selectedId);
           const bayangan =
             status === "warn" ? "0 0 0 1px var(--color-baja)" : undefined;
+          const gutter = labelGutter(block, meta);
 
           return (
             <div
@@ -327,16 +324,16 @@ export default function NaskahView({
               data-lokasi-teks={
                 block.kind === "image" ? (block.alt ?? "") : (block.text ?? "")
               }
-              className={`scroll-mt-16 grid grid-cols-[88px_12px_minmax(0,1fr)] gap-x-2 ${jarakBlok(
-                block,
-              )} ${kilat === index ? "kilat-sorot" : ""}`}
+              className={`scroll-mt-16 ${jarakBlok(block)} ${
+                kilat === index ? "kilat-sorot" : ""
+              }`}
             >
-              <div className="pt-0.5">
-                {marks.length > 0 && (
-                  <div className="space-y-1">
+              {marks.length > 0 && (
+                <div className="mb-1 grid grid-cols-[32px_3px_minmax(0,1fr)] gap-x-2 sm:grid-cols-[44px_3px_minmax(0,1fr)]">
+                  <span aria-hidden />
+                  <span aria-hidden />
+                  <div className="min-w-0 max-w-[68ch] space-y-0.5">
                     {marks.map((mark, urutan) => {
-                      const label = labelLokasiSingkat(mark.lokasi);
-                      const catatan = `${label}: ${mark.pesan}`;
                       const lengkap = `${mark.rule.no}. ${mark.rule.title}. ${mark.pesan}${
                         mark.saran ? ` ${mark.saran}` : ""
                       }`;
@@ -347,85 +344,98 @@ export default function NaskahView({
                           onClick={() => onPilihStandar(mark.rule.id)}
                           title={lengkap}
                           aria-label={lengkap}
-                          className="block w-full text-left font-sans text-12 leading-snug text-baja-sedang transition hover:text-baja"
+                          className={`flex w-full min-w-0 items-center gap-1.5 text-left font-sans text-12 leading-4 transition hover:underline ${warnaTeks(
+                            mark.rule.status,
+                          )}`}
                         >
-                          <span className="line-clamp-3 break-words">{catatan}</span>
+                          <StatusBadge
+                            status={mark.rule.status}
+                            ukuran="xs"
+                            tampilkanKata={false}
+                          />
+                          <span className="truncate">{mark.pesan}</span>
                         </button>
                       );
                     })}
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
-              <div className="flex items-stretch justify-center">
-                {marks.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => onPilihStandar(marks[0].rule.id)}
-                    title={`${marks[0].rule.no}. ${marks[0].rule.title}`}
-                    aria-label={`Pilih standar ${marks[0].rule.no} ${marks[0].rule.title}`}
-                    className="flex h-full w-full items-stretch justify-center p-0"
-                  >
-                    <span
-                      className={`block shrink-0 self-stretch ${warnaLampu(status)}`}
-                      style={{
-                        width: terpilih ? 5 : 3,
-                        boxShadow: bayangan,
-                      }}
-                    />
-                  </button>
-                )}
-              </div>
+              <div className="grid grid-cols-[32px_3px_minmax(0,1fr)] gap-x-2 sm:grid-cols-[44px_3px_minmax(0,1fr)]">
+                <div className="angka pt-1 text-right font-sans text-[11px] font-semibold leading-4 text-baja-sedang sm:text-12">
+                  {gutter}
+                </div>
 
-              <div className="min-w-0 max-w-[68ch]">
-                {block.kind === "heading" &&
-                  (() => {
-                    const level = Math.min(6, Math.max(1, block.level ?? 2));
-                    const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-                    const href = safeUrl(block.href, "href");
-                    return (
-                      <Tag className={kelasHeading(level)}>
-                        {href ? (
-                          <a
-                            href={href}
-                            className="underline decoration-garis underline-offset-4 hover:decoration-baja"
-                          >
-                            {block.text}
-                          </a>
-                        ) : (
-                          block.text
-                        )}
-                      </Tag>
-                    );
-                  })()}
-
-                {block.kind === "paragraph" && <p className="m-0">{block.text}</p>}
-
-                {block.kind === "list" && (
-                  <ul className="m-0 list-disc space-y-1 pl-5">
-                    <li>{block.text}</li>
-                  </ul>
-                )}
-
-                {block.kind === "image" &&
-                  (() => {
-                    const src = safeUrl(block.src, "src");
-                    if (!src) {
-                      return (
-                        <p className="m-0 font-sans text-12 text-baja-sedang">
-                          Gambar tidak dapat ditampilkan.
-                        </p>
-                      );
-                    }
-                    return (
-                      <img
-                        src={src}
-                        alt={block.alt ?? ""}
-                        loading="lazy"
-                        className="m-0 block h-auto w-full max-w-full"
+                <div className="flex items-stretch justify-center">
+                  {marks.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => onPilihStandar(marks[0].rule.id)}
+                      title={`${marks[0].rule.no}. ${marks[0].rule.title}`}
+                      aria-label={`Pilih standar ${marks[0].rule.no} ${marks[0].rule.title}`}
+                      className="flex h-full w-full items-stretch justify-center p-0"
+                    >
+                      <span
+                        className={`block shrink-0 self-stretch ${warnaLampu(status)}`}
+                        style={{
+                          width: terpilih ? 5 : 3,
+                          boxShadow: bayangan,
+                        }}
                       />
-                    );
-                  })()}
+                    </button>
+                  )}
+                </div>
+
+                <div className="min-w-0 max-w-[68ch]">
+                  {block.kind === "heading" &&
+                    (() => {
+                      const level = Math.min(6, Math.max(1, block.level ?? 2));
+                      const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+                      const href = safeUrl(block.href, "href");
+                      return (
+                        <Tag className={kelasHeading(level)}>
+                          {href ? (
+                            <a
+                              href={href}
+                              className="underline decoration-garis underline-offset-4 hover:decoration-baja"
+                            >
+                              {block.text}
+                            </a>
+                          ) : (
+                            block.text
+                          )}
+                        </Tag>
+                      );
+                    })()}
+
+                  {block.kind === "paragraph" && <p className="m-0">{block.text}</p>}
+
+                  {block.kind === "list" && (
+                    <ul className="m-0 list-disc space-y-1 pl-5">
+                      <li>{block.text}</li>
+                    </ul>
+                  )}
+
+                  {block.kind === "image" &&
+                    (() => {
+                      const src = safeUrl(block.src, "src");
+                      if (!src) {
+                        return (
+                          <p className="m-0 font-sans text-12 text-baja-sedang">
+                            Gambar tidak dapat ditampilkan.
+                          </p>
+                        );
+                      }
+                      return (
+                        <img
+                          src={src}
+                          alt={block.alt ?? ""}
+                          loading="lazy"
+                          className="m-0 block h-auto w-full max-w-full"
+                        />
+                      );
+                    })()}
+                </div>
               </div>
             </div>
           );

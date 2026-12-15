@@ -80,33 +80,24 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 border-b border-garis bg-lembar">
         <ScoreCard result={result} usang={usang} onReanalyze={periksaUlang} />
-      {result && (
-        <>
-          <LampStrip
-            rules={result.rules}
-            selectedNo={selected?.no ?? null}
-            animate={baru}
-            onSelect={(no) => {
-              const found = result.rules.find((r) => r.no === no);
-              if (!found) return;
-              setSelectedId(found.id);
-              if (
-                filter === "perlu" &&
-                !rulePerluDiperbaiki(found, featuredImageConfirmed)
-              ) {
-                setFilter("semua");
-              }
-            }}
-          />
-          <CountLegend rules={result.rules} />
-          <div className="angka flex flex-wrap gap-x-4 gap-y-1 border-b border-garis bg-rangka/40 px-4 py-1.5 text-12 text-baja-sedang">
-            <span>{result.parsed.wordCount.toLocaleString("id-ID")} kata</span>
-            <span>{result.parsed.h2Count} H2</span>
-            <span>{result.parsed.h3Count} H3</span>
-            <span>{result.parsed.images.length} gambar</span>
-          </div>
-        </>
-      )}
+        <LampStrip
+          rules={result?.rules ?? null}
+          selectedNo={selected?.no ?? null}
+          animate={baru}
+          onSelect={(no) => {
+            if (!result) return;
+            const found = result.rules.find((r) => r.no === no);
+            if (!found) return;
+            setSelectedId(found.id);
+            if (
+              filter === "perlu" &&
+              !rulePerluDiperbaiki(found, featuredImageConfirmed)
+            ) {
+              setFilter("semua");
+            }
+          }}
+        />
+        <CountLegend rules={result?.rules ?? null} />
       </div>
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(340px,1fr)_minmax(300px,0.8fr)] lg:grid-rows-[minmax(0,1fr)]">
@@ -134,36 +125,46 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
           />
         </div>
 
-        <div
-          ref={detailRef}
-          tabIndex={-1}
-          className="min-h-0 bg-lembar outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-baja lg:overflow-auto lg:[contain:paint]"
-        >
-          {result ? (
-            selected ? (
-              <DetailStandar
-                rule={selected}
-                result={result}
-                manualChecked={featuredImageConfirmed}
-                onManualCheckedChange={setFeaturedImageConfirmed}
-                onLihatDiNaskah={lihatDiNaskah}
-              />
-            ) : (
-              <>
-                <div className="sticky top-0 z-10 border-b border-garis bg-lembar px-4 py-2">
-                  <h2 className="text-14 font-semibold text-baja">Struktur artikel</h2>
+        <div className="flex min-h-0 flex-col bg-lembar lg:overflow-hidden lg:[contain:paint]">
+          {result && selected ? (
+            <>
+              <div
+                ref={detailRef}
+                tabIndex={-1}
+                className="max-h-[70dvh] min-h-0 shrink-0 overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-baja lg:max-h-[60%]"
+              >
+                <DetailStandar
+                  rule={selected}
+                  result={result}
+                  manualChecked={featuredImageConfirmed}
+                  onManualCheckedChange={setFeaturedImageConfirmed}
+                  onLihatDiNaskah={lihatDiNaskah}
+                />
+              </div>
+              <div className="flex min-h-[35dvh] flex-1 flex-col border-t border-garis lg:min-h-[35%] lg:overflow-hidden">
+                <div className="flex h-8 shrink-0 items-center border-b border-garis bg-rangka/45 px-4">
+                  <h2 className="text-13 font-semibold text-baja">Struktur artikel</h2>
                 </div>
-                <StructurePreview result={result} />
-              </>
-            )
+                <div className="min-h-0 flex-1 overflow-auto">
+                  <StructurePreview result={result} />
+                </div>
+              </div>
+            </>
           ) : (
-            <div className="px-4 py-3">
-              <h2 className="text-14 font-semibold text-baja">Detail standar</h2>
-              <p className="mt-1 text-12 text-baja-sedang">
-                Pilih satu standar untuk melihat temuan dan acuannya. Hasil muncul setelah
-                artikel diperiksa.
-              </p>
-            </div>
+            <>
+              <div className="flex h-8 shrink-0 items-center border-b border-garis bg-rangka/45 px-4">
+                <h2 className="text-13 font-semibold text-baja">Struktur artikel</h2>
+              </div>
+              <div className="min-h-0 flex-1 overflow-auto">
+                {result ? (
+                  <StructurePreview result={result} />
+                ) : (
+                  <p className="px-4 py-3 text-12 text-baja-sedang">
+                    Belum ada naskah yang diperiksa.
+                  </p>
+                )}
+              </div>
+            </>
           )}
         </div>
       </div>

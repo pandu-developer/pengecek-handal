@@ -78,7 +78,7 @@ export default function ValidasiPage() {
               <span>
                 {allPass
                   ? `${rows.length}/${rows.length} artikel contoh dinyatakan “Siap Terbit”.`
-                  : "Ada artikel contoh yang tidak lolos — periksa rule engine."}
+                  : "Ada artikel contoh yang tidak lolos - periksa rule engine."}
               </span>
             </div>
 
@@ -120,7 +120,7 @@ export default function ValidasiPage() {
                           </span>
                         </td>
                         <td className="angka px-3 py-3 text-baja-sedang">
-                          {parsed.h2Count} H2 · {parsed.h3Count} H3 · {parsed.images.length} gambar
+                          {parsed.h2Count} H2, {parsed.h3Count} H3, {parsed.images.length} gambar
                         </td>
                         <td className="angka px-3 py-3 font-bold text-baja">{result.score}</td>
                         <td className="px-3 py-3">
@@ -192,10 +192,10 @@ export default function ValidasiPage() {
 
             <p className="mt-6 border border-garis bg-rangka px-4 py-3 text-12 leading-relaxed text-baja-sedang">
               <strong>Catatan metodologi:</strong> jumlah kata hanya menghitung teks paragraf (tanpa heading,
-              daftar isi, dan list) — dengan cara ini kedua artikel contoh menghasilkan 1.386 dan 1.394 kata,
+              daftar isi, dan list) - dengan cara ini kedua artikel contoh menghasilkan 1.386 dan 1.394 kata,
               sesuai standar 1.200–1.500. Panjang paragraf diperkirakan dari jumlah karakter per baris, sehingga
               diberi toleransi. Aturan kategori memakai data kategori yang benar-benar ada di website (1
-              kategori), sehingga skor artikel contoh menjadi 96/100 — inilah temuan nyata tool, bukan kesalahan
+              kategori), sehingga skor artikel contoh menjadi 96/100 - inilah temuan nyata tool, bukan kesalahan
               hitung.
             </p>
           </>

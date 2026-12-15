@@ -256,7 +256,7 @@ export default function ArticleInput({
       <div
         role="tablist"
         aria-label="Panel input"
-        className="flex shrink-0 items-stretch gap-4 border-b border-garis px-3"
+        className="flex shrink-0 items-stretch gap-1 border-b border-garis bg-rangka/45 px-3"
       >
         <button
           type="button"
@@ -265,10 +265,10 @@ export default function ArticleInput({
           aria-selected={tab === "naskah"}
           aria-controls="panel-naskah"
           onClick={() => setTab("naskah")}
-          className={`-mb-px border-b-2 px-1 py-2 text-13 font-semibold transition ${
+          className={`flex items-center border-t-2 px-3 py-1.5 text-13 font-semibold transition ${
             tab === "naskah"
-              ? "border-baja text-baja"
-              : "border-transparent text-baja-sedang hover:text-baja"
+              ? "border-t-baja bg-lembar text-baja"
+              : "border-t-transparent text-baja-sedang hover:text-baja"
           }`}
         >
           Naskah
@@ -280,10 +280,10 @@ export default function ArticleInput({
           aria-selected={tab === "data"}
           aria-controls="panel-data"
           onClick={() => setTab("data")}
-          className={`-mb-px border-b-2 px-1 py-2 text-13 font-semibold transition ${
+          className={`flex items-center border-t-2 px-3 py-1.5 text-13 font-semibold transition ${
             tab === "data"
-              ? "border-baja text-baja"
-              : "border-transparent text-baja-sedang hover:text-baja"
+              ? "border-t-baja bg-lembar text-baja"
+              : "border-t-transparent text-baja-sedang hover:text-baja"
           }`}
         >
           Data{belum > 0 ? ` (${belum} belum)` : ""}

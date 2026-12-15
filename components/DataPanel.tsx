@@ -87,7 +87,7 @@ export default function DataPanel({
                     type="checkbox"
                     checked={active}
                     onChange={() => onToggleCategory(option)}
-                    className="h-3.5 w-3.5 shrink-0 accent-[#c8102e]"
+                    className="h-3.5 w-3.5 shrink-0 accent-merah-rm"
                   />
                   {option}
                 </label>
@@ -201,7 +201,7 @@ export default function DataPanel({
           type="checkbox"
           checked={featuredImageConfirmed}
           onChange={(event) => onFeaturedImageConfirmedChange(event.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-[#c8102e]"
+          className="mt-0.5 h-4 w-4 accent-merah-rm"
         />
         <span>
           Gambar unggulan sudah sesuai: foto mesin dari internal link 1, background relevan, dan

@@ -103,7 +103,7 @@ export default function DetailStandar({
               type="checkbox"
               checked={manualChecked}
               onChange={(event) => onManualCheckedChange(event.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#c8102e]"
+              className="mt-0.5 h-4 w-4 accent-merah-rm"
             />
             <span>Sudah saya periksa.</span>
           </label>

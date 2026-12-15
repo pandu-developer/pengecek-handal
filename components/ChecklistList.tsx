@@ -140,17 +140,17 @@ export default function ChecklistList({
         <div
           role="tablist"
           aria-label="Saring titik inspeksi"
-          className="flex items-stretch gap-4 border-b border-garis px-3"
+          className="flex items-stretch gap-1 border-b border-garis bg-rangka/45 px-3"
         >
           <button
             type="button"
             role="tab"
             aria-selected={filter === "perlu"}
             onClick={() => onFilter("perlu")}
-            className={`-mb-px border-b-2 py-2 text-13 font-semibold transition ${
+            className={`flex items-center border-t-2 px-3 py-1.5 text-13 font-semibold transition ${
               filter === "perlu"
-                ? "border-baja text-baja"
-                : "border-transparent text-baja-sedang hover:text-baja"
+                ? "border-t-baja bg-lembar text-baja"
+                : "border-t-transparent text-baja-sedang hover:text-baja"
             }`}
           >
             Perlu diperbaiki ({perluCount})
@@ -160,29 +160,48 @@ export default function ChecklistList({
             role="tab"
             aria-selected={filter === "semua"}
             onClick={() => onFilter("semua")}
-            className={`-mb-px border-b-2 py-2 text-13 font-semibold transition ${
+            className={`flex items-center border-t-2 px-3 py-1.5 text-13 font-semibold transition ${
               filter === "semua"
-                ? "border-baja text-baja"
-                : "border-transparent text-baja-sedang hover:text-baja"
+                ? "border-t-baja bg-lembar text-baja"
+                : "border-t-transparent text-baja-sedang hover:text-baja"
             }`}
           >
             Semua (13)
           </button>
         </div>
       ) : (
-        <div className="border-b border-garis px-4 py-2">
-          <h2 className="text-14 font-semibold text-baja">13 titik inspeksi</h2>
+        <div className="flex items-center gap-2 border-b border-garis bg-rangka/45 px-4 py-1.5">
+          <h2 className="text-13 font-semibold text-baja">13 titik inspeksi</h2>
           <p className="text-12 text-baja-sedang">Lampu padam sampai artikel diperiksa.</p>
         </div>
       )}
 
       <table className="w-full table-fixed border-collapse">
         <colgroup>
-          <col className="w-6" />
-          <col className="w-7" />
+          <col className="w-8" />
           <col />
-          <col className="w-[136px]" />
+          <col className="w-[120px]" />
+          <col className="w-[104px]" />
         </colgroup>
+        <thead>
+          <tr className="h-8 border-b border-garis bg-lembar text-12 text-baja-sedang">
+            <th
+              scope="col"
+              className="border-l-[3px] border-transparent pl-2 text-left font-semibold"
+            >
+              No
+            </th>
+            <th scope="col" className="overflow-hidden pr-2 text-left font-semibold">
+              Titik inspeksi
+            </th>
+            <th scope="col" className="overflow-hidden px-2 text-left font-semibold">
+              Hasil ukur
+            </th>
+            <th scope="col" className="pl-2 pr-3 text-right font-semibold">
+              Status
+            </th>
+          </tr>
+        </thead>
         <tbody key={result?.checkedAt ?? "kosong"}>
           {tampil.length === 0 && (
             <tr>
@@ -203,36 +222,33 @@ export default function ChecklistList({
                 onClick={interaktif ? () => onSelect(item.id) : undefined}
                 onFocus={interaktif ? () => onSelect(item.id) : undefined}
                 onKeyDown={interaktif ? handleKeyDown : undefined}
-                className={`${item.ukur ? "h-[52px]" : "h-10"} border-b border-garis align-middle ${
+                className={`h-[52px] border-b border-garis align-middle ${
                   selected ? "bg-rangka/40" : ""
-                } ${interaktif ? "cursor-pointer" : ""}`}
+                } ${interaktif ? "cursor-pointer hover:bg-rangka/25" : ""}`}
               >
                 <td
                   className={`border-l-[3px] pl-2 align-middle ${
                     selected ? "border-l-baja" : "border-l-transparent"
                   }`}
                 >
-                  <span
-                    className={animate ? "lampu-nyala inline-flex" : "inline-flex"}
-                    style={animate ? { animationDelay: `${index * 30}ms` } : undefined}
-                  >
-                    <StatusBadge status={item.status} ukuran="sm" tampilkanKata={false} />
-                  </span>
-                </td>
-                <td className="angka align-middle text-12 font-semibold text-baja-sedang">
-                  {item.no}
+                  <span className="angka text-12 font-semibold text-baja-sedang">{item.no}</span>
                 </td>
                 <td className="overflow-hidden pr-2 align-middle">
                   <div className="flex items-center gap-2">
-                    <span className="truncate text-13 font-semibold text-baja">
+                    <span className="truncate text-13 font-semibold text-baja" title={item.title}>
                       {item.title}
                     </span>
                     {item.blocking && (
                       <span className="shrink-0 text-12 font-semibold text-merah-rm">Wajib</span>
                     )}
                   </div>
+                  {item.summary && (
+                    <p className="truncate text-12 text-baja-sedang" title={item.summary}>
+                      {item.summary}
+                    </p>
+                  )}
                 </td>
-                <td className="overflow-hidden pr-2 align-middle">
+                <td className="overflow-hidden px-2 align-middle">
                   {item.ukur ? (
                     <ToleranceGauge
                       nilai={item.ukur.nilai}
@@ -241,11 +257,17 @@ export default function ChecklistList({
                       satuan={item.ukur.satuan}
                       ringkas
                     />
-                  ) : item.summary ? (
-                    <span className="block truncate text-right text-12 text-baja-sedang">
-                      {item.summary}
-                    </span>
                   ) : null}
+                </td>
+                <td className="pl-2 pr-3 align-middle">
+                  <div className="flex justify-end">
+                    <span
+                      className={animate ? "lampu-nyala inline-flex" : "inline-flex"}
+                      style={animate ? { animationDelay: `${index * 30}ms` } : undefined}
+                    >
+                      <StatusBadge status={item.status} ukuran="md" />
+                    </span>
+                  </div>
                 </td>
               </tr>
             );

@@ -77,14 +77,17 @@ export default function ScoreCard({
   if (!result) {
     return (
       <section className="border-b border-garis bg-rangka px-4 py-4 text-baja" aria-live="polite">
-        <div className="flex flex-wrap items-baseline gap-4">
-          <div>
-            <p className="text-12 font-semibold text-baja-sedang">Skor</p>
-            <p className="angka text-[56px] font-bold leading-none text-baja-sedang sm:text-[72px]">
-              —
-            </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-baseline gap-3">
+            <div>
+              <p className="text-12 font-semibold text-baja-sedang">Skor</p>
+              <p className="angka text-[56px] font-bold leading-none text-baja-sedang sm:text-[72px]">
+                -
+              </p>
+            </div>
+            <span className="text-13 font-semibold text-baja-sedang">dari 100</span>
           </div>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 sm:pl-4">
             <p className="text-26 font-bold leading-tight text-baja">Belum diperiksa</p>
             <p className="mt-1 text-13 text-baja-sedang">
               Tempel artikel di panel kiri lalu tekan Periksa artikel.
@@ -121,7 +124,7 @@ export default function ScoreCard({
           <p className={`mt-1 text-13 ${tone.muted}`}>{tone.hint}</p>
           {result.blockingFailed > 0 && (
             <p className="mt-1 text-12 font-semibold">
-              {result.blockingFailed} poin wajib gagal — status tidak boleh “Siap Terbit”.
+              {result.blockingFailed} poin wajib gagal - status tidak boleh “Siap Terbit”.
             </p>
           )}
         </div>
@@ -145,7 +148,7 @@ export default function ScoreCard({
           className={`mt-2 flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-12 ${tone.border}`}
         >
           <span className="font-semibold">
-            Hasil usang — naskah atau data berubah setelah pemeriksaan terakhir.
+            Hasil usang - naskah atau data berubah setelah pemeriksaan terakhir.
           </span>
           {onReanalyze && (
             <button
