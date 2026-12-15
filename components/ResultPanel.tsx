@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import ChecklistList, { type InspectionFilter } from "./ChecklistList";
+import CountLegend from "./CountLegend";
 import DetailStandar from "./DetailStandar";
+import LampStrip from "./LampStrip";
 import ScoreCard from "./ScoreCard";
 import StructurePreview from "./StructurePreview";
 import { useChecker } from "./checker-context";
@@ -69,6 +71,25 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 border-b border-garis bg-lembar">
         <ScoreCard result={result} usang={usang} />
+      {result && (
+        <>
+          <LampStrip
+            rules={result.rules}
+            selectedNo={selected?.no ?? null}
+            onSelect={(no) => {
+              const found = result.rules.find((r) => r.no === no);
+              if (found) setSelectedId(found.id);
+            }}
+          />
+          <CountLegend rules={result.rules} />
+          <div className="angka flex flex-wrap gap-x-4 gap-y-1 border-b border-garis bg-rangka/40 px-4 py-1.5 text-12 text-baja-sedang">
+            <span>{result.parsed.wordCount.toLocaleString("id-ID")} kata</span>
+            <span>{result.parsed.h2Count} H2</span>
+            <span>{result.parsed.h3Count} H3</span>
+            <span>{result.parsed.images.length} gambar</span>
+          </div>
+        </>
+      )}
       </div>
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(340px,1fr)_minmax(300px,0.8fr)] lg:grid-rows-[minmax(0,1fr)]">

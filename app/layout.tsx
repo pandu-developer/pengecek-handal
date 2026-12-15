@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${archivo.variable} ${sourceSerif.variable}`}>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
         <CheckerProvider>
           <SiteHeader />
           <div className="flex min-h-0 flex-1 flex-col">{children}</div>

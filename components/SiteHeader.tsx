@@ -86,14 +86,6 @@ export default function SiteHeader() {
           </nav>
 
           <div className="ml-auto hidden items-center gap-1 lg:flex">
-            {result && usang && (
-              <span
-                className="mr-1 text-12 font-medium text-kuning-aman"
-                title="Naskah atau data berubah setelah pemeriksaan terakhir."
-              >
-                Hasil usang
-              </span>
-            )}
             <button
               ref={triggerRef}
               type="button"

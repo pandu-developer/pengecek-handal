@@ -12,6 +12,7 @@
 | ui-04 | Naskah bertanda dan panel Data | ✅ | 2026-12-15 | (commit ini) |
 | ui-05 | Header, dialog acuan, halaman validasi | ✅ | 2026-12-15 | (commit ini) |
 | ui-06 | Responsif, cetak, QA akhir | ✅ | 2026-12-15 | (commit ini) |
+| ui-07 | Skor, plat inspeksi, panel lampu, perbaikan satu layar | ✅ | 2026-12-15 | (commit ini) |
 
 ## Hasil Audit (diisi ui-00)
 
@@ -155,3 +156,10 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - **Cetak (`app/globals.css`):** `@media print` menyembunyikan `.no-print`, latar putih, teks `baja`, ukuran 11pt, tanpa bayangan, dan `break-inside: avoid` pada baris tabel dan `.print-item`.
 - **Pembersihan & Dokumentasi:** folder sementara `app/gaya/` dihapus; `README.md` diperbarui dengan bagian singkat "Tampilan dan desain".
 - **QA & Keterbatasan:** `npm run build` (5 rute) dan `npm run verify` (96/100 "Siap Terbit" kedua fixture, uji negatif 67/100) lulus. Uji visual browser/tangkapan layar di 5 ukuran, zoom 200%, dan cetak fisik belum dijalankan karena tidak ada browser di lingkungan ini.
+
+## Catatan ui-07 (Skor, Plat Inspeksi, Panel Lampu, Perbaikan Satu Layar)
+- **Perbaikan satu layar (`app/layout.tsx`):** `body` memakai `lg:h-dvh lg:overflow-hidden` (sebelumnya `min-h-screen`), sehingga halaman tidak scroll di desktop dan hanya panel internal yang scroll.
+- **Sumber skor:** `result.score` sudah dihitung di `lib/rules.ts` (bobot penuh untuk `ok`, setengah bobot untuk `warn`, 0 untuk `fail`, dan `info` tidak mengurangi skor bila dikonfirmasi); tidak ada perubahan pada `lib/` atau `scripts/`.
+- **Plat Inspeksi (`components/ScoreCard.tsx`):** blok berwarna solid sesuai status (`hijau-lampu`, `kuning-aman`, `merah-rm`), skor 72px dengan animasi hitung naik (dimatikan pada `prefers-reduced-motion`), metadata Artikel/Diperiksa, serta baris "Hasil usang" dipindah dari `SiteHeader.tsx` ke dalam plat.
+- **Panel Lampu & Legenda (`components/LampStrip.tsx`, `components/CountLegend.tsx`):** 13 sel lampu dengan navigasi panah kiri/kanan dan legenda hitungan Lulus/Peringatan/Gagal/Manual di `ResultPanel.tsx`.
+- **Verifikasi:** `npm run build` sukses (5 rute) dan `npm run verify` lulus (96/100 "Siap Terbit" kedua fixture, uji negatif 67/100), identik baseline.
