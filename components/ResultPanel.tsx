@@ -35,25 +35,24 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
   } = useChecker();
   const [filter, setFilter] = useState<InspectionFilter>("semua");
   const [baru, setBaru] = useState(false);
-  const [terakhir, setTerakhir] = useState<string | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
   const tabelRef = useRef<HTMLDivElement>(null);
 
   const kunci = result?.checkedAt ?? null;
-  if (kunci !== terakhir) {
-    setTerakhir(kunci);
+
+  useEffect(() => {
     const manualAwal = result?.inputs.featuredImageConfirmed ?? false;
-    setFilter(
-      result && perluDiperbaiki(result, manualAwal) ? "perlu" : "semua",
-    );
+    setFilter(result && perluDiperbaiki(result, manualAwal) ? "perlu" : "semua");
     if (result) {
       const awal =
         result.rules.find((rule) => rulePerluDiperbaiki(rule, manualAwal)) ??
         result.rules[0];
       setSelectedId(awal?.id ?? null);
+    } else {
+      setSelectedId(null);
     }
     setBaru(Boolean(result));
-  }
+  }, [result, setSelectedId]);
 
   useEffect(() => {
     detailRef.current?.scrollTo({ top: 0 });

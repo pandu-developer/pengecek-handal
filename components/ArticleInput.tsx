@@ -29,6 +29,7 @@ export default function ArticleInput({
   const editorRef = useRef<HTMLDivElement>(null);
   const {
     result,
+    setResult,
     usang,
     tandaiUsang,
     featuredImageConfirmed,
@@ -149,7 +150,7 @@ export default function ArticleInput({
     setTab("naskah");
     setInputError(null);
     refreshEmpty();
-    if (result) tandaiUsang();
+    setResult(null);
   }
 
   function handleFiles(files: FileList | null) {
