@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Source_Serif_4 } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
+import { CheckerProvider } from "@/components/checker-context";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -26,12 +27,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" className={`${archivo.variable} ${sourceSerif.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <div className="flex flex-1 flex-col">{children}</div>
-        <footer className="no-print border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-          Pengecek Artikel — dibuat untuk PKL. Analisis berjalan sepenuhnya di browser, tanpa server dan tanpa
-          database.
-        </footer>
+        <CheckerProvider>
+          <SiteHeader />
+          <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+          <footer className="no-print shrink-0 border-t border-garis bg-lembar py-3 text-center text-12 text-baja-sedang">
+            Pengecek Artikel — dibuat untuk PKL. Analisis berjalan sepenuhnya di browser, tanpa server dan
+            tanpa database.
+          </footer>
+        </CheckerProvider>
       </body>
     </html>
   );

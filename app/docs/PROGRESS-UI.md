@@ -7,7 +7,7 @@
 |--------|-----|--------|---------|--------|
 | ui-00 | Audit, branch, baseline | ✅ | 2026-12-15 | (commit ini) |
 | ui-01 | Fondasi desain (font, token, lampu, gauge) | ✅ | 2026-12-15 | (commit ini) |
-| ui-02 | Kerangka layout satu layar | ⬜ | | |
+| ui-02 | Kerangka layout satu layar | ✅ | 2026-12-15 | (commit ini) |
 | ui-03 | Tabel inspeksi dan panel detail | ⬜ | | |
 | ui-04 | Naskah bertanda dan panel Data | ⬜ | | |
 | ui-05 | Header, dialog acuan, halaman validasi | ⬜ | | |
@@ -114,3 +114,12 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - Halaman sementara `app/gaya/page.tsx` menampilkan 5 lampu × 2 ukuran, 6 contoh gauge, dan contoh tipografi. Akan dihapus di UI-06.
 - **Kontras terukur** (WCAG): `hijau-lampu` di `lembar` **5,02:1** dan `kuning-teks` di `lembar` **5,33:1** adalah dua kombinasi teks terendah yang dipakai. Semua teks ≥ 4,5:1. Catatan: `baja-sedang` di `rangka` 4,09:1 dan `merah-rm` di `rangka` 4,37:1 **tidak dipakai sebagai teks**.
 - Verifikasi: `npm run build` sukses (6 rute termasuk `/gaya`), `npm run verify` tetap lulus dengan status 13 standar identik baseline. Tidak ada skrip lint. Tangkapan layar tidak bisa diambil (tanpa browser).
+
+## Catatan ui-02 (Kerangka Layout Satu Layar)
+- **State bersama:** `components/checker-context.tsx` (`CheckerProvider` + `useChecker`) membungkus layout. `result` kini dipakai `app/page.tsx` dan `SiteHeader`; hilangnya prop-drilling tombol laporan.
+- **Header:** `SiteHeader` jadi rangka `baja` 48px, logo RM kotak kecil radius 3px, nav aktif bergaris bawah 2px, aksi laporan (Salin/Unduh/Cetak) pindah dari `ResultPanel` ke header dan nonaktif bila belum ada hasil. "Acuan standar" membuka `<dialog>` sementara (final di UI-05). Nav/aksi disembunyikan di bawah `md`/`lg` sementara — menu ponsel dibuat di UI-06.
+- **Layout:** `app/page.tsx` memakai grid `minmax(380px,40%) 1fr` + `100dvh` efektif dengan `lg:min-h-0 lg:overflow-hidden`; tiap panel `overflow-auto` sendiri (scroll internal). Di bawah 1024px kolom bertumpuk dan halaman boleh scroll.
+- **Panel kiri:** `ArticleInput` dipecah jadi tab `Naskah`/`Data` (`role=tablist`), konten tab tetap ter-mount via `hidden` agar teks `contentEditable` tidak hilang. Footer tetap terlihat: `Periksa artikel` (36px), `Bersihkan`, menu `Contoh`. Label `Data (n belum)` dihitung dari tag/kategori/gambar unggulan.
+- **Panel kanan:** `ScoreCard` jadi satu baris vonis 26px + ringkasan kecil (Kata/H2/H3/Gambar), tanpa lingkaran skor/ubin. `ResultPanel` menyusun vonis → grid tabel (`ChecklistList`) + detail (`StructurePreview` + `IssueList`). Sebelum hasil: 13 baris lampu padam + placeholder detail.
+- **Dihapus:** lingkaran skor, 4 ubin, kartu Prioritas Perbaikan, blok acuan & "Cara Tool Membaca" di dasar halaman, tombol ekspor ganda.
+- Verifikasi: `npm run build` sukses; `npm run verify` lulus dengan status 13 standar identik baseline; render `/` dan `/validasi` (HTTP 200) dicek via `next start` + `Invoke-WebRequest`. Interaksi klik/tab belum diuji di browser (tidak tersedia).

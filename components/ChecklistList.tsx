@@ -1,44 +1,72 @@
 import StatusBadge from "./StatusBadge";
-import type { AnalysisResult } from "@/lib/types";
+import { STANDARDS } from "./standards";
+import type { AnalysisResult, RuleStatus } from "@/lib/types";
 
-export default function ChecklistList({ result }: { result: AnalysisResult }) {
+interface Baris {
+  id: string;
+  no: number;
+  title: string;
+  status: RuleStatus | "belum";
+  blocking?: boolean;
+  summary?: string;
+  standard?: string;
+  detail?: string[];
+}
+
+export default function ChecklistList({ result }: { result: AnalysisResult | null }) {
+  const baris: Baris[] = result
+    ? result.rules.map((rule) => ({
+        id: rule.id,
+        no: rule.no,
+        title: rule.title,
+        status: rule.status,
+        blocking: rule.blocking,
+        summary: rule.summary,
+        standard: rule.standard,
+        detail: rule.detail,
+      }))
+    : STANDARDS.map((standard) => ({
+        id: `standar-${standard.no}`,
+        no: standard.no,
+        title: standard.bagian,
+        status: "belum" as const,
+      }));
+
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 px-4 py-3">
-        <h2 className="text-sm font-bold text-slate-900">Rincian 13 Poin Standar</h2>
-        <p className="text-xs text-slate-500">
-          <span className="font-semibold">Wajib</span> = bila gagal, artikel tidak boleh berstatus “Siap
-          Terbit”.
-        </p>
+    <section>
+      <div className="border-b border-garis px-4 py-2">
+        <h2 className="text-14 font-semibold text-baja">13 titik inspeksi</h2>
+        {!result && (
+          <p className="text-12 text-baja-sedang">Lampu padam sampai artikel diperiksa.</p>
+        )}
       </div>
 
-      <ul className="divide-y divide-slate-100">
-        {result.rules.map((rule) => (
-          <li key={rule.id} className="px-4 py-3">
-            <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-500">
-                {rule.no}
+      <ol className="divide-y divide-garis">
+        {baris.map((item) => (
+          <li key={item.id} className="px-4 py-2">
+            <div className="flex items-start gap-2">
+              <StatusBadge status={item.status} ukuran="sm" tampilkanKata={Boolean(result)} />
+              <span className="angka mt-0.5 w-5 shrink-0 text-12 font-semibold text-baja-sedang">
+                {item.no}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-sm font-semibold text-slate-800">{rule.title}</h3>
-                  {rule.blocking && (
-                    <span className="rounded bg-rose-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-rose-600">
-                      Wajib
-                    </span>
+                  <h3 className="text-13 font-semibold text-baja">{item.title}</h3>
+                  {item.blocking && (
+                    <span className="text-12 font-semibold text-merah-rm">Wajib</span>
                   )}
-                  <span className="ml-auto">
-                    <StatusBadge status={rule.status} />
-                  </span>
                 </div>
-                <p className="mt-1 text-xs text-slate-600">{rule.summary}</p>
-                <p className="mt-0.5 text-[11px] text-slate-400">Standar: {rule.standard}</p>
-
-                {rule.detail && (
-                  <ul className="mt-2 space-y-1 rounded-lg bg-slate-50 px-3 py-2">
-                    {rule.detail.map((item, index) => (
-                      <li key={index} className="text-[11px] leading-relaxed text-slate-600">
-                        {item}
+                {item.summary && (
+                  <p className="mt-0.5 text-12 text-baja-sedang">{item.summary}</p>
+                )}
+                {item.standard && (
+                  <p className="mt-0.5 text-12 text-baja-sedang">Standar: {item.standard}</p>
+                )}
+                {item.detail && (
+                  <ul className="mt-1 space-y-0.5">
+                    {item.detail.map((line, index) => (
+                      <li key={index} className="text-12 text-baja-sedang">
+                        {line}
                       </li>
                     ))}
                   </ul>
@@ -47,7 +75,7 @@ export default function ChecklistList({ result }: { result: AnalysisResult }) {
             </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }
