@@ -8,7 +8,7 @@
 | ui-00 | Audit, branch, baseline | ✅ | 2026-12-15 | (commit ini) |
 | ui-01 | Fondasi desain (font, token, lampu, gauge) | ✅ | 2026-12-15 | (commit ini) |
 | ui-02 | Kerangka layout satu layar | ✅ | 2026-12-15 | (commit ini) |
-| ui-03 | Tabel inspeksi dan panel detail | ⬜ | | |
+| ui-03 | Tabel inspeksi dan panel detail | ✅ | 2026-12-15 | (commit ini) |
 | ui-04 | Naskah bertanda dan panel Data | ⬜ | | |
 | ui-05 | Header, dialog acuan, halaman validasi | ⬜ | | |
 | ui-06 | Responsif, cetak, QA akhir | ⬜ | | |
@@ -126,3 +126,13 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - **Panel kanan:** `ScoreCard` jadi satu baris vonis 26px + ringkasan kecil (Kata/H2/H3/Gambar), tanpa lingkaran skor/ubin. `ResultPanel` menyusun vonis → grid tabel (`ChecklistList`) + detail (`StructurePreview` + `IssueList`). Sebelum hasil: 13 baris lampu padam + placeholder detail.
 - **Dihapus:** lingkaran skor, 4 ubin, kartu Prioritas Perbaikan, blok acuan & "Cara Tool Membaca" di dasar halaman, tombol ekspor ganda.
 - Verifikasi: `npm run build` sukses; `npm run verify` lulus dengan status 13 standar identik baseline; render `/` dan `/validasi` (HTTP 200) dicek via `next start` + `Invoke-WebRequest`. Interaksi klik/tab belum diuji di browser (tidak tersedia).
+
+## Catatan ui-03 (Tabel Inspeksi dan Panel Detail)
+- **Data aditif (commit `593631e`):** `RuleResult.ukur` diisi untuk S01, S04, S09, S10, S11 dan `RuleResult.temuan` ber-lokasi untuk S02–S08, S13. Semua diambil dari perhitungan yang sudah ada; `detail`, status, dan skor tidak berubah.
+- **Tabel:** `ChecklistList` menjadi `<table>` dengan baris dapat difokuskan; kolom lampu, nomor, nama (+ penanda "Wajib" teks merah), dan nilai/gauge. Filter tab "Perlu diperbaiki (n)" / "Semua (13)" memakai garis bawah; default "Perlu diperbaiki" bila n > 0. Baris 40px (52px bila ada gauge), pemisah 1px, baris terpilih bergaris kiri 3px `baja` + latar `rangka/40`.
+- **Keyboard:** panah atas/bawah, Home/End memindahkan pilihan; Enter memindahkan fokus ke panel detail. Fokus terlihat (ring 2px `baja`).
+- **Animasi:** lampu menyala berurutan 30ms per baris hanya saat `checkedAt` hasil berubah; kelas `lampu-nyala` (120ms, total ±480ms) dimatikan total pada `prefers-reduced-motion`.
+- **Panel detail:** tanpa pilihan menampilkan "Struktur artikel" (heading berindentasi, jumlah paragraf tabular, lampu peringatan bila di luar 2–3). Dengan pilihan: nomor/nama/status sticky, ringkasan, gauge penuh, Temuan berstruktur (lokasi, pesan, saran, tombol "Lihat di naskah"), kutipan Standar dari `lib/config.ts`, dan centang "Sudah saya periksa" untuk S12.
+- **State:** `featuredImageConfirmed` diangkat ke `CheckerProvider` agar tab Data dan panel detail memakai centang yang sama. `ScoreCard` menerima prop `usang?` (belum diaktifkan; disambungkan di UI-04). "Lihat di naskah" masih `console.debug` sampai `NaskahView` dibuat di UI-04.
+- **Verifikasi:** `npm run build` sukses (`/`, `/validasi`, `/gaya`); `npm run verify` identik baseline (96/100 kedua fixture, uji negatif 67/100); `/` dan `/validasi` HTTP 200 via `next start`. Tidak ada browser/tangkapan layar.
+- **Uji manual yang disarankan:** buka `/`, pilih Contoh → hand-sprayer, klik Periksa artikel; cek vonis + filter bawaan; pilih S10 lalu S12; coba panah, Home/End, Enter; centang "Sudah saya periksa"; ganti ke "Semua (13)"; klik "Lihat di naskah" dan cek `console.debug`; pastikan gauge S01, S04, S09, S10, S11 tampil dengan nilai benar.

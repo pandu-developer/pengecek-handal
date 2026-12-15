@@ -5,6 +5,7 @@ import { STANDARD } from "@/lib/config";
 import { FIXTURES } from "@/lib/fixtures";
 import { parseArticle, sanitizePastedHtml } from "@/lib/parse";
 import { analyze } from "@/lib/rules";
+import { useChecker } from "@/components/checker-context";
 import type { AnalysisResult, UploadedImage } from "@/lib/types";
 
 const DEFAULT_CATEGORIES = ["Artikel Proses", "Wawasan Produk"];
@@ -26,12 +27,12 @@ export default function ArticleInput({
   onResult: (result: AnalysisResult) => void;
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
+  const { featuredImageConfirmed, setFeaturedImageConfirmed } = useChecker();
   const [tab, setTab] = useState<Tab>("naskah");
   const [empty, setEmpty] = useState(true);
   const [tags, setTags] = useState("");
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const [uploads, setUploads] = useState<UploadedImage[]>([]);
-  const [featured, setFeatured] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fixtureSlug, setFixtureSlug] = useState("");
   const [customCategories, setCustomCategories] = useState<string[]>([]);
@@ -50,7 +51,7 @@ export default function ArticleInput({
 
   const tagOk = tagCount >= STANDARD.tags.min;
   const categoryOk = categories.length >= STANDARD.categories.min;
-  const belum = (tagOk ? 0 : 1) + (categoryOk ? 0 : 1) + (featured ? 0 : 1);
+  const belum = (tagOk ? 0 : 1) + (categoryOk ? 0 : 1) + (featuredImageConfirmed ? 0 : 1);
 
   // Muat kategori tambahan yang pernah disimpan pengguna.
   useEffect(() => {
@@ -105,7 +106,7 @@ export default function ArticleInput({
     setTags(fixture.tags.join(", "));
     setCategories(fixture.categories);
     setUploads([]);
-    setFeatured(false);
+    setFeaturedImageConfirmed(false);
     setError(null);
     setTab("naskah");
   }
@@ -115,7 +116,7 @@ export default function ArticleInput({
     setTags("");
     setCategories(DEFAULT_CATEGORIES);
     setUploads([]);
-    setFeatured(false);
+    setFeaturedImageConfirmed(false);
     setError(null);
     setFixtureSlug("");
     refreshEmpty();
@@ -186,7 +187,7 @@ export default function ArticleInput({
         tags,
         categories,
         uploadedImages: uploads,
-        featuredImageConfirmed: featured,
+        featuredImageConfirmed,
       });
       onResult(result);
     } catch (err) {
@@ -401,8 +402,8 @@ export default function ArticleInput({
           <label className="flex items-start gap-2 border border-garis p-2 text-12 text-baja-sedang">
             <input
               type="checkbox"
-              checked={featured}
-              onChange={(event) => setFeatured(event.target.checked)}
+              checked={featuredImageConfirmed}
+              onChange={(event) => setFeaturedImageConfirmed(event.target.checked)}
               className="mt-0.5 h-4 w-4 accent-[#c8102e]"
             />
             <span>

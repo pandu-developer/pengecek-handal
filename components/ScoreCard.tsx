@@ -9,7 +9,13 @@ function Ringkasan({ label, nilai }: { label: string; nilai: string }) {
   );
 }
 
-export default function ScoreCard({ result }: { result: AnalysisResult | null }) {
+export default function ScoreCard({
+  result,
+  usang = false,
+}: {
+  result: AnalysisResult | null;
+  usang?: boolean;
+}) {
   if (!result) {
     return (
       <section className="px-4 py-3" aria-live="polite">
@@ -41,6 +47,9 @@ export default function ScoreCard({ result }: { result: AnalysisResult | null })
         <Ringkasan label="H3" nilai={String(result.parsed.h3Count)} />
         <Ringkasan label="Gambar" nilai={String(result.parsed.images.length)} />
       </dl>
+      {usang && (
+        <p className="mt-1 text-12 text-kuning-teks">Hasil ini dari naskah sebelumnya.</p>
+      )}
     </section>
   );
 }

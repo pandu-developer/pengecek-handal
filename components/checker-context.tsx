@@ -6,14 +6,22 @@ import type { AnalysisResult } from "@/lib/types";
 interface CheckerState {
   result: AnalysisResult | null;
   setResult: (result: AnalysisResult | null) => void;
+  /** Status centang manual untuk standar 12 (gambar unggulan). */
+  featuredImageConfirmed: boolean;
+  setFeaturedImageConfirmed: (value: boolean) => void;
 }
 
 const CheckerContext = createContext<CheckerState | null>(null);
 
 export function CheckerProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [featuredImageConfirmed, setFeaturedImageConfirmed] = useState(false);
   return (
-    <CheckerContext.Provider value={{ result, setResult }}>{children}</CheckerContext.Provider>
+    <CheckerContext.Provider
+      value={{ result, setResult, featuredImageConfirmed, setFeaturedImageConfirmed }}
+    >
+      {children}
+    </CheckerContext.Provider>
   );
 }
 
