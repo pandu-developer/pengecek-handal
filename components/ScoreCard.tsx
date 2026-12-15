@@ -1,103 +1,166 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import type { AnalysisResult } from "@/lib/types";
 
-const TONES = {
+const PLAT_TONES = {
   "Siap Terbit": {
-    stroke: "#059669",
-    number: "text-emerald-600",
-    chip: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    bg: "bg-hijau-lampu text-lembar",
+    muted: "text-lembar/95",
+    border: "border-lembar/25",
+    btn: "bg-lembar text-hijau-lampu hover:bg-lembar/90",
     hint: "Artikel sudah memenuhi seluruh poin wajib dan siap diunggah.",
   },
   "Perlu Revisi": {
-    stroke: "#d97706",
-    number: "text-amber-600",
-    chip: "bg-amber-50 text-amber-700 ring-amber-200",
+    bg: "bg-kuning-aman text-baja",
+    muted: "text-baja/80",
+    border: "border-baja/20",
+    btn: "bg-baja text-lembar hover:bg-baja/90",
     hint: "Ada poin yang perlu diperbaiki sebelum artikel diterbitkan.",
   },
   "Belum Memenuhi": {
-    stroke: "#e11d48",
-    number: "text-rose-600",
-    chip: "bg-rose-50 text-rose-700 ring-rose-200",
+    bg: "bg-merah-rm text-lembar",
+    muted: "text-lembar/95",
+    border: "border-lembar/25",
+    btn: "bg-lembar text-merah-rm hover:bg-lembar/90",
     hint: "Banyak poin wajib belum terpenuhi. Perbaiki dulu sebelum lanjut.",
   },
 } as const;
 
-export default function ScoreCard({ result }: { result: AnalysisResult }) {
-  const tone = TONES[result.status];
-  const radius = 54;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - Math.max(0, Math.min(100, result.score)) / 100);
+export default function ScoreCard({
+  result,
+  usang = false,
+  onReanalyze,
+}: {
+  result: AnalysisResult | null;
+  usang?: boolean;
+  onReanalyze?: () => void;
+}) {
+  const [displayScore, setDisplayScore] = useState(result?.score ?? 0);
+  const lastCheckedRef = useRef<string | null>(null);
 
-  const ok = result.rules.filter((rule) => rule.status === "ok").length;
-  const warn = result.rules.filter((rule) => rule.status === "warn").length;
-  const fail = result.rules.filter((rule) => rule.status === "fail").length;
-  const info = result.rules.filter((rule) => rule.status === "info").length;
+  useEffect(() => {
+    if (!result) {
+      setDisplayScore(0);
+      lastCheckedRef.current = null;
+      return;
+    }
+    if (lastCheckedRef.current === result.checkedAt) return;
+    lastCheckedRef.current = result.checkedAt;
 
-  return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-col items-center gap-6 sm:flex-row">
-        <div className="relative h-36 w-36 shrink-0">
-          <svg viewBox="0 0 132 132" className="h-full w-full -rotate-90">
-            <circle cx="66" cy="66" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="12" />
-            <circle
-              cx="66"
-              cy="66"
-              r={radius}
-              fill="none"
-              stroke={tone.stroke}
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeDasharray={circumference}
-              strokeDashoffset={offset}
-            />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`text-3xl font-black ${tone.number}`}>{result.score}</span>
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-              dari 100
-            </span>
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setDisplayScore(result.score);
+      return;
+    }
+
+    const target = result.score;
+    const delay = 480;
+    const duration = 360;
+    const start = performance.now();
+    let raf = 0;
+    setDisplayScore(0);
+
+    function step(now: number) {
+      const t = Math.min(1, Math.max(0, (now - start - delay) / duration));
+      setDisplayScore(Math.round(target * t));
+      if (t < 1) {
+        raf = requestAnimationFrame(step);
+      }
+    }
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [result]);
+
+  if (!result) {
+    return (
+      <section className="border-b border-garis bg-rangka px-4 py-4 text-baja" aria-live="polite">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-baseline gap-3">
+            <div>
+              <p className="text-12 font-semibold text-baja-sedang">Skor</p>
+              <p className="angka text-[56px] font-bold leading-none text-baja-sedang sm:text-[72px]">
+                -
+              </p>
+            </div>
+            <span className="text-13 font-semibold text-baja-sedang">dari 100</span>
+          </div>
+          <div className="min-w-0 flex-1 sm:pl-4">
+            <p className="text-26 font-bold leading-tight text-baja">Belum diperiksa</p>
+            <p className="mt-1 text-13 text-baja-sedang">
+              Tempel artikel di panel kiri lalu tekan Periksa artikel.
+            </p>
           </div>
         </div>
+      </section>
+    );
+  }
 
-        <div className="min-w-0 flex-1 text-center sm:text-left">
-          <span
-            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ring-1 ${tone.chip}`}
-          >
-            {result.status}
-          </span>
-          <p className="mt-2 text-sm text-slate-600">{tone.hint}</p>
+  const tone = PLAT_TONES[result.status];
+  const titleBlock = result.parsed.blocks.find((b) => b.kind === "heading");
+  const articleTitle = titleBlock ? titleBlock.text : "Tanpa judul";
+  const checkedTime = new Date(result.checkedAt).toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
-          <dl className="mt-4 grid grid-cols-4 gap-2 text-center">
-            <div className="rounded-lg bg-emerald-50 py-2">
-              <dt className="text-[11px] font-semibold text-emerald-700">Lulus</dt>
-              <dd className="text-lg font-black text-emerald-700">{ok}</dd>
-            </div>
-            <div className="rounded-lg bg-amber-50 py-2">
-              <dt className="text-[11px] font-semibold text-amber-700">Peringatan</dt>
-              <dd className="text-lg font-black text-amber-700">{warn}</dd>
-            </div>
-            <div className="rounded-lg bg-rose-50 py-2">
-              <dt className="text-[11px] font-semibold text-rose-700">Gagal</dt>
-              <dd className="text-lg font-black text-rose-700">{fail}</dd>
-            </div>
-            <div className="rounded-lg bg-slate-100 py-2">
-              <dt className="text-[11px] font-semibold text-slate-600">Manual</dt>
-              <dd className="text-lg font-black text-slate-600">{info}</dd>
-            </div>
-          </dl>
+  return (
+    <section className={`border-b border-garis px-4 py-4 ${tone.bg}`} aria-live="polite">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex items-baseline gap-3">
+          <div>
+            <p className={`text-12 font-semibold ${tone.muted}`}>Skor</p>
+            <p className="angka text-[56px] font-bold leading-none sm:text-[72px]">
+              {displayScore}
+            </p>
+          </div>
+          <span className={`text-13 font-semibold ${tone.muted}`}>dari 100</span>
+        </div>
 
+        <div className="min-w-0 flex-1 sm:pl-4">
+          <p className="text-26 font-bold leading-tight">{result.status}</p>
+          <p className={`mt-1 text-13 ${tone.muted}`}>{tone.hint}</p>
           {result.blockingFailed > 0 && (
-            <p className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
-              {result.blockingFailed} poin wajib gagal — status tidak boleh “Siap Terbit”.
+            <p className="mt-1 text-12 font-semibold">
+              {result.blockingFailed} poin wajib gagal - status tidak boleh “Siap Terbit”.
             </p>
           )}
-
-          <p className="mt-3 text-[11px] text-slate-400">
-            {result.parsed.wordCount.toLocaleString("id-ID")} kata · {result.parsed.h2Count} H2 ·{" "}
-            {result.parsed.h3Count} H3 · {result.parsed.images.length} gambar
-            {result.parsed.inferredHeadings ? " · heading ditebak dari teks tebal" : ""}
-          </p>
         </div>
       </div>
+
+      <dl
+        className={`mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t pt-2 text-12 ${tone.border} ${tone.muted}`}
+      >
+        <div className="flex min-w-0 items-baseline gap-1.5">
+          <dt className="shrink-0 font-semibold">Artikel:</dt>
+          <dd className="truncate">{articleTitle}</dd>
+        </div>
+        <div className="flex shrink-0 items-baseline gap-1.5">
+          <dt className="font-semibold">Diperiksa:</dt>
+          <dd className="angka">{checkedTime}</dd>
+        </div>
+      </dl>
+
+      {usang && (
+        <div
+          className={`mt-2 flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-12 ${tone.border}`}
+        >
+          <span className="font-semibold">
+            Hasil usang - naskah atau data berubah setelah pemeriksaan terakhir.
+          </span>
+          {onReanalyze && (
+            <button
+              type="button"
+              onClick={onReanalyze}
+              className={`rounded-kontrol px-2.5 py-1 text-12 font-semibold transition ${tone.btn}`}
+            >
+              Periksa ulang
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }

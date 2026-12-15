@@ -1,33 +1,108 @@
 import type { RuleStatus } from "@/lib/types";
 
-const STYLES: Record<RuleStatus, string> = {
-  ok: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  warn: "bg-amber-50 text-amber-700 ring-amber-200",
-  fail: "bg-rose-50 text-rose-700 ring-rose-200",
-  info: "bg-slate-100 text-slate-600 ring-slate-200",
-};
+type LampStatus = RuleStatus | "belum";
+type LampSize = "xs" | "sm" | "md";
 
-const LABELS: Record<RuleStatus, string> = {
+interface StatusBadgeProps {
+  status: LampStatus;
+  /** xs = 8px (catatan naskah), sm = 10px (panel/legenda), md = 14px (tabel/detail). */
+  ukuran?: LampSize;
+  /** Bila false, kata tetap ada untuk pembaca layar (sr-only). */
+  tampilkanKata?: boolean;
+}
+
+const LABELS: Record<LampStatus, string> = {
   ok: "Lulus",
   warn: "Peringatan",
   fail: "Gagal",
   info: "Manual",
+  belum: "Belum diperiksa",
 };
 
-const ICONS: Record<RuleStatus, string> = {
-  ok: "✓",
-  warn: "!",
-  fail: "✕",
-  info: "i",
-};
+const UKURAN_PX: Record<LampSize, number> = { xs: 8, sm: 10, md: 14 };
 
-export default function StatusBadge({ status }: { status: RuleStatus }) {
+function Lamp({ status, px }: { status: LampStatus; px: number }) {
+  const common = {
+    width: px,
+    height: px,
+    viewBox: "0 0 12 12",
+    "aria-hidden": true,
+    focusable: false,
+    className: "shrink-0",
+  } as const;
+
+  switch (status) {
+    case "ok":
+      return (
+        <svg {...common}>
+          <circle cx="6" cy="6" r="5" fill="var(--color-hijau-lampu)" />
+        </svg>
+      );
+    case "warn":
+      return (
+        <svg {...common}>
+          <polygon
+            points="6,1 11,10.5 1,10.5"
+            fill="var(--color-kuning-aman)"
+            stroke="var(--color-baja)"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "fail":
+      return (
+        <svg {...common}>
+          <rect x="1" y="1" width="10" height="10" fill="var(--color-merah-rm)" />
+        </svg>
+      );
+    case "info":
+      return (
+        <svg {...common}>
+          <circle
+            cx="6"
+            cy="6"
+            r="4.2"
+            fill="none"
+            stroke="var(--color-biru-manual)"
+            strokeWidth="2.2"
+          />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle
+            cx="6"
+            cy="6"
+            r="5"
+            fill="var(--color-garis)"
+            fillOpacity="0.6"
+            stroke="var(--color-garis)"
+            strokeWidth="1"
+          />
+        </svg>
+      );
+  }
+}
+
+export default function StatusBadge({
+  status,
+  ukuran = "md",
+  tampilkanKata = true,
+}: StatusBadgeProps) {
+  const label = LABELS[status];
+  const visible = status === "belum" ? "" : label;
+  const px = UKURAN_PX[ukuran];
+
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ring-1 ${STYLES[status]}`}
-    >
-      <span aria-hidden>{ICONS[status]}</span>
-      {LABELS[status]}
+    <span className="inline-flex items-center gap-1.5" role="img" aria-label={label}>
+      <Lamp status={status} px={px} />
+      {tampilkanKata ? (
+        visible ? <span className="text-12 font-medium text-baja">{visible}</span> : null
+      ) : (
+        <span className="sr-only">{label}</span>
+      )}
     </span>
   );
 }

@@ -168,3 +168,11 @@ Skor 96 (bukan 100) karena **kategori di kedua artikel live memang hanya 1** (â€
 - Parser memakai `DOMParser` bawaan browser; tidak ada library parsing tambahan di runtime
 - Uji CLI memakai `tsx` + `linkedom` (devDependency saja)
 - Cetak PDF memakai stylesheet `@media print` â€” tidak perlu library PDF
+
+---
+
+## 8. Tampilan dan desain
+
+- **Konsep & token:** Lembar inspeksi mutu (`app/globals.css` blok `@theme`: `baja`, `rangka`, `lembar`, `garis`, `merah-rm`, `hijau-lampu`, `kuning-aman`, `kuning-teks`, `biru-manual`).
+- **Font:** `Archivo` (`--font-ui`) untuk antarmuka & tabel, `Source Serif 4` (`--font-naskah`) untuk naskah artikel (dimuat via `next/font/google` di `app/layout.tsx`).
+- **Komponen utama:** `SiteHeader.tsx` + `StandardDialog.tsx` (header & dialog acuan), `ArticleInput.tsx` + `NaskahView.tsx` + `DataPanel.tsx` (panel kiri), `ResultPanel.tsx` + `ChecklistList.tsx` + `ToleranceGauge.tsx` + `StatusBadge.tsx` (panel kanan).
