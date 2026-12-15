@@ -171,12 +171,20 @@ body {
     display: none !important;
   }
   body {
-    background: #fff;
+    background: #ffffff !important;
+    color: var(--color-baja) !important;
+    font-size: 11pt !important;
   }
   .print-area {
     box-shadow: none !important;
     border: 0 !important;
     padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  tr,
+  .print-item {
+    break-inside: avoid;
   }
   @page {
     margin: 14mm;

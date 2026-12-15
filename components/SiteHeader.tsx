@@ -36,6 +36,7 @@ export default function SiteHeader() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const disabled = !result;
@@ -66,7 +67,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="no-print flex h-12 shrink-0 items-center border-b border-baja bg-baja text-lembar">
+      <header className="no-print relative flex h-11 shrink-0 items-center border-b border-baja bg-baja text-lembar md:h-12">
         <div className="flex w-full items-center gap-4 px-3 lg:px-4">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-kontrol bg-merah-rm text-12 font-bold text-lembar">
@@ -139,7 +140,80 @@ export default function SiteHeader() {
               Cetak
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Menu"
+            className="ml-auto flex min-h-[40px] items-center rounded-kontrol px-3 text-13 font-medium text-lembar hover:bg-white/10 lg:hidden"
+          >
+            Menu
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="absolute right-3 top-full z-40 mt-1 w-56 border border-garis bg-lembar py-1 text-baja shadow-[0_8px_24px_rgba(30,41,59,0.2)] lg:hidden">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-[40px] items-center px-3 text-13 font-medium hover:bg-rangka"
+            >
+              Pengecekan
+            </Link>
+            <Link
+              href="/validasi"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-[40px] items-center px-3 text-13 font-medium hover:bg-rangka"
+            >
+              Validasi Mesin
+            </Link>
+            <div className="my-1 border-t border-garis" />
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setDialogOpen(true);
+              }}
+              className="flex min-h-[40px] w-full items-center px-3 text-left text-13 font-medium hover:bg-rangka"
+            >
+              Acuan standar
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                handleCopy();
+                setMobileMenuOpen(false);
+              }}
+              disabled={disabled}
+              className="flex min-h-[40px] w-full items-center px-3 text-left text-13 font-medium hover:bg-rangka disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {copied ? "Tersalin" : "Salin laporan"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                handleDownload();
+                setMobileMenuOpen(false);
+              }}
+              disabled={disabled}
+              className="flex min-h-[40px] w-full items-center px-3 text-left text-13 font-medium hover:bg-rangka disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Unduh .txt
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                handlePrint();
+                setMobileMenuOpen(false);
+              }}
+              disabled={disabled}
+              className="flex min-h-[40px] w-full items-center px-3 text-left text-13 font-medium hover:bg-rangka disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Cetak
+            </button>
+          </div>
+        )}
       </header>
 
       <StandardDialog

@@ -11,7 +11,7 @@
 | ui-03 | Tabel inspeksi dan panel detail | ✅ | 2026-12-15 | (commit ini) |
 | ui-04 | Naskah bertanda dan panel Data | ✅ | 2026-12-15 | (commit ini) |
 | ui-05 | Header, dialog acuan, halaman validasi | ✅ | 2026-12-15 | (commit ini) |
-| ui-06 | Responsif, cetak, QA akhir | ⬜ | | |
+| ui-06 | Responsif, cetak, QA akhir | ✅ | 2026-12-15 | (commit ini) |
 
 ## Hasil Audit (diisi ui-00)
 
@@ -149,3 +149,9 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - **Halaman `/validasi` (`app/validasi/page.tsx`):** diperbarui ke bahasa visual rangka baja + panel lembar putih, garis 1px, angka tabular, dan `StatusBadge` lampu berbentuk tanpa mengubah logika validasi.
 - **Galat & 404 (`app/not-found.tsx`, `app/error.tsx`):** halaman sederhana dengan gaya yang sama dan satu aksi utama ("Kembali ke Pengecekan" / "Coba lagi").
 - **Verifikasi:** `npm run build` sukses dan `npm run verify` lulus (96/100 "Siap Terbit" kedua fixture, uji negatif 67/100), identik baseline.
+
+## Catatan ui-06 (Responsif, Cetak, Aksesibilitas, Pembersihan)
+- **Header & Menu Ponsel (`components/SiteHeader.tsx`):** tinggi 44px di ponsel (`md:h-12` 48px di tablet/desktop), tombol "Menu" (target sentuh ≥ 40px) dengan dropdown berisi navigasi, Acuan standar, Salin laporan, Unduh .txt, dan Cetak.
+- **Cetak (`app/globals.css`):** `@media print` menyembunyikan `.no-print`, latar putih, teks `baja`, ukuran 11pt, tanpa bayangan, dan `break-inside: avoid` pada baris tabel dan `.print-item`.
+- **Pembersihan & Dokumentasi:** folder sementara `app/gaya/` dihapus; `README.md` diperbarui dengan bagian singkat "Tampilan dan desain".
+- **QA & Keterbatasan:** `npm run build` (5 rute) dan `npm run verify` (96/100 "Siap Terbit" kedua fixture, uji negatif 67/100) lulus. Uji visual browser/tangkapan layar di 5 ukuran, zoom 200%, dan cetak fisik belum dijalankan karena tidak ada browser di lingkungan ini.
