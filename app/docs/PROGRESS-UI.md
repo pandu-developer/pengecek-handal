@@ -1,0 +1,107 @@
+# PROGRESS-UI: Redesign Pengecek Artikel
+
+> Dibaca AI di awal setiap prompt, diperbarui di akhir setiap prompt.
+> Status: ⬜ belum | 🔄 sedang | ✅ selesai | ⚠️ selesai dengan catatan
+
+| Prompt | Isi | Status | Tanggal | Commit |
+|--------|-----|--------|---------|--------|
+| ui-00 | Audit, branch, baseline | ✅ | 2026-12-15 | (commit ini) |
+| ui-01 | Fondasi desain (font, token, lampu, gauge) | ⬜ | | |
+| ui-02 | Kerangka layout satu layar | ⬜ | | |
+| ui-03 | Tabel inspeksi dan panel detail | ⬜ | | |
+| ui-04 | Naskah bertanda dan panel Data | ⬜ | | |
+| ui-05 | Header, dialog acuan, halaman validasi | ⬜ | | |
+| ui-06 | Responsif, cetak, QA akhir | ⬜ | | |
+
+## Hasil Audit (diisi ui-00)
+
+### 1. Versi teknologi
+- Next.js 15.5.29 (App Router), React 19.3.1, TypeScript 5.9.3.
+- Tailwind CSS v4.3.5 (`@import "tailwindcss"` + blok `@theme` di `app/globals.css`, plugin `@tailwindcss/postcss`).
+- Tidak ada skrip `lint` dan tidak ada konfigurasi ESLint. `next build` tetap menjalankan pemeriksaan tipe.
+
+### 2. Penyimpanan state dan alurnya
+- `app/page.tsx` hanya menyimpan `result: AnalysisResult | null` lewat `useState`.
+- Semua state input ada di `components/ArticleInput.tsx`: teks artikel disimpan di DOM `contentEditable` (`editorRef`), sedangkan `tags`, `categories`, `uploads`, `featured`, `error`, `fixtureSlug`, `customCategories` disimpan sebagai state React. Kategori kustom juga disimpan di `localStorage` (`pengecek:kategori-tambahan`).
+- Alur: `ArticleInput` memanggil `parseArticle(el.innerHTML)` lalu `analyze(parsed, input)` dan meneruskan hasilnya ke `page.tsx` via prop `onResult`. Setelah itu `ResultPanel` menerima `result`.
+
+### 3. Cara `ArticleInput` menerima tempelan
+- Area tempel adalah `<div contentEditable>` dengan `onPaste` (`handlePaste`) dan `onInput` (`refreshEmpty`).
+- `handlePaste` mengambil `event.clipboardData.getData("text/html")`, membersihkannya dengan `sanitizePastedHtml` (dari `lib/parse.ts`), lalu menyisipkannya dengan `document.execCommand("insertHTML")` atau `insertAdjacentHTML`.
+- Saat "Periksa artikel", `handleAnalyze` membaca `el.innerHTML`, memanggil `parseArticle`, lalu `analyze`.
+- Fixture dimuat lewat `handleLoadFixture` → `sanitizePastedHtml(fixture.html)` → `fillEditor`.
+
+### 4. Bentuk hasil di `lib/types.ts`
+- `RuleResult`: `id, no, title, standard, status ("ok"|"warn"|"fail"|"info"), weight, blocking, summary, detail?: string[]`.
+- **Belum ada `lokasi` terstruktur** pada temuan; detail hanya string bebas di `detail`. Parser menyimpan `parsed.paragraphs`, `parsed.sections` (heading, level, paragraphs), `parsed.images` (src, alt, section, underH2), tetapi `RuleResult` tidak membawa indeks.
+- **Belum ada `ukur`** (nilai/min/maks) pada `RuleResult`. Angka hanya muncul sebagai teks di `summary`/`detail`.
+- Kesimpulan: field aditif `ukur` dan `lokasi` perlu ditambahkan di UI-03 (sesuai prompt), tanpa mengubah status.
+
+### 5. Standar 4 (panjang paragraf)
+- `lib/rules.ts` menghitung `lines = text.length / 75` per paragraf (data per paragraf tersedia sementara di array `measured`), tetapi yang disimpan ke hasil hanya rata-rata di `summary` dan maksimal 5 pelanggaran sebagai string di `detail`.
+- "Perkiraan 75 karakter/baris" berasal dari `STANDARD.paragraphLength.charsPerLine` (`lib/config.ts`), dengan toleransi ±0,5 baris (`low = 1.5`, `high = 4.0`).
+- Tidak diperbaiki di UI-00; dicatat sebagai temuan.
+
+### 6. Standar 10 (kategori)
+- Yang dicek hanya `input.categories.length >= 2` (`STANDARD.categories.min`). Nama kategori tidak dicek; pesan saran menyebut "Artikel Proses + Wawasan Produk", tetapi tidak memverifikasi nama tersebut.
+- Tidak diperbaiki di UI-00; dicatat sebagai temuan.
+
+### 7. `app/validasi` dan `scripts/`
+- `app/validasi/page.tsx`: halaman bukti akurasi. Di browser, mem-parse dan menganalisis kedua fixture, memastikan keduanya "Siap Terbit" dengan jumlah kata sesuai `expectedWords`, menampilkan tabel per aturan, dan uji negatif (menghapus heading CTA dari fixture pertama harus menurunkan status).
+- `scripts/verify.ts`: uji CLI (tsx + linkedom) untuk hal yang sama; memeriksa kata, status "Siap Terbit", 0 poin wajib gagal, uji negatif, lalu mencetak contoh laporan. Skrip ini yang dipakai untuk baseline.
+- `scripts/build-fixtures.mjs`: mengambil ulang artikel contoh dari rumahmesin.com dan menulis JSON ke `lib/fixtures/` (tidak dijalankan saat baseline karena butuh jaringan).
+
+### 8. Peta komponen
+- `SiteHeader.tsx`: header logo + nav Pengecekan/Validasi Mesin; dipakai `app/layout.tsx`.
+- `ArticleInput.tsx`: editor paste + data pendukung + tombol Periksa; dipakai `app/page.tsx`.
+- `ResultPanel.tsx`: susun ScoreCard, IssueList, ChecklistList, StructurePreview + tombol Salin/Unduh/Cetak; dipakai `app/page.tsx`.
+- `ScoreCard.tsx`: lingkaran skor, status, 4 ubin hitungan; dipakai `ResultPanel.tsx`.
+- `IssueList.tsx`: daftar prioritas perbaikan (fail/warn); dipakai `ResultPanel.tsx`.
+- `ChecklistList.tsx`: rincian 13 poin; dipakai `ResultPanel.tsx`.
+- `StructurePreview.tsx`: ringkasan struktur + daftar H2/H3; dipakai `ResultPanel.tsx`.
+- `StatusBadge.tsx`: pil status; dipakai `ChecklistList.tsx`, `IssueList.tsx`, `app/validasi/page.tsx`.
+
+### 9. `globals.css` dan font
+- Ada gaya kustom: `.editor` (gaya konten contentEditable) dan `@media print` (`.no-print`, `.print-area`, `@page`).
+- Font saat ini: stack sistem `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif` lewat token `--font-sans`. Belum ada `next/font`.
+
+## Baseline Fungsi (diisi ui-00)
+
+- `npm install`: berhasil (148 paket; 2 vulnerability dilaporkan, tidak mengganggu).
+- `npm run build`: berhasil tanpa galat tipe. Rute: `/`, `/validasi`, `/_not-found`.
+- `npm run lint`: **tidak tersedia** (tidak ada skrip lint / ESLint di proyek).
+- `npm run verify`: **SEMUA VALIDASI LULUS**. Kedua fixture skor 96/100 "Siap Terbit", 0 poin wajib gagal; uji negatif "Belum Memenuhi" (67/100, 3 poin wajib gagal).
+
+### Baseline status 13 standar per fixture (acuan regresi)
+
+| No | Standar | hand-sprayer | komposter |
+|----|---------|--------------|-----------|
+| 1 | Jumlah Kata | Lulus (1.386) | Lulus (1.394) |
+| 2 | Paragraf dalam Heading 2 & 3 | Lulus (17 sub-judul) | Lulus (19 sub-judul) |
+| 3 | Numbering Heading 3 | Lulus | Lulus |
+| 4 | Panjang Paragraf | Lulus (rata-rata 2.7) | Lulus (rata-rata 2.6) |
+| 5 | Struktur Konten | Lulus (5/5) | Lulus (5/5) |
+| 6 | Call To Action (CTA) | Lulus | Lulus |
+| 7 | Anchor Text 1 (Link Produk) | Lulus | Lulus |
+| 8 | Anchor Text 2 (Link Homepage) | Lulus | Lulus |
+| 9 | Tag | Lulus (18) | Lulus (19) |
+| 10 | Kategori Artikel | **Gagal** (1 kategori) | **Gagal** (1 kategori) |
+| 11 | Gambar Dalam Konten | Lulus (3) | Lulus (4) |
+| 12 | Gambar Unggulan | Manual | Manual |
+| 13 | Posisi Gambar | Lulus | Lulus |
+
+Skor akhir keduanya: 96/100 — Siap Terbit.
+
+## Temuan untuk Pengguna (di luar tugas UI)
+- **S04 (panjang paragraf):** memakai rata-rata baris di ringkasan dan perkiraan `karakter / 75`; paragraf pendek 1 baris bisa lolos bila rata-rata keseluruhan masih dalam rentang. Data per paragraf dihitung di `rules.ts` tetapi tidak disimpan di hasil.
+- **S10 (kategori):** hanya mengecek jumlah minimal 2 kategori, bukan nama kategori yang diwajibkan (Artikel Proses + Wawasan Produk).
+- **Skrip lint** tidak ada di proyek; verifikasi mengandalkan `next build` + `npm run verify`.
+
+## Perubahan pada lib/ (hanya aditif)
+- Belum ada perubahan pada ui-00.
+
+## Catatan Keputusan
+- Paket dokumen berada di `app/docs/` (bukan `ui-redesign/` seperti di README); seluruh rujukan path disesuaikan ke `app/docs/`.
+- Branch `ui-redesign` dibuat dari branch `UI` (bukan `main`) karena branch itulah yang berisi kode terkini (commit category management) dan tempat folder `app/docs/` berada. `main` tidak disentuh.
+- Machine tidak punya akses browser untuk tangkapan layar; verifikasi UI di tahap berikutnya akan memakai langkah uji manual dan/atau skrip.
+- Rencana penyesuaian: state saat ini terpusat di `ArticleInput` dan `page.tsx`; di UI-02/UI-04 perlu memindahkan/mengangkat state agar tab Naskah, Data, dan hasil bisa berbagi (usul: state diangkat ke `page.tsx` atau komponen klien bersama, tanpa mengubah `lib/*`).
