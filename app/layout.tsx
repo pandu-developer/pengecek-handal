@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
+import { Archivo, Source_Serif_4 } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-ui",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-naskah",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Pengecek Artikel — Standar Rumah Mesin",
@@ -10,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" className={`${archivo.variable} ${sourceSerif.variable}`}>
       <body className="flex min-h-screen flex-col">
         <SiteHeader />
         <div className="flex flex-1 flex-col">{children}</div>

@@ -1,9 +1,37 @@
 @import "tailwindcss";
 
 @theme {
+  /* Warna — token brief desain */
+  --color-baja: #24313b;
+  --color-baja-sedang: #5b6b78;
+  --color-rangka: #d9dfe3;
+  --color-lembar: #ffffff;
+  --color-garis: #c4ccd2;
+  --color-merah-rm: #c8102e;
+  --color-merah-rm-terang: #ff6b7d;
+  --color-hijau-lampu: #1b7f4c;
+  --color-kuning-aman: #f2b705;
+  --color-kuning-teks: #8a6500;
+  --color-biru-manual: #2f6f94;
+
+  /* Kompatibilitas nama lama selama redesign */
   --color-brand: #c8102e;
   --color-brand-dark: #9a0b23;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Tipografi */
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-naskah), Georgia, "Times New Roman", serif;
+
+  /* Skala teks 12 / 13 / 14 / 16 / 20 / 26 */
+  --text-12: 0.75rem;
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-26: 1.625rem;
+
+  /* Radius: panel 0, kontrol 3px, lampu bulat penuh */
+  --radius-kontrol: 3px;
 }
 
 :root {
@@ -16,10 +44,29 @@ body {
 }
 
 body {
-  background-color: #eef2f7;
-  color: #0f172a;
+  background-color: var(--color-rangka);
+  color: var(--color-baja);
+  font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  font-family: var(--font-sans);
+}
+
+/* Angka selalu tabular agar sejajar di tabel dan gauge */
+.angka {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fokus terlihat: garis 2px baja dengan offset 2px */
+:focus-visible {
+  outline: 2px solid var(--color-baja);
+  outline-offset: 2px;
+}
+
+/* Di atas rangka gelap, fokus memakai warna terang */
+.on-dark :focus-visible,
+.bg-baja :focus-visible {
+  outline-color: var(--color-lembar);
 }
 
 /* Area editor paste */
@@ -58,19 +105,31 @@ body {
   list-style: decimal;
 }
 .editor a {
-  color: #c8102e;
+  color: var(--color-merah-rm);
   text-decoration: underline;
 }
 .editor img {
   max-width: 100%;
   height: auto;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-kontrol);
   margin: 0.5rem 0;
 }
 .editor blockquote {
-  border-left: 3px solid #cbd5e1;
+  border-left: 3px solid var(--color-garis);
   padding-left: 0.75rem;
-  color: #475569;
+  color: var(--color-baja-sedang);
+}
+
+/* Hormati preferensi gerak minimal */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {

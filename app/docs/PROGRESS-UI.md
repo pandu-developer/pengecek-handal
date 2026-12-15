@@ -6,7 +6,7 @@
 | Prompt | Isi | Status | Tanggal | Commit |
 |--------|-----|--------|---------|--------|
 | ui-00 | Audit, branch, baseline | ✅ | 2026-12-15 | (commit ini) |
-| ui-01 | Fondasi desain (font, token, lampu, gauge) | ⬜ | | |
+| ui-01 | Fondasi desain (font, token, lampu, gauge) | ✅ | 2026-12-15 | (commit ini) |
 | ui-02 | Kerangka layout satu layar | ⬜ | | |
 | ui-03 | Tabel inspeksi dan panel detail | ⬜ | | |
 | ui-04 | Naskah bertanda dan panel Data | ⬜ | | |
@@ -105,3 +105,12 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - Branch `ui-redesign` dibuat dari branch `UI` (bukan `main`) karena branch itulah yang berisi kode terkini (commit category management) dan tempat folder `app/docs/` berada. `main` tidak disentuh.
 - Machine tidak punya akses browser untuk tangkapan layar; verifikasi UI di tahap berikutnya akan memakai langkah uji manual dan/atau skrip.
 - Rencana penyesuaian: state saat ini terpusat di `ArticleInput` dan `page.tsx`; di UI-02/UI-04 perlu memindahkan/mengangkat state agar tab Naskah, Data, dan hasil bisa berbagi (usul: state diangkat ke `page.tsx` atau komponen klien bersama, tanpa mengubah `lib/*`).
+
+## Catatan ui-01 (Fondasi Desain)
+- Font: Archivo (`--font-ui`, sumbu `wdth`) dan Source Serif 4 (`--font-naskah`) dimuat via `next/font/google` di `app/layout.tsx`. Font sistem lama dihapus.
+- Token di `app/globals.css` memakai blok `@theme` Tailwind v4: warna (`baja`, `baja-sedang`, `rangka`, `lembar`, `garis`, `merah-rm`, `hijau-lampu`, `kuning-aman`, `kuning-teks`, `biru-manual`, `merah-rm-terang`), skala teks 12–26, radius kontrol 3px. Nama `brand`/`brand-dark` dipertahankan agar komponen lama tidak rusak.
+- `StatusBadge.tsx` menjadi lampu berbentuk (lingkaran, segitiga, persegi, cincin, lingkaran pucat) + kata; prop baru `ukuran` (`sm` 10px, `md` 14px) dan `tampilkanKata` (sr-only bila false). Mendukung status tambahan `belum`.
+- `ToleranceGauge.tsx` dibuat murni HTML/CSS: pita toleransi hijau 20%, penanda 2×14px, skala otomatis 20%, batas terbuka dengan pita memudar 12px, nilai di luar rentang merah + teks selisih, `role="img"` + `aria-label`.
+- Halaman sementara `app/gaya/page.tsx` menampilkan 5 lampu × 2 ukuran, 6 contoh gauge, dan contoh tipografi. Akan dihapus di UI-06.
+- **Kontras terukur** (WCAG): `hijau-lampu` di `lembar` **5,02:1** dan `kuning-teks` di `lembar` **5,33:1** adalah dua kombinasi teks terendah yang dipakai. Semua teks ≥ 4,5:1. Catatan: `baja-sedang` di `rangka` 4,09:1 dan `merah-rm` di `rangka` 4,37:1 **tidak dipakai sebagai teks**.
+- Verifikasi: `npm run build` sukses (6 rute termasuk `/gaya`), `npm run verify` tetap lulus dengan status 13 standar identik baseline. Tidak ada skrip lint. Tangkapan layar tidak bisa diambil (tanpa browser).
