@@ -4,6 +4,8 @@ import type {
   AnalysisResult,
   CheckInput,
   ParsedArticle,
+  RuleFinding,
+  RuleMeasurement,
   RuleResult,
   RuleStatus,
   SectionInfo,
@@ -69,6 +71,7 @@ function rule(
   status: RuleStatus,
   summary: string,
   detail?: string[],
+  extra?: { ukur?: RuleMeasurement; temuan?: RuleFinding[] },
 ): RuleResult {
   const config = WEIGHTS[id];
   return {
@@ -81,6 +84,8 @@ function rule(
     blocking: config.blocking,
     summary,
     detail: detail && detail.length ? detail : undefined,
+    ukur: extra?.ukur,
+    temuan: extra?.temuan && extra.temuan.length ? extra.temuan : undefined,
   };
 }
 
@@ -105,6 +110,7 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
         ok ? "ok" : "fail",
         `${words.toLocaleString("id-ID")} kata (hanya teks paragraf, tanpa heading/daftar isi/list)`,
         detail,
+        { ukur: { nilai: words, min, maks: max, satuan: "kata" } },
       ),
     );
   }
@@ -145,6 +151,13 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           bad
             .slice(0, 8)
             .map((section) => `"${truncate(section.heading, 60)}" → ${section.paragraphs.length} paragraf`),
+          {
+            temuan: bad.slice(0, 8).map((section) => ({
+              pesan: `${section.paragraphs.length} paragraf`,
+              saran: `Sesuaikan menjadi ${min}–${max} paragraf.`,
+              lokasi: { jenis: "heading", teks: section.heading },
+            })),
+          },
         ),
       );
     }
@@ -162,10 +175,12 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
     }
 
     const violations: string[] = [];
+    const badHeadings: SectionInfo[] = [];
     for (const [parent, list] of groups) {
       if (list.length <= 1) continue;
       const bad = list.filter((section) => !/^\s*\d+[.)]\s+/.test(section.heading));
       if (bad.length) {
+        badHeadings.push(...bad);
         violations.push(
           `Di bawah "${truncate(parent, 50)}" ada ${list.length} H3, ${bad.length} belum bernomor: "${truncate(bad[0].heading, 40)}"`,
         );
@@ -183,6 +198,13 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           ? `${violations.length} kelompok H3 belum konsisten bernomor`
           : "Semua kelompok H3 yang berjumlah lebih dari satu sudah bernomor",
         violations,
+        {
+          temuan: badHeadings.map((section) => ({
+            pesan: `H3 belum bernomor: "${truncate(section.heading, 50)}"`,
+            saran: "Beri nomor pada setiap H3 bila ada lebih dari satu di bawah satu H2.",
+            lokasi: { jenis: "heading", teks: section.heading },
+          })),
+        },
       ),
     );
   }
@@ -192,8 +214,9 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
     const { minLines, maxLines, charsPerLine, tolerance } = STANDARD.paragraphLength;
     const low = minLines - tolerance;
     const high = maxLines + tolerance;
-    const measured = parsed.paragraphs.map((text) => ({
+    const measured = parsed.paragraphs.map((text, indeks) => ({
       text,
+      indeks,
       lines: text.length / charsPerLine,
     }));
     const bad = measured.filter((item) => item.lines < low || item.lines > high);
@@ -213,6 +236,19 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
         bad
           .slice(0, 5)
           .map((item) => `${item.lines.toFixed(1)} baris — "${truncate(item.text, 80)}"`),
+        {
+          ukur: {
+            nilai: Number(average.toFixed(1)),
+            min: minLines,
+            maks: maxLines,
+            satuan: "baris",
+          },
+          temuan: bad.slice(0, 5).map((item) => ({
+            pesan: `${item.lines.toFixed(1)} baris`,
+            saran: `Sesuaikan panjang paragraf menjadi ${minLines}–${maxLines} baris.`,
+            lokasi: { jenis: "paragraf", indeks: item.indeks, teks: item.text },
+          })),
+        },
       ),
     );
   }
@@ -246,6 +282,14 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
         passed === checks.length ? "ok" : "fail",
         `${passed}/${checks.length} bagian struktur terpenuhi`,
         checks.map((check) => `${check.ok ? "✓" : "✗"} ${check.text}`),
+        {
+          temuan: checks
+            .filter((check) => !check.ok)
+            .map((check) => ({
+              pesan: check.text,
+              lokasi: { jenis: "bagian", teks: check.text },
+            })),
+        },
       ),
     );
   }
@@ -265,6 +309,16 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
             'Buat Heading 3 di bawah H2 Kesimpulan, contoh: "Rekomendasi Hand Sprayer Elektrik Swan".',
             "Isi dengan 1 paragraf penjelasan singkat + foto mesin.",
           ],
+          {
+            temuan: [
+              {
+                pesan: "Heading CTA tidak ditemukan.",
+                saran:
+                  'Buat Heading 3 di bawah H2 Kesimpulan, contoh: "Rekomendasi Hand Sprayer Elektrik Swan".',
+                lokasi: { jenis: "bagian", teks: "CTA" },
+              },
+            ],
+          },
         ),
       );
     } else {
@@ -287,6 +341,12 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           hardFail ? "fail" : softFail ? "warn" : "ok",
           `"${truncate(cta.heading, 55)}" — ${cta.paragraphs.length} paragraf, ${cta.images} gambar`,
           detail,
+          {
+            temuan: detail.map((pesan) => ({
+              pesan,
+              lokasi: { jenis: "heading", teks: cta.heading },
+            })),
+          },
         ),
       );
     }
@@ -303,6 +363,15 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           "Anchor text 1 ditanamkan pada heading CTA",
           "fail",
           "Belum ada heading CTA untuk ditanami anchor text.",
+          undefined,
+          {
+            temuan: [
+              {
+                pesan: "Belum ada heading CTA untuk ditanami anchor text.",
+                lokasi: { jenis: "bagian", teks: "CTA" },
+              },
+            ],
+          },
         ),
       );
     } else if (!cta.href) {
@@ -315,6 +384,15 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           "fail",
           `Heading CTA "${truncate(cta.heading, 45)}" belum dijadikan hyperlink.`,
           ["Jadikan teks heading CTA sebagai link ke halaman produk (internal link 1)."],
+          {
+            temuan: [
+              {
+                pesan: "Heading CTA belum dijadikan hyperlink.",
+                saran: "Jadikan teks heading CTA sebagai link ke halaman produk (internal link 1).",
+                lokasi: { jenis: "heading", teks: cta.heading },
+              },
+            ],
+          },
         ),
       );
     } else if (isHomepageRumahMesin(cta.href)) {
@@ -327,6 +405,15 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           "fail",
           "Heading CTA terhubung ke homepage, bukan halaman produk.",
           [`Perbaiki link: ${cta.href}`],
+          {
+            temuan: [
+              {
+                pesan: "Heading CTA terhubung ke homepage, bukan halaman produk.",
+                saran: `Perbaiki link: ${cta.href}`,
+                lokasi: { jenis: "heading", teks: cta.heading },
+              },
+            ],
+          },
         ),
       );
     } else {
@@ -339,6 +426,16 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           isInternalProductLink(cta.href) ? "ok" : "warn",
           `Heading CTA terhubung ke ${truncate(cta.href, 70)}`,
           isInternalProductLink(cta.href) ? [] : ["Pastikan link mengarah ke halaman produk Rumah Mesin."],
+          {
+            temuan: isInternalProductLink(cta.href)
+              ? undefined
+              : [
+                  {
+                    pesan: "Pastikan link mengarah ke halaman produk Rumah Mesin.",
+                    lokasi: { jenis: "heading", teks: cta.heading },
+                  },
+                ],
+          },
         ),
       );
     }
@@ -360,6 +457,15 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
             "Sisipkan link ke https://www.rumahmesin.com/ pada awal/tengah/akhir konten.",
             'Contoh anchor: "rekomendasi mesin pengolahan untuk usaha Anda".',
           ],
+          {
+            temuan: [
+              {
+                pesan: "Tidak ditemukan link ke rumahmesin.com di dalam artikel.",
+                saran: 'Sisipkan anchor text rekomendasi ke https://www.rumahmesin.com/.',
+                lokasi: { jenis: "bagian", teks: "Naskah" },
+              },
+            ],
+          },
         ),
       );
     } else {
@@ -379,6 +485,18 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
             : [
                 'Gunakan anchor text yang menyebut kebutuhan mesin / "Rumah Mesin" / "Pusat Mesin Usaha Anda".',
               ],
+          {
+            temuan: good
+              ? undefined
+              : [
+                  {
+                    pesan: `Anchor text terlalu pendek: "${truncate(homeLinks[0].text, 40)}"`,
+                    saran:
+                      'Gunakan anchor text yang menyebut kebutuhan mesin / "Rumah Mesin" / "Pusat Mesin Usaha Anda".',
+                    lokasi: { jenis: "link", teks: homeLinks[0].text },
+                  },
+                ],
+          },
         ),
       );
     }
@@ -402,6 +520,7 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
         tags.length >= min ? "ok" : "fail",
         `${tags.length} tag terisi (minimal ${min})`,
         detail,
+        { ukur: { nilai: tags.length, min, satuan: "tag" } },
       ),
     );
   }
@@ -418,6 +537,7 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
         input.categories.length >= min ? "ok" : "fail",
         `${input.categories.length} kategori dipilih${input.categories.length ? `: ${input.categories.join(" + ")}` : ""}`,
         input.categories.length >= min ? [] : [`Pilih minimal ${min} kategori (standar menyebut Artikel Proses + Wawasan Produk).`],
+        { ukur: { nilai: input.categories.length, min, satuan: "kategori" } },
       ),
     );
   }
@@ -455,6 +575,7 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
         status,
         `${count} gambar terdeteksi (target ${min}–${max})`,
         detail,
+        { ukur: { nilai: count, min, maks: max, satuan: "gambar" } },
       ),
     );
   }
@@ -489,7 +610,8 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
         ),
       );
     } else {
-      const bad = parsed.images.filter((image) => !image.underH2);
+      const denganIndeks = parsed.images.map((image, indeks) => ({ image, indeks }));
+      const bad = denganIndeks.filter(({ image }) => !image.underH2);
       rules.push(
         rule(
           "imagePlacement",
@@ -500,7 +622,16 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
           bad.length
             ? `${bad.length} dari ${parsed.images.length} gambar tidak berada di bawah Heading 2`
             : `Semua ${parsed.images.length} gambar berada di bawah Heading 2`,
-          bad.slice(0, 5).map((image) => `Gambar "${truncate(image.alt || image.src, 60)}" berada di luar section H2.`),
+          bad
+            .slice(0, 5)
+            .map(({ image }) => `Gambar "${truncate(image.alt || image.src, 60)}" berada di luar section H2.`),
+          {
+            temuan: bad.slice(0, 5).map(({ image, indeks }) => ({
+              pesan: `Gambar "${truncate(image.alt || image.src, 50)}" berada di luar section H2.`,
+              saran: "Pindahkan gambar ke bawah Heading 2.",
+              lokasi: { jenis: "gambar", indeks, teks: image.alt || image.src },
+            })),
+          },
         ),
       );
     }

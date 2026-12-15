@@ -98,7 +98,10 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - **Skrip lint** tidak ada di proyek; verifikasi mengandalkan `next build` + `npm run verify`.
 
 ## Perubahan pada lib/ (hanya aditif)
-- Belum ada perubahan pada ui-00.
+- **ui-03:** `lib/types.ts` menambah `RuleLocation`, `RuleMeasurement`, `RuleFinding`, serta field opsional `ukur` dan `temuan` pada `RuleResult`. Semua aditif; `detail` dan `status` dipertahankan.
+- `lib/rules.ts` mengisi `ukur` untuk S01 (kata), S04 (baris), S09 (tag), S10 (kategori), S11 (gambar) dan `temuan` ber-lokasi untuk S02–S08 serta S13. Semua nilai diambil dari perhitungan yang sudah ada—tidak ada aturan yang dihitung ulang dengan cara berbeda.
+- Tidak ada perubahan status/skor: `npm run verify` tetap identik baseline (96/100 "Siap Terbit" untuk kedua fixture, uji negatif 67/100).
+- Batasan lokasi: `parse.ts` belum menyimpan indeks blok global, jadi `lokasi` memakai `jenis` + `teks`; `indeks` hanya diisi untuk paragraf (`parsed.paragraphs`) dan gambar (`parsed.images`). Temuan tanpa lokasi tidak menampilkan tombol "Lihat di naskah".
 
 ## Catatan Keputusan
 - Paket dokumen berada di `app/docs/` (bukan `ui-redesign/` seperti di README); seluruh rujukan path disesuaikan ke `app/docs/`.

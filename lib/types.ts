@@ -66,6 +66,31 @@ export interface CheckInput {
   featuredImageConfirmed: boolean;
 }
 
+export type RuleLocationKind = "paragraf" | "heading" | "gambar" | "link" | "bagian";
+
+/** Penunjuk ke bagian naskah. Aditif; tidak memengaruhi status. */
+export interface RuleLocation {
+  jenis: RuleLocationKind;
+  /** Indeks mengikuti urutan di ParsedArticle (paragraf/gambar) bila tersedia. */
+  indeks?: number;
+  teks?: string;
+}
+
+/** Angka ukur untuk pengukur toleransi. Aditif; tidak memengaruhi status. */
+export interface RuleMeasurement {
+  nilai: number;
+  min?: number;
+  maks?: number;
+  satuan: string;
+}
+
+/** Satu temuan terstruktur (pesan, saran, dan lokasi di naskah). */
+export interface RuleFinding {
+  pesan: string;
+  saran?: string;
+  lokasi?: RuleLocation;
+}
+
 export interface RuleResult {
   id: string;
   no: number;
@@ -76,6 +101,10 @@ export interface RuleResult {
   blocking: boolean;
   summary: string;
   detail?: string[];
+  /** Angka ukur untuk S01, S04, S09, S10, S11. */
+  ukur?: RuleMeasurement;
+  /** Temuan berstruktur; detail[] tetap dipertahankan untuk kompatibilitas. */
+  temuan?: RuleFinding[];
 }
 
 export interface AnalysisResult {
