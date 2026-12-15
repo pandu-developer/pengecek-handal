@@ -10,7 +10,7 @@
 | ui-02 | Kerangka layout satu layar | ✅ | 2026-12-15 | (commit ini) |
 | ui-03 | Tabel inspeksi dan panel detail | ✅ | 2026-12-15 | (commit ini) |
 | ui-04 | Naskah bertanda dan panel Data | ✅ | 2026-12-15 | (commit ini) |
-| ui-05 | Header, dialog acuan, halaman validasi | ⬜ | | |
+| ui-05 | Header, dialog acuan, halaman validasi | ✅ | 2026-12-15 | (commit ini) |
 | ui-06 | Responsif, cetak, QA akhir | ⬜ | | |
 
 ## Hasil Audit (diisi ui-00)
@@ -142,3 +142,10 @@ Skor akhir keduanya: 96/100 — Siap Terbit.
 - **Pembersih HTML (`lib/sanitize.ts`):** `sanitizeNaskahHtml` dan `safeUrl` membatasi tag aman dan membersihkan atribut berbahaya (`on*`, `style`, `javascript:` pada `href`).
 - **Mode Tulis/Periksa (`components/ArticleInput.tsx`) & `DataPanel` (`components/DataPanel.tsx`):** tab Naskah otomatis ke mode Periksa setelah analisis dengan tombol "Ubah naskah", `Ctrl/Cmd + Enter` untuk memeriksa, status `usang` ("Periksa ulang") saat naskah/data berubah, dan isi tab Data dipisah ke `DataPanel.tsx`.
 - **Verifikasi:** `npm run build` sukses (6 rute: `/`, `/_not-found`, `/gaya`, `/validasi`) dan `npm run verify` lulus dengan skor 96/100 "Siap Terbit" untuk kedua fixture (uji negatif 67/100), identik baseline.
+
+## Catatan ui-05 (Header, Dialog Acuan, Halaman Validasi)
+- **Dialog Acuan (`components/StandardDialog.tsx`):** dipisah dari `SiteHeader.tsx`, memakai `<dialog>` bawaan (`showModal()`), bayangan tunggal `0 8px 32px` pada baja 25%, tombol "Tutup" teks biasa, dan mengembalikan fokus ke tombol pemicu saat ditutup.
+- **Header (`components/SiteHeader.tsx`):** tombol "Salin laporan" menampilkan pesan `"Salin gagal. Pakai Unduh .txt."` bila clipboard gagal; tombol laporan nonaktif memiliki `title="Periksa artikel dulu"`.
+- **Halaman `/validasi` (`app/validasi/page.tsx`):** diperbarui ke bahasa visual rangka baja + panel lembar putih, garis 1px, angka tabular, dan `StatusBadge` lampu berbentuk tanpa mengubah logika validasi.
+- **Galat & 404 (`app/not-found.tsx`, `app/error.tsx`):** halaman sederhana dengan gaya yang sama dan satu aksi utama ("Kembali ke Pengecekan" / "Coba lagi").
+- **Verifikasi:** `npm run build` sukses dan `npm run verify` lulus (96/100 "Siap Terbit" kedua fixture, uji negatif 67/100), identik baseline.

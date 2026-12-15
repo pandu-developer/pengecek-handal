@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { useChecker } from "./checker-context";
-import { STANDARDS } from "./standards";
+import StandardDialog from "./StandardDialog";
 import { buildReportText, downloadTextFile } from "@/lib/report";
 
 function NavLink({
@@ -34,18 +34,22 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const { result, usang } = useChecker();
   const [copied, setCopied] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [copyError, setCopyError] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const disabled = !result;
 
   async function handleCopy() {
     if (!result) return;
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(buildReportText(result));
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
       setCopied(false);
+      setCopyError(true);
     }
   }
 
@@ -90,21 +94,32 @@ export default function SiteHeader() {
               </span>
             )}
             <button
+              ref={triggerRef}
               type="button"
-              onClick={() => dialogRef.current?.showModal()}
+              onClick={() => setDialogOpen(true)}
               className="rounded-kontrol px-2 py-1 text-12 font-medium text-lembar transition hover:bg-white/10"
             >
               Acuan standar
             </button>
-            <button
-              type="button"
-              onClick={handleCopy}
-              disabled={disabled}
-              title={disabled ? "Periksa artikel dulu" : undefined}
-              className="rounded-kontrol px-2 py-1 text-12 font-medium text-lembar transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {copied ? "Tersalin" : "Salin laporan"}
-            </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={handleCopy}
+                disabled={disabled}
+                title={disabled ? "Periksa artikel dulu" : undefined}
+                className="rounded-kontrol px-2 py-1 text-12 font-medium text-lembar transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {copied ? "Tersalin" : "Salin laporan"}
+              </button>
+              {copyError && (
+                <p
+                  role="alert"
+                  className="absolute right-0 top-full z-20 mt-1 w-48 border border-garis bg-lembar px-2 py-1 text-12 text-merah-rm"
+                >
+                  Salin gagal. Pakai Unduh .txt.
+                </p>
+              )}
+            </div>
             <button
               type="button"
               onClick={handleDownload}
@@ -127,42 +142,11 @@ export default function SiteHeader() {
         </div>
       </header>
 
-      <dialog
-        ref={dialogRef}
-        className="m-auto max-h-[80dvh] w-[min(880px,92vw)] overflow-auto border border-garis bg-lembar p-0 text-baja backdrop:bg-baja/50"
-        aria-labelledby="acuan-standar-judul"
-      >
-        <div className="sticky top-0 flex items-center justify-between gap-3 border-b border-garis bg-lembar px-4 py-3">
-          <h2 id="acuan-standar-judul" className="text-16 font-semibold">
-            Acuan 13 poin standar
-          </h2>
-          <button
-            type="button"
-            onClick={() => dialogRef.current?.close()}
-            className="rounded-kontrol border border-garis px-2 py-1 text-12 font-medium text-baja hover:bg-rangka"
-          >
-            Tutup
-          </button>
-        </div>
-        <table className="w-full text-left text-13">
-          <thead className="bg-rangka text-baja">
-            <tr>
-              <th className="w-12 px-4 py-2 font-semibold">No</th>
-              <th className="w-56 px-4 py-2 font-semibold">Bagian</th>
-              <th className="px-4 py-2 font-semibold">Keterangan</th>
-            </tr>
-          </thead>
-          <tbody>
-            {STANDARDS.map((item) => (
-              <tr key={item.no} className="border-t border-garis">
-                <td className="angka px-4 py-2 font-semibold text-baja-sedang">{item.no}</td>
-                <td className="px-4 py-2 font-medium text-baja">{item.bagian}</td>
-                <td className="px-4 py-2 text-baja-sedang">{item.keterangan}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </dialog>
+      <StandardDialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        returnFocusTo={triggerRef}
+      />
     </>
   );
 }
