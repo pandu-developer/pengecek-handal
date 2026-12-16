@@ -16,6 +16,7 @@ const LABELS: Record<LampStatus, string> = {
   warn: "Peringatan",
   fail: "Gagal",
   info: "Manual",
+  manual: "Perlu cek manual",
   belum: "Belum diperiksa",
 };
 
@@ -57,6 +58,7 @@ function Lamp({ status, px }: { status: LampStatus; px: number }) {
         </svg>
       );
     case "info":
+    case "manual":
       return (
         <svg {...common}>
           <circle

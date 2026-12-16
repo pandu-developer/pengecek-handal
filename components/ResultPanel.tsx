@@ -7,6 +7,7 @@ import DetailStandar from "./DetailStandar";
 import LampStrip from "./LampStrip";
 import ScoreCard from "./ScoreCard";
 import StructurePreview from "./StructurePreview";
+import { getStandards } from "./standards";
 import { useChecker } from "./checker-context";
 import type { AnalysisResult, RuleResult } from "@/lib/types";
 
@@ -24,6 +25,7 @@ function perluDiperbaiki(result: AnalysisResult, manualChecked: boolean): boolea
 
 export default function ResultPanel({ result }: { result: AnalysisResult | null }) {
   const {
+    mode,
     featuredImageConfirmed,
     setFeaturedImageConfirmed,
     selectedId,
@@ -81,6 +83,7 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
         <ScoreCard result={result} usang={usang} onReanalyze={periksaUlang} />
         <LampStrip
           rules={result?.rules ?? null}
+          standards={getStandards(mode)}
           selectedNo={selected?.no ?? null}
           animate={baru}
           onSelect={(no) => {
@@ -114,6 +117,7 @@ export default function ResultPanel({ result }: { result: AnalysisResult | null 
           )}
           <ChecklistList
             result={result}
+            standards={getStandards(mode)}
             selectedId={selectedId}
             filter={filter}
             manualChecked={featuredImageConfirmed}

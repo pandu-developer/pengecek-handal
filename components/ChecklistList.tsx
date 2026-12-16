@@ -1,6 +1,6 @@
 import StatusBadge from "./StatusBadge";
 import ToleranceGauge from "./ToleranceGauge";
-import { STANDARDS } from "./standards";
+import type { StandardRow } from "./standards";
 import type {
   AnalysisResult,
   RuleMeasurement,
@@ -22,6 +22,7 @@ interface Baris {
 
 interface ChecklistListProps {
   result: AnalysisResult | null;
+  standards: StandardRow[];
   selectedId: string | null;
   filter: InspectionFilter;
   /** Dipakai untuk menghitung item Manual yang belum dicentang. */
@@ -49,12 +50,14 @@ export function perluDiperbaiki(baris: Baris, manualChecked: boolean): boolean {
   return (
     baris.status === "fail" ||
     baris.status === "warn" ||
+    baris.status === "manual" ||
     (baris.status === "info" && !manualChecked)
   );
 }
 
 export default function ChecklistList({
   result,
+  standards,
   selectedId,
   filter,
   manualChecked,
@@ -65,7 +68,7 @@ export default function ChecklistList({
 }: ChecklistListProps) {
   const semua: Baris[] = result
     ? result.rules.map(dariRule)
-    : STANDARDS.map((standard) => ({
+    : standards.map((standard) => ({
         id: `standar-${standard.no}`,
         no: standard.no,
         title: standard.bagian,
@@ -166,12 +169,14 @@ export default function ChecklistList({
                 : "border-t-transparent text-baja-sedang hover:text-baja"
             }`}
           >
-            Semua (13)
+            Semua ({semua.length})
           </button>
         </div>
       ) : (
         <div className="flex items-center gap-2 border-b border-garis bg-rangka/45 px-4 py-1.5">
-          <h2 className="text-13 font-semibold text-baja">13 titik inspeksi</h2>
+          <h2 className="text-13 font-semibold text-baja">
+            {standards.length} titik inspeksi
+          </h2>
           <p className="text-12 text-baja-sedang">Lampu padam sampai artikel diperiksa.</p>
         </div>
       )}

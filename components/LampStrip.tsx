@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import type { RuleResult } from "@/lib/types";
 import StatusBadge from "./StatusBadge";
-import { STANDARDS } from "./standards";
+import type { StandardRow } from "./standards";
 
 type LampStatus = RuleResult["status"] | "belum";
 
@@ -12,11 +12,13 @@ const STATUS_LABEL: Record<LampStatus, string> = {
   warn: "Peringatan",
   fail: "Gagal",
   info: "Manual",
+  manual: "Perlu cek manual",
   belum: "Belum diperiksa",
 };
 
 interface LampStripProps {
   rules: RuleResult[] | null;
+  standards: StandardRow[];
   selectedNo: number | null;
   animate?: boolean;
   onSelect: (no: number) => void;
@@ -24,6 +26,7 @@ interface LampStripProps {
 
 export default function LampStrip({
   rules,
+  standards,
   selectedNo,
   animate = false,
   onSelect,
@@ -31,7 +34,7 @@ export default function LampStrip({
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const items: Array<{ id: string; no: number; title: string; status: LampStatus }> =
     rules ??
-    STANDARDS.map((standard) => ({
+    standards.map((standard) => ({
       id: `standar-${standard.no}`,
       no: standard.no,
       title: standard.bagian,
@@ -60,7 +63,7 @@ export default function LampStrip({
     <div
       className="flex flex-wrap items-center gap-0.5 border-b border-garis bg-rangka/50 px-4 py-2 sm:gap-1"
       role="group"
-      aria-label="Panel lampu 13 standar"
+      aria-label={`Panel lampu ${items.length} standar`}
     >
       {items.map((rule, index) => {
         const active = selectedNo === rule.no;

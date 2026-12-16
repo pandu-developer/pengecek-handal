@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { STANDARDS } from "./standards";
+import { getStandards } from "./standards";
+import { useChecker } from "./checker-context";
 
 interface StandardDialogProps {
   open: boolean;
@@ -16,6 +17,8 @@ export default function StandardDialog({
   returnFocusTo,
 }: StandardDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const { mode } = useChecker();
+  const standards = getStandards(mode);
 
   useEffect(() => {
     const el = dialogRef.current;
@@ -43,7 +46,7 @@ export default function StandardDialog({
     >
       <div className="sticky top-0 flex items-center justify-between gap-3 border-b border-garis bg-lembar px-4 py-3">
         <h2 id="acuan-standar-judul" className="text-16 font-semibold">
-          Acuan 13 poin standar
+          Acuan {standards.length} poin standar
         </h2>
         <button
           type="button"
@@ -62,7 +65,7 @@ export default function StandardDialog({
           </tr>
         </thead>
         <tbody className="divide-y divide-garis">
-          {STANDARDS.map((item) => (
+          {standards.map((item) => (
             <tr key={item.no}>
               <td className="px-4 py-2.5 align-top font-semibold tabular-nums">
                 {item.no}

@@ -1,6 +1,8 @@
-export type RuleStatus = "ok" | "warn" | "fail" | "info";
+export type RuleStatus = "ok" | "warn" | "fail" | "info" | "manual";
 
-export type BlockKind = "heading" | "paragraph" | "image" | "list";
+export type CheckerMode = "pendukung" | "konten";
+
+export type BlockKind = "heading" | "paragraph" | "image" | "video" | "linkMandiri" | "list";
 
 export interface Block {
   kind: BlockKind;
@@ -64,6 +66,10 @@ export interface CheckInput {
   categories: string[];
   uploadedImages: UploadedImage[];
   featuredImageConfirmed: boolean;
+  /** Khusus mode Artikel Konten: keyword yang dijadikan anchor text backlink. */
+  backlinkKeyword?: string;
+  /** Khusus mode Artikel Konten: URL/domain tujuan backlink. */
+  backlinkUrl?: string;
 }
 
 export type RuleLocationKind = "paragraf" | "heading" | "gambar" | "link" | "bagian";
@@ -115,4 +121,6 @@ export interface AnalysisResult {
   parsed: ParsedArticle;
   inputs: CheckInput;
   checkedAt: string;
+  mode: CheckerMode;
+  modeLabel: string;
 }

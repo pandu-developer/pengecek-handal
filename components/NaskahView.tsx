@@ -32,7 +32,7 @@ interface BlockMeta {
   listIndex: number;
 }
 
-const RANK: Record<RuleStatus, number> = { fail: 0, warn: 1, info: 2, ok: 3 };
+const RANK: Record<RuleStatus, number> = { fail: 0, warn: 1, manual: 2, info: 3, ok: 4 };
 
 function normalisasi(value: string | null | undefined): string {
   return (value ?? "").replace(/\s+/g, " ").trim();
@@ -143,7 +143,14 @@ function kelasHeading(level: number): string {
 }
 
 function jarakBlok(block: Block): { mt: number; mb: number } {
-  if (block.kind === "paragraph" || block.kind === "list") return { mt: 0, mb: 12 };
+  if (
+    block.kind === "paragraph" ||
+    block.kind === "list" ||
+    block.kind === "video" ||
+    block.kind === "linkMandiri"
+  ) {
+    return { mt: 0, mb: 12 };
+  }
   if (block.kind === "image") return { mt: 16, mb: 16 };
   if (block.kind === "heading") {
     const level = block.level ?? 2;
@@ -153,6 +160,25 @@ function jarakBlok(block: Block): { mt: number; mb: number } {
     return { mt: 12, mb: 4 };
   }
   return { mt: 0, mb: 0 };
+}
+
+function BlokTautan({ block, label }: { block: Block; label: string }) {
+  const href = safeUrl(block.href ?? block.text, "href");
+  const teks = block.text ?? block.href ?? label;
+  return (
+    <p className="m-0 break-all font-sans text-12 text-baja-sedang">
+      {href ? (
+        <a
+          href={href}
+          className="underline decoration-garis underline-offset-4 hover:decoration-baja"
+        >
+          {teks}
+        </a>
+      ) : (
+        teks
+      )}
+    </p>
+  );
 }
 
 function tinggiCatatan(jumlah: number): number {
@@ -170,14 +196,14 @@ function statusTerburuk(marks: Mark[]): RuleStatus {
 function warnaLampu(status: RuleStatus): string {
   if (status === "fail") return "bg-merah-rm";
   if (status === "warn") return "bg-kuning-aman";
-  if (status === "info") return "bg-biru-manual";
+  if (status === "info" || status === "manual") return "bg-biru-manual";
   return "bg-transparent";
 }
 
 function warnaTeks(status: RuleStatus): string {
   if (status === "fail") return "text-merah-rm";
   if (status === "warn") return "text-kuning-teks";
-  if (status === "info") return "text-biru-manual";
+  if (status === "info" || status === "manual") return "text-biru-manual";
   return "text-baja-sedang";
 }
 
@@ -185,6 +211,8 @@ function labelGutter(block: Block, meta: BlockMeta): string {
   if (block.kind === "paragraph") return `P${meta.paragraphIndex + 1}`;
   if (block.kind === "heading") return `H${block.level ?? 2}`;
   if (block.kind === "image") return `Gbr${meta.imageIndex + 1}`;
+  if (block.kind === "video") return "Video/Embed";
+  if (block.kind === "linkMandiri") return "Link";
   return "";
 }
 
@@ -300,7 +328,11 @@ export default function NaskahView({
                 ? "gambar"
                 : block.kind === "heading"
                   ? "heading"
-                  : "daftar";
+                  : block.kind === "video"
+                    ? "video"
+                    : block.kind === "linkMandiri"
+                      ? "link"
+                      : "daftar";
           const indeks =
             block.kind === "paragraph"
               ? meta.paragraphIndex
@@ -418,6 +450,14 @@ export default function NaskahView({
                     })()}
 
                   {block.kind === "paragraph" && <p className="m-0">{block.text}</p>}
+
+                  {block.kind === "video" && (
+                    <BlokTautan block={block} label="Video/Embed" />
+                  )}
+
+                  {block.kind === "linkMandiri" && (
+                    <BlokTautan block={block} label="Link" />
+                  )}
 
                   {block.kind === "list" && (
                     <ul className="m-0 list-disc space-y-1 pl-5">

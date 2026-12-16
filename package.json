@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "fixtures": "node scripts/build-fixtures.mjs",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify.ts",
+    "verify:konten": "tsx scripts/verify-konten.ts",
+    "verify:bugfix": "tsx scripts/verify-bugfix.ts"
   },
   "dependencies": {
     "next": "^15.5.0",

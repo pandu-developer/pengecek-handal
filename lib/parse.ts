@@ -103,7 +103,6 @@ export function sanitizePastedHtml(html: string): string {
 interface CollectContext {
   blocks: Block[];
   title: string;
-  videoCount: number;
 }
 
 function imageSource(img: Element): string {
@@ -114,9 +113,32 @@ function imageSource(img: Element): string {
   return "";
 }
 
-function isYoutube(el: Element): boolean {
-  const src = el.getAttribute("src") ?? "";
-  return /youtube(-nocookie)?\.com|youtu\.be/i.test(src);
+function videoSource(el: Element): string {
+  const direct = (el.getAttribute("src") ?? el.getAttribute("data-src") ?? "").trim();
+  if (direct) return direct;
+  if (el.tagName.toUpperCase() === "VIDEO") {
+    const source = el.querySelector("source[src]");
+    return (source?.getAttribute("src") ?? "").trim();
+  }
+  return "";
+}
+
+function isVideoEmbedSource(src: string): boolean {
+  const value = src.trim();
+  if (!value) return false;
+  const withScheme = value.startsWith("//") ? `https:${value}` : value;
+  const url = standaloneUrl(withScheme);
+  return url ? isVideoUrl(url) : false;
+}
+
+function addVideo(el: Element, ctx: CollectContext): void {
+  const src = videoSource(el);
+  if (el.tagName.toUpperCase() !== "VIDEO" && !isVideoEmbedSource(src)) return;
+  ctx.blocks.push({
+    kind: "video",
+    text: src,
+    href: src || undefined,
+  });
 }
 
 function paragraphText(p: Element): string {
@@ -254,9 +276,7 @@ function inlineText(el: Element): string {
 
 function collectMedia(el: Element, ctx: CollectContext): void {
   for (const img of Array.from(el.querySelectorAll("img"))) addImage(img, ctx);
-  for (const frame of Array.from(el.querySelectorAll("iframe,video"))) {
-    if (isYoutube(frame)) ctx.videoCount += 1;
-  }
+  for (const frame of Array.from(el.querySelectorAll("iframe,video"))) addVideo(frame, ctx);
 }
 
 function addCaptionParagraph(el: Element, ctx: CollectContext): void {
@@ -282,8 +302,8 @@ function visitBlock(el: Element, ctx: CollectContext): void {
 
   if (tag === "P") {
     for (const img of Array.from(el.querySelectorAll("img"))) addImage(img, ctx);
-    for (const frame of Array.from(el.querySelectorAll("iframe"))) {
-      if (isYoutube(frame)) ctx.videoCount += 1;
+    for (const frame of Array.from(el.querySelectorAll("iframe,video"))) {
+      addVideo(frame, ctx);
     }
     const text = paragraphText(el);
     if (text && !JUNK_PARAGRAPHS.has(text.toLowerCase())) {
@@ -303,7 +323,7 @@ function visitBlock(el: Element, ctx: CollectContext): void {
   }
 
   if (tag === "IFRAME" || tag === "VIDEO") {
-    if (isYoutube(el)) ctx.videoCount += 1;
+    addVideo(el, ctx);
     return;
   }
 
@@ -353,6 +373,63 @@ function walk(el: Element, ctx: CollectContext): void {
   flush();
 }
 
+const STANDALONE_URL =
+  /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$/i;
+
+function standaloneUrl(text: string): URL | null {
+  const value = normalizeText(text);
+  if (!value || !STANDALONE_URL.test(value)) return null;
+  const href = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  try {
+    const url = new URL(href);
+    return /^https?:$/.test(url.protocol) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function isVideoUrl(url: URL): boolean {
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  const path = url.pathname.toLowerCase();
+  if (host === "youtu.be") return path.length > 1;
+  if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+    return (
+      path === "/watch" ||
+      path.startsWith("/embed/") ||
+      path.startsWith("/shorts/") ||
+      path.startsWith("/live/")
+    );
+  }
+  return host === "vimeo.com" || host.endsWith(".vimeo.com");
+}
+
+function classifyBlock(block: Block): Block | null {
+  if (block.kind === "image" || block.kind === "list") return block;
+  const text = normalizeText(block.text);
+  if (block.kind === "video") {
+    if (!text) return block;
+    const url = standaloneUrl(text);
+    return { ...block, text, href: url?.href ?? block.href };
+  }
+  if (!text) return null;
+  if (block.kind === "paragraph" || block.kind === "heading") {
+    const url = standaloneUrl(text);
+    if (url) {
+      if (isVideoUrl(url)) {
+        return { kind: "video", text, href: url.href };
+      }
+      return { kind: "linkMandiri", text, href: url.href };
+    }
+  }
+  return { ...block, text };
+}
+
+function classifyBlocks(blocks: Block[]): Block[] {
+  return blocks
+    .map((block) => classifyBlock(block))
+    .filter((block): block is Block => block !== null);
+}
+
 export function parseArticle(raw: string): ParsedArticle {
   if (typeof DOMParser === "undefined") {
     throw new Error("Parser artikel hanya dapat dijalankan di browser.");
@@ -363,15 +440,16 @@ export function parseArticle(raw: string): ParsedArticle {
   const doc = new DOMParser().parseFromString(html, "text/html");
   cleanDocument(doc);
 
-  const ctx: CollectContext = { blocks: [], title: "", videoCount: 0 };
+  const ctx: CollectContext = { blocks: [], title: "" };
   walk(documentRoot(doc), ctx);
+  const blocks = classifyBlocks(ctx.blocks);
 
   let inferredHeadings = false;
-  const hasRealHeading = ctx.blocks.some(
+  const hasRealHeading = blocks.some(
     (block) => block.kind === "heading" && (block.level === 2 || block.level === 3),
   );
   if (!hasRealHeading) {
-    const boldBlocks = ctx.blocks.filter(
+    const boldBlocks = blocks.filter(
       (block) => block.kind === "paragraph" && block.boldOnly,
     );
     if (boldBlocks.length >= 2) {
@@ -383,7 +461,8 @@ export function parseArticle(raw: string): ParsedArticle {
     }
   }
 
-  const parsed = buildStructure(ctx.blocks, ctx.title, ctx.videoCount, inferredHeadings);
+  const videoCount = blocks.filter((block) => block.kind === "video").length;
+  const parsed = buildStructure(blocks, ctx.title, videoCount, inferredHeadings);
   parsed.links = collectLinks(doc);
   return parsed;
 }
@@ -459,6 +538,13 @@ export function markdownToHtml(markdown: string): string {
         listOpen = true;
       }
       out.push(`<li>${inline(item[1])}</li>`);
+      continue;
+    }
+
+    if (standaloneUrl(line)) {
+      flushParagraph();
+      closeList();
+      out.push(`<p>${inline(line)}</p>`);
       continue;
     }
 

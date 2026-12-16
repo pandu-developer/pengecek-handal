@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
-import type { AnalysisResult, RuleLocation } from "@/lib/types";
+import type { AnalysisResult, CheckerMode, RuleLocation } from "@/lib/types";
+import { DEFAULT_MODE } from "@/lib/standards";
 
 export type PanelTab = "naskah" | "data";
 export type NaskahMode = "tulis" | "periksa";
@@ -12,6 +13,9 @@ export interface SorotNaskah {
 }
 
 interface CheckerState {
+  /** Mode standar yang dipilih; default Artikel Pendukung. */
+  mode: CheckerMode;
+  setMode: (mode: CheckerMode) => void;
   result: AnalysisResult | null;
   setResult: (result: AnalysisResult | null) => void;
   /** Hasil masih ditampilkan, tetapi naskah/data sudah berubah. */
@@ -41,6 +45,7 @@ interface CheckerState {
 const CheckerContext = createContext<CheckerState | null>(null);
 
 export function CheckerProvider({ children }: { children: ReactNode }) {
+  const [mode, setModeState] = useState<CheckerMode>(DEFAULT_MODE);
   const [result, setResultState] = useState<AnalysisResult | null>(null);
   const [usang, setUsang] = useState(false);
   const [featuredImageConfirmed, setFeaturedImageConfirmedState] = useState(false);
@@ -68,6 +73,16 @@ export function CheckerProvider({ children }: { children: ReactNode }) {
     if (next) setTab("naskah");
   }, []);
 
+  const setMode = useCallback((next: CheckerMode) => {
+    setModeState(next);
+    setResultState(null);
+    setUsang(false);
+    setSelectedId(null);
+    setSorot(null);
+    setModeNaskah("tulis");
+    setInputError(null);
+  }, []);
+
   const tandaiUsang = useCallback(() => setUsang(true), []);
 
   const setFeaturedImageConfirmed = useCallback((value: boolean) => {
@@ -84,6 +99,8 @@ export function CheckerProvider({ children }: { children: ReactNode }) {
   return (
     <CheckerContext.Provider
       value={{
+        mode,
+        setMode,
         result,
         setResult,
         usang,

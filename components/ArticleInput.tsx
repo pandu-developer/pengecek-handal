@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import DataPanel from "./DataPanel";
 import NaskahView from "./NaskahView";
-import { STANDARD } from "@/lib/config";
+import { getModeConfig } from "@/lib/standards";
 import { FIXTURES } from "@/lib/fixtures";
 import { parseArticle, sanitizePastedHtml } from "@/lib/parse";
 import { analyze } from "@/lib/rules";
@@ -28,6 +28,7 @@ export default function ArticleInput({
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
   const {
+    mode,
     result,
     setResult,
     usang,
@@ -48,6 +49,8 @@ export default function ArticleInput({
   const [tags, setTags] = useState("");
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const [uploads, setUploads] = useState<UploadedImage[]>([]);
+  const [backlinkKeyword, setBacklinkKeyword] = useState("");
+  const [backlinkUrl, setBacklinkUrl] = useState("");
   const [fixtureSlug, setFixtureSlug] = useState("");
   const [customCategories, setCustomCategories] = useState<string[]>([]);
   const [newCategory, setNewCategory] = useState("");
@@ -64,9 +67,17 @@ export default function ArticleInput({
     [customCategories],
   );
 
-  const tagOk = tagCount >= STANDARD.tags.min;
-  const categoryOk = categories.length >= STANDARD.categories.min;
-  const belum = (tagOk ? 0 : 1) + (categoryOk ? 0 : 1) + (featuredImageConfirmed ? 0 : 1);
+  const standardConfig = getModeConfig(mode).standard;
+  const tagOk = tagCount >= standardConfig.tags.min;
+  const categoryOk = categories.length >= standardConfig.categories.min;
+  const backlinkOk =
+    mode !== "konten" || (backlinkKeyword.trim().length > 0 && backlinkUrl.trim().length > 0);
+  const featuredOk = mode !== "pendukung" || featuredImageConfirmed;
+  const belum =
+    (tagOk ? 0 : 1) +
+    (categoryOk ? 0 : 1) +
+    (featuredOk ? 0 : 1) +
+    (backlinkOk ? 0 : 1);
 
   useEffect(() => {
     try {
@@ -144,6 +155,8 @@ export default function ArticleInput({
     setTags("");
     setCategories(DEFAULT_CATEGORIES);
     setUploads([]);
+    setBacklinkKeyword("");
+    setBacklinkUrl("");
     setFeaturedImageConfirmed(false);
     setFixtureSlug("");
     setModeNaskah("tulis");
@@ -222,12 +235,18 @@ export default function ArticleInput({
     setInputError(null);
     try {
       const parsed = parseArticle(el.innerHTML);
-      const hasil = analyze(parsed, {
-        tags,
-        categories,
-        uploadedImages: uploads,
-        featuredImageConfirmed,
-      });
+      const hasil = analyze(
+        parsed,
+        {
+          tags,
+          categories,
+          uploadedImages: uploads,
+          featuredImageConfirmed,
+          backlinkKeyword,
+          backlinkUrl,
+        },
+        mode,
+      );
       onResult(hasil);
     } catch (err) {
       const detail = err instanceof Error && err.message ? ` (${err.message})` : "";
@@ -353,6 +372,17 @@ export default function ArticleInput({
           hidden={tab !== "data"}
         >
           <DataPanel
+            mode={mode}
+            backlinkKeyword={backlinkKeyword}
+            onBacklinkKeywordChange={(value) => {
+              setBacklinkKeyword(value);
+              tandaiDataBerubah();
+            }}
+            backlinkUrl={backlinkUrl}
+            onBacklinkUrlChange={(value) => {
+              setBacklinkUrl(value);
+              tandaiDataBerubah();
+            }}
             tags={tags}
             tagCount={tagCount}
             tagOk={tagOk}

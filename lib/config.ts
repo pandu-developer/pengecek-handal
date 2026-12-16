@@ -56,3 +56,6 @@ export const WEIGHTS: Record<string, WeightConfig> = {
 export const SCORE_THRESHOLD = { ready: 90, revise: 70 } as const;
 
 export const HOMEPAGE = "https://www.rumahmesin.com/";
+
+/** Domain website Rumah Mesin untuk pengecekan link internal. */
+export const RUMAH_MESIN_DOMAIN = "rumahmesin.com";

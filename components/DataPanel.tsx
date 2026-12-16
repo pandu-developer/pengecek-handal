@@ -1,10 +1,15 @@
 "use client";
 
 import StatusBadge from "./StatusBadge";
-import { STANDARD } from "@/lib/config";
-import type { UploadedImage } from "@/lib/types";
+import { getModeConfig } from "@/lib/standards";
+import type { CheckerMode, UploadedImage } from "@/lib/types";
 
 interface DataPanelProps {
+  mode: CheckerMode;
+  backlinkKeyword: string;
+  onBacklinkKeywordChange: (value: string) => void;
+  backlinkUrl: string;
+  onBacklinkUrlChange: (value: string) => void;
   tags: string;
   tagCount: number;
   tagOk: boolean;
@@ -26,6 +31,11 @@ interface DataPanelProps {
 }
 
 export default function DataPanel({
+  mode,
+  backlinkKeyword,
+  onBacklinkKeywordChange,
+  backlinkUrl,
+  onBacklinkUrlChange,
   tags,
   tagCount,
   tagOk,
@@ -45,13 +55,51 @@ export default function DataPanel({
   featuredImageConfirmed,
   onFeaturedImageConfirmedChange,
 }: DataPanelProps) {
+  const standardConfig = getModeConfig(mode).standard;
+
   return (
     <div className="space-y-4 p-3">
+      {mode === "konten" && (
+        <div className="space-y-3 border-b border-garis pb-4">
+          <p className="text-12 font-semibold text-baja">Data backlink (Artikel Konten)</p>
+          <div>
+            <label
+              htmlFor="input-backlink-keyword"
+              className="mb-1 block text-12 font-semibold text-baja"
+            >
+              Keyword backlink
+            </label>
+            <input
+              id="input-backlink-keyword"
+              value={backlinkKeyword}
+              onChange={(event) => onBacklinkKeywordChange(event.target.value)}
+              placeholder="contoh: hand sprayer elektrik"
+              className="w-full rounded-kontrol border border-garis px-3 py-1.5 text-13 outline-none focus:border-baja"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="input-backlink-url"
+              className="mb-1 block text-12 font-semibold text-baja"
+            >
+              URL / domain tujuan backlink
+            </label>
+            <input
+              id="input-backlink-url"
+              value={backlinkUrl}
+              onChange={(event) => onBacklinkUrlChange(event.target.value)}
+              placeholder="contoh: https://contoh.com/artikel"
+              className="w-full rounded-kontrol border border-garis px-3 py-1.5 text-13 outline-none focus:border-baja"
+            />
+          </div>
+        </div>
+      )}
+
       <div>
         <div className="mb-1 flex items-center justify-between text-12 font-semibold text-baja">
           <label htmlFor="input-tag">Tag / label artikel</label>
           <span className={`angka ${tagOk ? "text-hijau-lampu" : "text-merah-rm"}`}>
-            {tagCount} dari minimal {STANDARD.tags.min}
+            {tagCount} dari minimal {standardConfig.tags.min}
           </span>
         </div>
         <textarea
@@ -68,7 +116,7 @@ export default function DataPanel({
         <div className="mb-1 flex items-center justify-between text-12 font-semibold text-baja">
           <span>Kategori</span>
           <span className={`angka ${categoryOk ? "text-hijau-lampu" : "text-merah-rm"}`}>
-            {categories.length} dari minimal {STANDARD.categories.min}
+            {categories.length} dari minimal {standardConfig.categories.min}
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -142,7 +190,7 @@ export default function DataPanel({
       <div>
         <div className="mb-1 flex items-center justify-between text-12 font-semibold text-baja">
           <span>Gambar dalam konten</span>
-          <span className="angka text-baja-sedang">maks {STANDARD.images.maxKb} KB</span>
+          <span className="angka text-baja-sedang">maks {standardConfig.images.maxKb} KB</span>
         </div>
         <label
           htmlFor="input-gambar"
@@ -178,7 +226,7 @@ export default function DataPanel({
             </thead>
             <tbody>
               {uploads.map((image) => {
-                const ok = image.sizeKb <= STANDARD.images.maxKb;
+                const ok = image.sizeKb <= standardConfig.images.maxKb;
                 return (
                   <tr key={image.name} className="border-b border-garis last:border-0">
                     <td className="truncate py-1 pr-2 text-baja" title={image.name}>
@@ -196,18 +244,20 @@ export default function DataPanel({
         )}
       </div>
 
-      <label className="flex items-start gap-2 border border-garis p-2 text-12 text-baja-sedang">
-        <input
-          type="checkbox"
-          checked={featuredImageConfirmed}
-          onChange={(event) => onFeaturedImageConfirmedChange(event.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-merah-rm"
-        />
-        <span>
-          Gambar unggulan sudah sesuai: foto mesin dari internal link 1, background relevan, dan
-          watermark RM.
-        </span>
-      </label>
+      {mode === "pendukung" && (
+        <label className="flex items-start gap-2 border border-garis p-2 text-12 text-baja-sedang">
+          <input
+            type="checkbox"
+            checked={featuredImageConfirmed}
+            onChange={(event) => onFeaturedImageConfirmedChange(event.target.checked)}
+            className="mt-0.5 h-4 w-4 accent-merah-rm"
+          />
+          <span>
+            Gambar unggulan sudah sesuai: foto mesin dari internal link 1, background relevan, dan
+            watermark RM.
+          </span>
+        </label>
+      )}
     </div>
   );
 }

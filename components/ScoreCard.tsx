@@ -138,6 +138,10 @@ export default function ScoreCard({
           <dd className="truncate">{articleTitle}</dd>
         </div>
         <div className="flex shrink-0 items-baseline gap-1.5">
+          <dt className="font-semibold">Mode:</dt>
+          <dd>{result.modeLabel}</dd>
+        </div>
+        <div className="flex shrink-0 items-baseline gap-1.5">
           <dt className="font-semibold">Diperiksa:</dt>
           <dd className="angka">{checkedTime}</dd>
         </div>

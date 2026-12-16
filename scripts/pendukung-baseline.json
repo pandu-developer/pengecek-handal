@@ -1,0 +1,1676 @@
+{
+  "hand-sprayer": {
+    "wordCount": 1386,
+    "score": 96,
+    "status": "Siap Terbit",
+    "blockingFailed": 0,
+    "rules": [
+      {
+        "id": "wordCount",
+        "no": 1,
+        "title": "Jumlah Kata",
+        "standard": "1.200 – 1.500 kata",
+        "status": "ok",
+        "weight": 10,
+        "blocking": true,
+        "summary": "1.386 kata (hanya teks paragraf, tanpa heading/daftar isi/list)",
+        "ukur": {
+          "nilai": 1386,
+          "min": 1200,
+          "maks": 1500,
+          "satuan": "kata"
+        }
+      },
+      {
+        "id": "paragraphsPerSection",
+        "no": 2,
+        "title": "Paragraf dalam Heading 2 & 3",
+        "standard": "Setiap H2/H3 berisi 2–3 paragraf (heading CTA dikecualikan)",
+        "status": "ok",
+        "weight": 12,
+        "blocking": true,
+        "summary": "17 sub-judul sesuai (2–3 paragraf)"
+      },
+      {
+        "id": "h3Numbering",
+        "no": 3,
+        "title": "Numbering Heading 3",
+        "standard": "Bila ada lebih dari 1 H3 di bawah satu H2, wajib diberi nomor",
+        "status": "ok",
+        "weight": 6,
+        "blocking": false,
+        "summary": "Semua kelompok H3 yang berjumlah lebih dari satu sudah bernomor"
+      },
+      {
+        "id": "paragraphLength",
+        "no": 4,
+        "title": "Panjang Paragraf",
+        "standard": "2 – 3.5 baris per paragraf",
+        "status": "ok",
+        "weight": 8,
+        "blocking": false,
+        "summary": "Rata-rata 2.7 baris/paragraf (perkiraan 75 karakter/baris)",
+        "ukur": {
+          "nilai": 2.7,
+          "min": 2,
+          "maks": 3.5,
+          "satuan": "baris"
+        }
+      },
+      {
+        "id": "structure",
+        "no": 5,
+        "title": "Struktur Konten",
+        "standard": "Opening → Topik Pembahasan → Topik Pelengkap → Kesimpulan → CTA Rekomendasi → (Video opsional)",
+        "status": "ok",
+        "weight": 8,
+        "blocking": true,
+        "summary": "5/5 bagian struktur terpenuhi",
+        "detail": [
+          "✓ Opening (paragraf pembuka sebelum H2 pertama)",
+          "✓ Topik pembahasan & topik pelengkap (minimal 2 H2)",
+          "✓ Heading \"Kesimpulan\"",
+          "✓ Kesimpulan diletakkan di akhir, sebelum CTA",
+          "✓ CTA Rekomendasi Produk berada setelah kesimpulan"
+        ]
+      },
+      {
+        "id": "cta",
+        "no": 6,
+        "title": "Call To Action (CTA)",
+        "standard": "Heading 3 \"Rekomendasi + Nama Mesin\" + foto mesin + 1 paragraf penjelasan",
+        "status": "ok",
+        "weight": 12,
+        "blocking": true,
+        "summary": "\"Rekomendasi Hand Sprayer Elektrik Swan\" — 1 paragraf, 1 gambar"
+      },
+      {
+        "id": "anchorHeading",
+        "no": 7,
+        "title": "Anchor Text 1 (Link Produk)",
+        "standard": "Anchor text 1 ditanamkan pada heading CTA",
+        "status": "ok",
+        "weight": 8,
+        "blocking": true,
+        "summary": "Heading CTA terhubung ke https://www.rumahmesin.com/produk/hand-sprayer-elektrik/"
+      },
+      {
+        "id": "outboundLink",
+        "no": 8,
+        "title": "Anchor Text 2 (Link Homepage)",
+        "standard": "Ada outbound link ke rumahmesin.com dengan anchor text rekomendasi",
+        "status": "ok",
+        "weight": 10,
+        "blocking": true,
+        "summary": "Anchor text: \"rekomendasi hand sprayer elektrik untuk usaha pertanian\""
+      },
+      {
+        "id": "tags",
+        "no": 9,
+        "title": "Tag",
+        "standard": "Minimal 15 tag turunan keyword / sinonim / poin konten",
+        "status": "ok",
+        "weight": 6,
+        "blocking": false,
+        "summary": "18 tag terisi (minimal 15)",
+        "ukur": {
+          "nilai": 18,
+          "min": 15,
+          "satuan": "tag"
+        }
+      },
+      {
+        "id": "categories",
+        "no": 10,
+        "title": "Kategori Artikel",
+        "standard": "Minimal 2 kategori",
+        "status": "fail",
+        "weight": 4,
+        "blocking": false,
+        "summary": "1 kategori dipilih: Artikel Proses",
+        "detail": [
+          "Pilih minimal 2 kategori (standar menyebut Artikel Proses + Wawasan Produk)."
+        ],
+        "ukur": {
+          "nilai": 1,
+          "min": 2,
+          "satuan": "kategori"
+        }
+      },
+      {
+        "id": "imageCount",
+        "no": 11,
+        "title": "Gambar Dalam Konten",
+        "standard": "3–5 gambar, masing-masing maksimal 150 KB",
+        "status": "ok",
+        "weight": 8,
+        "blocking": true,
+        "summary": "3 gambar terdeteksi (target 3–5)",
+        "detail": [
+          "Ukuran file belum diukur — unggah gambar di panel input untuk cek batas 150 KB."
+        ],
+        "ukur": {
+          "nilai": 3,
+          "min": 3,
+          "maks": 5,
+          "satuan": "gambar"
+        }
+      },
+      {
+        "id": "featuredImage",
+        "no": 12,
+        "title": "Gambar Unggulan",
+        "standard": "Foto mesin dari internal link 1, background relevan, watermark RM",
+        "status": "info",
+        "weight": 4,
+        "blocking": false,
+        "summary": "Perlu dicek manual — foto mesin + background relevan + watermark RM."
+      },
+      {
+        "id": "imagePlacement",
+        "no": 13,
+        "title": "Posisi Gambar",
+        "standard": "Gambar dalam artikel diletakkan di bawah Heading 2",
+        "status": "ok",
+        "weight": 4,
+        "blocking": false,
+        "summary": "Semua 3 gambar berada di bawah Heading 2"
+      }
+    ],
+    "parsed": {
+      "title": "",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Menyemprot pestisida atau pupuk cair dengan sprayer manual sering bikin tangan pegal dan hasilnya kurang merata. Di sinilah Anda perlu tahu cara memilih hand sprayer yang tepat agar tidak salah beli.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hand sprayer adalah alat semprot portabel untuk menyebarkan pestisida, pupuk cair, hingga disinfektan ke tanaman. Jenis yang makin populer adalah hand sprayer elektrik, yaitu sprayer berpompa baterai yang menghasilkan tekanan semprot lebih stabil tanpa perlu memompa manual.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Karena pilihan di pasaran cukup banyak, kami rangkum 7 tips cara memilih hand sprayer agar Anda tidak salah beli. Bagi Anda yang sedang mencari rekomendasi hand sprayer elektrik untuk usaha pertanian, panduan ini membantu Anda menentukan pilihan yang sesuai kebutuhan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Jenis-Jenis Hand Sprayer yang Perlu Anda Kenal"
+        },
+        {
+          "kind": "image",
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/menyiram-padi-150kb-1024x768.jpeg",
+          "alt": "Petani Meyiram Padi"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sebelum masuk ke cara memilih hand sprayer, kenali dulu dua jenis yang paling umum di pasaran. Masing-masing punya kelebihan dan cocok untuk kondisi lahan serta kebutuhan penyemprotan yang berbeda.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Perbedaan utamanya ada pada cara menghasilkan tekanan semprot. Memahami perbedaan ini membantu Anda menentukan jenis mana yang paling sesuai dengan anggaran, luas lahan, dan frekuensi penyemprotan Anda.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "1. Hand Sprayer Manual"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Anda memompa sprayer ini dengan tangan untuk menghasilkan tekanan. Harganya relatif murah dan perawatannya sederhana, sehingga pas untuk kebun rumahan, tanaman pot, atau penyemprotan ringan di sekitar rumah.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kekurangannya, Anda harus memompa berulang kali selama menyemprot. Karena itu, tangan mudah lelah kalau Anda memakainya di area yang luas atau dalam waktu lama, dan tekanan semprot bisa naik turun.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "2. Hand Sprayer Elektrik"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jenis ini memakai pompa berbaterai isi ulang, sehingga Anda tidak perlu memompa manual. Tekanan semprotnya lebih konstan dan cairan menyebar lebih merata ke seluruh tanaman.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pilihan ini pas untuk petani dengan lahan kecil hingga menengah atau Anda yang menyemprot secara rutin. Sabuk gendong membuat alat nyaman Anda pakai dalam waktu lama. Anda juga bisa menyemprot lebih lama tanpa harus berhenti untuk memompa.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Cara memilih hand sprayer tidak cukup hanya dengan melihat harga. Ada beberapa hal yang menentukan apakah alat ini awet, nyaman, dan sesuai dengan pekerjaan Anda sehari-hari, termasuk jenis dan spesifikasinya.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gunakan tujuh tips cara memilih hand sprayer berikut sebagai daftar periksa sebelum membeli. Setiap tips berlaku untuk hand sprayer manual maupun elektrik, kecuali ada keterangan khusus untuk tipe elektrik.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "1. Sesuaikan Jenis Sprayer dengan Kebutuhan"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hand sprayer manual cocok untuk kebun rumahan atau tanaman pot karena Anda hanya menyemprot sesekali di area kecil. Harganya terjangkau, tetapi tangan cepat lelah karena harus memompa berulang kali.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kalau Anda menyemprot rutin atau lahan Anda cukup luas, pilih hand sprayer elektrik. Pompa berbaterai menghasilkan tekanan semprot yang stabil, jadi pekerjaan terasa lebih ringan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jangan lupa mempertimbangkan frekuensi pemakaian Anda. Alat yang Anda pakai setiap hari sebaiknya berasal dari jenis yang tidak membuat tangan cepat lelah, supaya pekerjaan tetap nyaman dalam jangka panjang.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "2. Pilih Kapasitas Tangki Sesuai Luas Area"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tangki besar membuat Anda tidak sering mengisi ulang cairan. Namun, bobotnya bertambah saat tangki penuh, jadi pilih kapasitas yang masih nyaman Anda bawa selama bekerja.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Untuk tanaman pot atau kebun rumahan, tangki kecil sudah cukup. Untuk kebun atau lahan yang lebih luas, pilih tangki berkapasitas lebih besar agar Anda tidak perlu berhenti untuk mengisi ulang.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tulis dulu perkiraan luas area dan seberapa sering Anda menyemprot sebelum membeli. Dengan catatan itu, Anda lebih mudah membandingkan kapasitas tangki antarproduk yang Anda lihat di toko.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "3. Perhatikan Material Tangki dan Pipa"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pestisida dan pupuk cair bersifat kimia, jadi pilih tangki dari bahan yang tahan bahan kimia, seperti HDPE. Bahan ini membuat tangki lebih awet untuk pemakaian rutin.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Perhatikan juga pipa semprotnya karena bagian ini sering bersentuhan dengan cairan kimia. Pipa dari stainless steel lebih awet karena tidak mudah berkarat, sehingga alat tetap nyaman Anda pakai dalam jangka panjang.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Minta penjual menyebutkan bahan tangki dan pipa secara jelas sebelum Anda memutuskan membeli. Spesifikasi yang lengkap memudahkan Anda membandingkan kualitas dan ketahanan antarproduk dengan harga yang sama.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "4. Cek Sumber Tenaga dan Baterai"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Untuk tipe elektrik, pastikan baterainya bisa Anda isi ulang. Tanyakan juga lama pengisian dan daya tahan baterai untuk sekali pakai, supaya pekerjaan Anda lancar sampai selesai.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Baca petunjuk pemakaian dari produsen, terutama soal pengisian daya pertama kali. Tanyakan pula apakah penjual menyediakan baterai pengganti saat baterai lama mulai melemah karena Anda sering memakainya.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Catat juga jam kerja Anda dalam sehari. Kalau Anda menyemprot berjam-jam, baterai berdaya tahan panjang jauh lebih berguna daripada baterai yang hanya cukup untuk satu area kecil.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "5. Pastikan Tekanan Semprot Stabil dan Nozzle Berkualitas"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tekanan yang stabil membuat cairan menyebar lebih merata ke seluruh tanaman. Tekanan yang naik turun membuat sebagian tanaman terlalu basah, sementara bagian lain tidak kebagian cairan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Periksa juga nozzle, selang, dan panjang pipa semprot. Nozzle yang bagus menjaga pola semprotan tetap rata, sedangkan sambungan yang rapat mencegah kebocoran saat Anda bekerja di lapangan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Uji dulu semprotan dengan air bersih kalau penjual mengizinkan. Perhatikan apakah cairan keluar rata dan tidak menyembur secara tidak menentu, karena tanda itu menunjukkan kualitas pompa dan nozzle.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "6. Pilih Desain yang Ergonomis"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Penyemprotan bisa berlangsung berjam-jam, jadi pilih sprayer dengan sabuk gendong yang nyaman dan bobot yang seimbang. Desain ergonomis membantu mengurangi pegal di bahu dan punggung selama Anda bekerja.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sebelum membeli, coba angkat sprayer dalam kondisi terisi. Kalau toko tidak mengizinkan, minta spesifikasi berat kosong dan berat saat terisi penuh, lalu bandingkan dengan kemampuan Anda membawa beban.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Periksa juga posisi sabuk gendong dan pegangan semprot. Sabuk yang lebar dan pegangan yang pas di tangan membuat Anda bekerja lebih lama tanpa merasa pegal.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "7. Pastikan Ada Garansi dan Layanan Purna Jual"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Alat yang Anda pakai rutin pasti butuh perawatan. Pilih penjual yang memberi garansi resmi dan siap membantu konsultasi, supaya Anda tenang kalau ada kendala di kemudian hari.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pastikan juga suku cadang seperti nozzle, selang, dan baterai mudah Anda dapatkan. Dengan begitu, Anda tidak perlu mengganti seluruh alat hanya karena satu komponen rusak.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Simpan bukti pembelian dan kartu garansi dengan rapi sejak hari pertama. Dokumen itu mempermudah Anda mengajukan klaim kalau pompa atau baterai bermasalah selama masa garansi berlaku.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Cara Merawat Hand Sprayer agar Awet"
+        },
+        {
+          "kind": "image",
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/membersihkan-noozle-150kb-1.jpeg",
+          "alt": "Membersihkan nozzle hand sprayer setelah dipakai menyemprot"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sprayer yang Anda rawat dengan benar akan lebih awet dan semprotannya tetap stabil. Perawatannya tidak rumit, cukup biasakan beberapa langkah sederhana setiap selesai memakainya, sehingga biaya perbaikan bisa Anda tekan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Berikut empat langkah perawatan yang bisa Anda terapkan, baik untuk hand sprayer manual maupun elektrik. Lakukan secara rutin supaya performa alat tetap prima dalam jangka panjang. Cukup sediakan waktu beberapa menit setiap selesai bekerja.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "1. Bilas Tangki Setiap Selesai Pakai"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sisa pestisida atau pupuk cair yang mengendap bisa mengotori tangki dan mempercepat kerusakan komponen. Setelah selesai menyemprot, bilas tangki dengan air bersih sampai tidak ada sisa cairan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Buang air bilasan di tempat yang aman, jauh dari sumber air dan tanaman pangan. Lakukan langkah ini setiap kali Anda berganti jenis cairan semprot, agar sisa cairan lama tidak bercampur dengan cairan baru.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Keringkan bagian luar tangki dan tutupnya dengan kain bersih sebelum Anda menyimpannya. Tangki yang bersih dan kering lebih nyaman Anda pakai pada penyemprotan berikutnya dan tidak menyisakan bau cairan lama.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "2. Periksa Selang, Pipa, dan Nozzle"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Cek apakah ada sumbatan atau kebocoran pada selang dan pipa semprot. Masalah kecil yang telat Anda sadari bisa menurunkan tekanan semprot dan membuang cairan percuma.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Bersihkan nozzle secara berkala karena nozzle yang mampet membuat semprotan tidak merata. Lepas nozzle, bilas dengan air bersih, lalu pasang kembali sebelum Anda menyimpan alat.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Catat jadwal pemeriksaan rutin, misalnya seminggu sekali kalau Anda memakai sprayer setiap hari. Jadwal tertulis membuat Anda lebih disiplin merawat alat, sehingga masalah kecil cepat ketahuan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "3. Rawat Baterai untuk Tipe Elektrik"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Isi daya baterai sesuai petunjuk produsen. Jangan biarkan baterai kosong terlalu lama karena kebiasaan itu bisa memperpendek umur pakainya. Perawatan baterai yang baik juga menjaga performa pompa tetap optimal.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Matikan alat sebelum Anda membersihkan tangki dan selang. Langkah ini membantu menjaga bagian elektrik tetap kering dan aman. Pastikan juga baterai tidak terkena air saat Anda membilas alat.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Baca ulang petunjuk produsen untuk mengetahui lama pengisian yang tepat. Ikuti anjuran itu agar baterai bekerja optimal dan alat siap pakai kapan pun Anda butuh.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "4. Simpan di Tempat Kering dan Aman"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Simpan sprayer di tempat yang kering, teduh, dan jauh dari jangkauan anak-anak. Ruang lembap bisa memicu karat dan merusak komponen. Tempat penyimpanan yang aman juga mencegah alat membentur benda lain atau jatuh.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Biasakan memeriksa baterai, selang, nozzle, dan sambungan sebelum mulai bekerja, lalu cek lagi setelah selesai. Kebiasaan singkat ini membantu Anda menemukan masalah lebih dini sebelum berubah menjadi kerusakan besar.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Kesimpulan Cara Memilih Hand Sprayer yang Tepat"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Cara memilih hand sprayer sebenarnya tidak rumit selama Anda memperhatikan jenis sprayer, kapasitas tangki, material, sumber tenaga, tekanan semprot, kenyamanan, dan garansi. Dengan pilihan yang tepat, penyemprotan jadi lebih efisien dan alat lebih awet.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Setelah itu, rawat alat Anda secara rutin supaya performanya bertahan lama. Kalau Anda masih bingung menentukan sprayer yang cocok, tim Rumah Mesin siap membantu Anda berkonsultasi lewat WhatsApp.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "Rekomendasi Hand Sprayer Elektrik Swan",
+          "href": "https://www.rumahmesin.com/produk/hand-sprayer-elektrik/"
+        },
+        {
+          "kind": "image",
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/Salinan-dari-Salinan-dari-EDIT-Thumbnail-Artikel_RM.jpg",
+          "alt": "Hand Sprayer Elektrik Swan kapasitas 17,1 liter dari Rumah Mesin"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hand Sprayer Elektrik Swan memakai pompa berbaterai isi ulang, jadi Anda tidak perlu memompa manual. Tangki HDPE 17,1 liter tahan bahan kimia, pipa stainless steel tahan karat, dan sabuk gendong membuat penyemprotan pestisida, pupuk cair, hingga disinfektan lebih nyaman.",
+          "boldOnly": false
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jenis-Jenis Hand Sprayer yang Perlu Anda Kenal",
+          "level": 2,
+          "level2Parent": "Jenis-Jenis Hand Sprayer yang Perlu Anda Kenal",
+          "paragraphs": [
+            "Sebelum masuk ke cara memilih hand sprayer, kenali dulu dua jenis yang paling umum di pasaran. Masing-masing punya kelebihan dan cocok untuk kondisi lahan serta kebutuhan penyemprotan yang berbeda.",
+            "Perbedaan utamanya ada pada cara menghasilkan tekanan semprot. Memahami perbedaan ini membantu Anda menentukan jenis mana yang paling sesuai dengan anggaran, luas lahan, dan frekuensi penyemprotan Anda."
+          ],
+          "images": 1
+        },
+        {
+          "heading": "1. Hand Sprayer Manual",
+          "level": 3,
+          "level2Parent": "Jenis-Jenis Hand Sprayer yang Perlu Anda Kenal",
+          "paragraphs": [
+            "Anda memompa sprayer ini dengan tangan untuk menghasilkan tekanan. Harganya relatif murah dan perawatannya sederhana, sehingga pas untuk kebun rumahan, tanaman pot, atau penyemprotan ringan di sekitar rumah.",
+            "Kekurangannya, Anda harus memompa berulang kali selama menyemprot. Karena itu, tangan mudah lelah kalau Anda memakainya di area yang luas atau dalam waktu lama, dan tekanan semprot bisa naik turun."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "2. Hand Sprayer Elektrik",
+          "level": 3,
+          "level2Parent": "Jenis-Jenis Hand Sprayer yang Perlu Anda Kenal",
+          "paragraphs": [
+            "Jenis ini memakai pompa berbaterai isi ulang, sehingga Anda tidak perlu memompa manual. Tekanan semprotnya lebih konstan dan cairan menyebar lebih merata ke seluruh tanaman.",
+            "Pilihan ini pas untuk petani dengan lahan kecil hingga menengah atau Anda yang menyemprot secara rutin. Sabuk gendong membuat alat nyaman Anda pakai dalam waktu lama. Anda juga bisa menyemprot lebih lama tanpa harus berhenti untuk memompa."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "level": 2,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Cara memilih hand sprayer tidak cukup hanya dengan melihat harga. Ada beberapa hal yang menentukan apakah alat ini awet, nyaman, dan sesuai dengan pekerjaan Anda sehari-hari, termasuk jenis dan spesifikasinya.",
+            "Gunakan tujuh tips cara memilih hand sprayer berikut sebagai daftar periksa sebelum membeli. Setiap tips berlaku untuk hand sprayer manual maupun elektrik, kecuali ada keterangan khusus untuk tipe elektrik."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "1. Sesuaikan Jenis Sprayer dengan Kebutuhan",
+          "level": 3,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Hand sprayer manual cocok untuk kebun rumahan atau tanaman pot karena Anda hanya menyemprot sesekali di area kecil. Harganya terjangkau, tetapi tangan cepat lelah karena harus memompa berulang kali.",
+            "Kalau Anda menyemprot rutin atau lahan Anda cukup luas, pilih hand sprayer elektrik. Pompa berbaterai menghasilkan tekanan semprot yang stabil, jadi pekerjaan terasa lebih ringan.",
+            "Jangan lupa mempertimbangkan frekuensi pemakaian Anda. Alat yang Anda pakai setiap hari sebaiknya berasal dari jenis yang tidak membuat tangan cepat lelah, supaya pekerjaan tetap nyaman dalam jangka panjang."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "2. Pilih Kapasitas Tangki Sesuai Luas Area",
+          "level": 3,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Tangki besar membuat Anda tidak sering mengisi ulang cairan. Namun, bobotnya bertambah saat tangki penuh, jadi pilih kapasitas yang masih nyaman Anda bawa selama bekerja.",
+            "Untuk tanaman pot atau kebun rumahan, tangki kecil sudah cukup. Untuk kebun atau lahan yang lebih luas, pilih tangki berkapasitas lebih besar agar Anda tidak perlu berhenti untuk mengisi ulang.",
+            "Tulis dulu perkiraan luas area dan seberapa sering Anda menyemprot sebelum membeli. Dengan catatan itu, Anda lebih mudah membandingkan kapasitas tangki antarproduk yang Anda lihat di toko."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "3. Perhatikan Material Tangki dan Pipa",
+          "level": 3,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Pestisida dan pupuk cair bersifat kimia, jadi pilih tangki dari bahan yang tahan bahan kimia, seperti HDPE. Bahan ini membuat tangki lebih awet untuk pemakaian rutin.",
+            "Perhatikan juga pipa semprotnya karena bagian ini sering bersentuhan dengan cairan kimia. Pipa dari stainless steel lebih awet karena tidak mudah berkarat, sehingga alat tetap nyaman Anda pakai dalam jangka panjang.",
+            "Minta penjual menyebutkan bahan tangki dan pipa secara jelas sebelum Anda memutuskan membeli. Spesifikasi yang lengkap memudahkan Anda membandingkan kualitas dan ketahanan antarproduk dengan harga yang sama."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "4. Cek Sumber Tenaga dan Baterai",
+          "level": 3,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Untuk tipe elektrik, pastikan baterainya bisa Anda isi ulang. Tanyakan juga lama pengisian dan daya tahan baterai untuk sekali pakai, supaya pekerjaan Anda lancar sampai selesai.",
+            "Baca petunjuk pemakaian dari produsen, terutama soal pengisian daya pertama kali. Tanyakan pula apakah penjual menyediakan baterai pengganti saat baterai lama mulai melemah karena Anda sering memakainya.",
+            "Catat juga jam kerja Anda dalam sehari. Kalau Anda menyemprot berjam-jam, baterai berdaya tahan panjang jauh lebih berguna daripada baterai yang hanya cukup untuk satu area kecil."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "5. Pastikan Tekanan Semprot Stabil dan Nozzle Berkualitas",
+          "level": 3,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Tekanan yang stabil membuat cairan menyebar lebih merata ke seluruh tanaman. Tekanan yang naik turun membuat sebagian tanaman terlalu basah, sementara bagian lain tidak kebagian cairan.",
+            "Periksa juga nozzle, selang, dan panjang pipa semprot. Nozzle yang bagus menjaga pola semprotan tetap rata, sedangkan sambungan yang rapat mencegah kebocoran saat Anda bekerja di lapangan.",
+            "Uji dulu semprotan dengan air bersih kalau penjual mengizinkan. Perhatikan apakah cairan keluar rata dan tidak menyembur secara tidak menentu, karena tanda itu menunjukkan kualitas pompa dan nozzle."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "6. Pilih Desain yang Ergonomis",
+          "level": 3,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Penyemprotan bisa berlangsung berjam-jam, jadi pilih sprayer dengan sabuk gendong yang nyaman dan bobot yang seimbang. Desain ergonomis membantu mengurangi pegal di bahu dan punggung selama Anda bekerja.",
+            "Sebelum membeli, coba angkat sprayer dalam kondisi terisi. Kalau toko tidak mengizinkan, minta spesifikasi berat kosong dan berat saat terisi penuh, lalu bandingkan dengan kemampuan Anda membawa beban.",
+            "Periksa juga posisi sabuk gendong dan pegangan semprot. Sabuk yang lebar dan pegangan yang pas di tangan membuat Anda bekerja lebih lama tanpa merasa pegal."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "7. Pastikan Ada Garansi dan Layanan Purna Jual",
+          "level": 3,
+          "level2Parent": "7 Cara Memilih Hand Sprayer yang Wajib Anda Tahu",
+          "paragraphs": [
+            "Alat yang Anda pakai rutin pasti butuh perawatan. Pilih penjual yang memberi garansi resmi dan siap membantu konsultasi, supaya Anda tenang kalau ada kendala di kemudian hari.",
+            "Pastikan juga suku cadang seperti nozzle, selang, dan baterai mudah Anda dapatkan. Dengan begitu, Anda tidak perlu mengganti seluruh alat hanya karena satu komponen rusak.",
+            "Simpan bukti pembelian dan kartu garansi dengan rapi sejak hari pertama. Dokumen itu mempermudah Anda mengajukan klaim kalau pompa atau baterai bermasalah selama masa garansi berlaku."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Cara Merawat Hand Sprayer agar Awet",
+          "level": 2,
+          "level2Parent": "Cara Merawat Hand Sprayer agar Awet",
+          "paragraphs": [
+            "Sprayer yang Anda rawat dengan benar akan lebih awet dan semprotannya tetap stabil. Perawatannya tidak rumit, cukup biasakan beberapa langkah sederhana setiap selesai memakainya, sehingga biaya perbaikan bisa Anda tekan.",
+            "Berikut empat langkah perawatan yang bisa Anda terapkan, baik untuk hand sprayer manual maupun elektrik. Lakukan secara rutin supaya performa alat tetap prima dalam jangka panjang. Cukup sediakan waktu beberapa menit setiap selesai bekerja."
+          ],
+          "images": 1
+        },
+        {
+          "heading": "1. Bilas Tangki Setiap Selesai Pakai",
+          "level": 3,
+          "level2Parent": "Cara Merawat Hand Sprayer agar Awet",
+          "paragraphs": [
+            "Sisa pestisida atau pupuk cair yang mengendap bisa mengotori tangki dan mempercepat kerusakan komponen. Setelah selesai menyemprot, bilas tangki dengan air bersih sampai tidak ada sisa cairan.",
+            "Buang air bilasan di tempat yang aman, jauh dari sumber air dan tanaman pangan. Lakukan langkah ini setiap kali Anda berganti jenis cairan semprot, agar sisa cairan lama tidak bercampur dengan cairan baru.",
+            "Keringkan bagian luar tangki dan tutupnya dengan kain bersih sebelum Anda menyimpannya. Tangki yang bersih dan kering lebih nyaman Anda pakai pada penyemprotan berikutnya dan tidak menyisakan bau cairan lama."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "2. Periksa Selang, Pipa, dan Nozzle",
+          "level": 3,
+          "level2Parent": "Cara Merawat Hand Sprayer agar Awet",
+          "paragraphs": [
+            "Cek apakah ada sumbatan atau kebocoran pada selang dan pipa semprot. Masalah kecil yang telat Anda sadari bisa menurunkan tekanan semprot dan membuang cairan percuma.",
+            "Bersihkan nozzle secara berkala karena nozzle yang mampet membuat semprotan tidak merata. Lepas nozzle, bilas dengan air bersih, lalu pasang kembali sebelum Anda menyimpan alat.",
+            "Catat jadwal pemeriksaan rutin, misalnya seminggu sekali kalau Anda memakai sprayer setiap hari. Jadwal tertulis membuat Anda lebih disiplin merawat alat, sehingga masalah kecil cepat ketahuan."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "3. Rawat Baterai untuk Tipe Elektrik",
+          "level": 3,
+          "level2Parent": "Cara Merawat Hand Sprayer agar Awet",
+          "paragraphs": [
+            "Isi daya baterai sesuai petunjuk produsen. Jangan biarkan baterai kosong terlalu lama karena kebiasaan itu bisa memperpendek umur pakainya. Perawatan baterai yang baik juga menjaga performa pompa tetap optimal.",
+            "Matikan alat sebelum Anda membersihkan tangki dan selang. Langkah ini membantu menjaga bagian elektrik tetap kering dan aman. Pastikan juga baterai tidak terkena air saat Anda membilas alat.",
+            "Baca ulang petunjuk produsen untuk mengetahui lama pengisian yang tepat. Ikuti anjuran itu agar baterai bekerja optimal dan alat siap pakai kapan pun Anda butuh."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "4. Simpan di Tempat Kering dan Aman",
+          "level": 3,
+          "level2Parent": "Cara Merawat Hand Sprayer agar Awet",
+          "paragraphs": [
+            "Simpan sprayer di tempat yang kering, teduh, dan jauh dari jangkauan anak-anak. Ruang lembap bisa memicu karat dan merusak komponen. Tempat penyimpanan yang aman juga mencegah alat membentur benda lain atau jatuh.",
+            "Biasakan memeriksa baterai, selang, nozzle, dan sambungan sebelum mulai bekerja, lalu cek lagi setelah selesai. Kebiasaan singkat ini membantu Anda menemukan masalah lebih dini sebelum berubah menjadi kerusakan besar."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Kesimpulan Cara Memilih Hand Sprayer yang Tepat",
+          "level": 2,
+          "level2Parent": "Kesimpulan Cara Memilih Hand Sprayer yang Tepat",
+          "paragraphs": [
+            "Cara memilih hand sprayer sebenarnya tidak rumit selama Anda memperhatikan jenis sprayer, kapasitas tangki, material, sumber tenaga, tekanan semprot, kenyamanan, dan garansi. Dengan pilihan yang tepat, penyemprotan jadi lebih efisien dan alat lebih awet.",
+            "Setelah itu, rawat alat Anda secara rutin supaya performanya bertahan lama. Kalau Anda masih bingung menentukan sprayer yang cocok, tim Rumah Mesin siap membantu Anda berkonsultasi lewat WhatsApp."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Rekomendasi Hand Sprayer Elektrik Swan",
+          "level": 3,
+          "level2Parent": "Kesimpulan Cara Memilih Hand Sprayer yang Tepat",
+          "paragraphs": [
+            "Hand Sprayer Elektrik Swan memakai pompa berbaterai isi ulang, jadi Anda tidak perlu memompa manual. Tangki HDPE 17,1 liter tahan bahan kimia, pipa stainless steel tahan karat, dan sabuk gendong membuat penyemprotan pestisida, pupuk cair, hingga disinfektan lebih nyaman."
+          ],
+          "images": 1,
+          "href": "https://www.rumahmesin.com/produk/hand-sprayer-elektrik/"
+        }
+      ],
+      "intro": [
+        "Menyemprot pestisida atau pupuk cair dengan sprayer manual sering bikin tangan pegal dan hasilnya kurang merata. Di sinilah Anda perlu tahu cara memilih hand sprayer yang tepat agar tidak salah beli.",
+        "Hand sprayer adalah alat semprot portabel untuk menyebarkan pestisida, pupuk cair, hingga disinfektan ke tanaman. Jenis yang makin populer adalah hand sprayer elektrik, yaitu sprayer berpompa baterai yang menghasilkan tekanan semprot lebih stabil tanpa perlu memompa manual.",
+        "Karena pilihan di pasaran cukup banyak, kami rangkum 7 tips cara memilih hand sprayer agar Anda tidak salah beli. Bagi Anda yang sedang mencari rekomendasi hand sprayer elektrik untuk usaha pertanian, panduan ini membantu Anda menentukan pilihan yang sesuai kebutuhan."
+      ],
+      "paragraphs": [
+        "Menyemprot pestisida atau pupuk cair dengan sprayer manual sering bikin tangan pegal dan hasilnya kurang merata. Di sinilah Anda perlu tahu cara memilih hand sprayer yang tepat agar tidak salah beli.",
+        "Hand sprayer adalah alat semprot portabel untuk menyebarkan pestisida, pupuk cair, hingga disinfektan ke tanaman. Jenis yang makin populer adalah hand sprayer elektrik, yaitu sprayer berpompa baterai yang menghasilkan tekanan semprot lebih stabil tanpa perlu memompa manual.",
+        "Karena pilihan di pasaran cukup banyak, kami rangkum 7 tips cara memilih hand sprayer agar Anda tidak salah beli. Bagi Anda yang sedang mencari rekomendasi hand sprayer elektrik untuk usaha pertanian, panduan ini membantu Anda menentukan pilihan yang sesuai kebutuhan.",
+        "Sebelum masuk ke cara memilih hand sprayer, kenali dulu dua jenis yang paling umum di pasaran. Masing-masing punya kelebihan dan cocok untuk kondisi lahan serta kebutuhan penyemprotan yang berbeda.",
+        "Perbedaan utamanya ada pada cara menghasilkan tekanan semprot. Memahami perbedaan ini membantu Anda menentukan jenis mana yang paling sesuai dengan anggaran, luas lahan, dan frekuensi penyemprotan Anda.",
+        "Anda memompa sprayer ini dengan tangan untuk menghasilkan tekanan. Harganya relatif murah dan perawatannya sederhana, sehingga pas untuk kebun rumahan, tanaman pot, atau penyemprotan ringan di sekitar rumah.",
+        "Kekurangannya, Anda harus memompa berulang kali selama menyemprot. Karena itu, tangan mudah lelah kalau Anda memakainya di area yang luas atau dalam waktu lama, dan tekanan semprot bisa naik turun.",
+        "Jenis ini memakai pompa berbaterai isi ulang, sehingga Anda tidak perlu memompa manual. Tekanan semprotnya lebih konstan dan cairan menyebar lebih merata ke seluruh tanaman.",
+        "Pilihan ini pas untuk petani dengan lahan kecil hingga menengah atau Anda yang menyemprot secara rutin. Sabuk gendong membuat alat nyaman Anda pakai dalam waktu lama. Anda juga bisa menyemprot lebih lama tanpa harus berhenti untuk memompa.",
+        "Cara memilih hand sprayer tidak cukup hanya dengan melihat harga. Ada beberapa hal yang menentukan apakah alat ini awet, nyaman, dan sesuai dengan pekerjaan Anda sehari-hari, termasuk jenis dan spesifikasinya.",
+        "Gunakan tujuh tips cara memilih hand sprayer berikut sebagai daftar periksa sebelum membeli. Setiap tips berlaku untuk hand sprayer manual maupun elektrik, kecuali ada keterangan khusus untuk tipe elektrik.",
+        "Hand sprayer manual cocok untuk kebun rumahan atau tanaman pot karena Anda hanya menyemprot sesekali di area kecil. Harganya terjangkau, tetapi tangan cepat lelah karena harus memompa berulang kali.",
+        "Kalau Anda menyemprot rutin atau lahan Anda cukup luas, pilih hand sprayer elektrik. Pompa berbaterai menghasilkan tekanan semprot yang stabil, jadi pekerjaan terasa lebih ringan.",
+        "Jangan lupa mempertimbangkan frekuensi pemakaian Anda. Alat yang Anda pakai setiap hari sebaiknya berasal dari jenis yang tidak membuat tangan cepat lelah, supaya pekerjaan tetap nyaman dalam jangka panjang.",
+        "Tangki besar membuat Anda tidak sering mengisi ulang cairan. Namun, bobotnya bertambah saat tangki penuh, jadi pilih kapasitas yang masih nyaman Anda bawa selama bekerja.",
+        "Untuk tanaman pot atau kebun rumahan, tangki kecil sudah cukup. Untuk kebun atau lahan yang lebih luas, pilih tangki berkapasitas lebih besar agar Anda tidak perlu berhenti untuk mengisi ulang.",
+        "Tulis dulu perkiraan luas area dan seberapa sering Anda menyemprot sebelum membeli. Dengan catatan itu, Anda lebih mudah membandingkan kapasitas tangki antarproduk yang Anda lihat di toko.",
+        "Pestisida dan pupuk cair bersifat kimia, jadi pilih tangki dari bahan yang tahan bahan kimia, seperti HDPE. Bahan ini membuat tangki lebih awet untuk pemakaian rutin.",
+        "Perhatikan juga pipa semprotnya karena bagian ini sering bersentuhan dengan cairan kimia. Pipa dari stainless steel lebih awet karena tidak mudah berkarat, sehingga alat tetap nyaman Anda pakai dalam jangka panjang.",
+        "Minta penjual menyebutkan bahan tangki dan pipa secara jelas sebelum Anda memutuskan membeli. Spesifikasi yang lengkap memudahkan Anda membandingkan kualitas dan ketahanan antarproduk dengan harga yang sama.",
+        "Untuk tipe elektrik, pastikan baterainya bisa Anda isi ulang. Tanyakan juga lama pengisian dan daya tahan baterai untuk sekali pakai, supaya pekerjaan Anda lancar sampai selesai.",
+        "Baca petunjuk pemakaian dari produsen, terutama soal pengisian daya pertama kali. Tanyakan pula apakah penjual menyediakan baterai pengganti saat baterai lama mulai melemah karena Anda sering memakainya.",
+        "Catat juga jam kerja Anda dalam sehari. Kalau Anda menyemprot berjam-jam, baterai berdaya tahan panjang jauh lebih berguna daripada baterai yang hanya cukup untuk satu area kecil.",
+        "Tekanan yang stabil membuat cairan menyebar lebih merata ke seluruh tanaman. Tekanan yang naik turun membuat sebagian tanaman terlalu basah, sementara bagian lain tidak kebagian cairan.",
+        "Periksa juga nozzle, selang, dan panjang pipa semprot. Nozzle yang bagus menjaga pola semprotan tetap rata, sedangkan sambungan yang rapat mencegah kebocoran saat Anda bekerja di lapangan.",
+        "Uji dulu semprotan dengan air bersih kalau penjual mengizinkan. Perhatikan apakah cairan keluar rata dan tidak menyembur secara tidak menentu, karena tanda itu menunjukkan kualitas pompa dan nozzle.",
+        "Penyemprotan bisa berlangsung berjam-jam, jadi pilih sprayer dengan sabuk gendong yang nyaman dan bobot yang seimbang. Desain ergonomis membantu mengurangi pegal di bahu dan punggung selama Anda bekerja.",
+        "Sebelum membeli, coba angkat sprayer dalam kondisi terisi. Kalau toko tidak mengizinkan, minta spesifikasi berat kosong dan berat saat terisi penuh, lalu bandingkan dengan kemampuan Anda membawa beban.",
+        "Periksa juga posisi sabuk gendong dan pegangan semprot. Sabuk yang lebar dan pegangan yang pas di tangan membuat Anda bekerja lebih lama tanpa merasa pegal.",
+        "Alat yang Anda pakai rutin pasti butuh perawatan. Pilih penjual yang memberi garansi resmi dan siap membantu konsultasi, supaya Anda tenang kalau ada kendala di kemudian hari.",
+        "Pastikan juga suku cadang seperti nozzle, selang, dan baterai mudah Anda dapatkan. Dengan begitu, Anda tidak perlu mengganti seluruh alat hanya karena satu komponen rusak.",
+        "Simpan bukti pembelian dan kartu garansi dengan rapi sejak hari pertama. Dokumen itu mempermudah Anda mengajukan klaim kalau pompa atau baterai bermasalah selama masa garansi berlaku.",
+        "Sprayer yang Anda rawat dengan benar akan lebih awet dan semprotannya tetap stabil. Perawatannya tidak rumit, cukup biasakan beberapa langkah sederhana setiap selesai memakainya, sehingga biaya perbaikan bisa Anda tekan.",
+        "Berikut empat langkah perawatan yang bisa Anda terapkan, baik untuk hand sprayer manual maupun elektrik. Lakukan secara rutin supaya performa alat tetap prima dalam jangka panjang. Cukup sediakan waktu beberapa menit setiap selesai bekerja.",
+        "Sisa pestisida atau pupuk cair yang mengendap bisa mengotori tangki dan mempercepat kerusakan komponen. Setelah selesai menyemprot, bilas tangki dengan air bersih sampai tidak ada sisa cairan.",
+        "Buang air bilasan di tempat yang aman, jauh dari sumber air dan tanaman pangan. Lakukan langkah ini setiap kali Anda berganti jenis cairan semprot, agar sisa cairan lama tidak bercampur dengan cairan baru.",
+        "Keringkan bagian luar tangki dan tutupnya dengan kain bersih sebelum Anda menyimpannya. Tangki yang bersih dan kering lebih nyaman Anda pakai pada penyemprotan berikutnya dan tidak menyisakan bau cairan lama.",
+        "Cek apakah ada sumbatan atau kebocoran pada selang dan pipa semprot. Masalah kecil yang telat Anda sadari bisa menurunkan tekanan semprot dan membuang cairan percuma.",
+        "Bersihkan nozzle secara berkala karena nozzle yang mampet membuat semprotan tidak merata. Lepas nozzle, bilas dengan air bersih, lalu pasang kembali sebelum Anda menyimpan alat.",
+        "Catat jadwal pemeriksaan rutin, misalnya seminggu sekali kalau Anda memakai sprayer setiap hari. Jadwal tertulis membuat Anda lebih disiplin merawat alat, sehingga masalah kecil cepat ketahuan.",
+        "Isi daya baterai sesuai petunjuk produsen. Jangan biarkan baterai kosong terlalu lama karena kebiasaan itu bisa memperpendek umur pakainya. Perawatan baterai yang baik juga menjaga performa pompa tetap optimal.",
+        "Matikan alat sebelum Anda membersihkan tangki dan selang. Langkah ini membantu menjaga bagian elektrik tetap kering dan aman. Pastikan juga baterai tidak terkena air saat Anda membilas alat.",
+        "Baca ulang petunjuk produsen untuk mengetahui lama pengisian yang tepat. Ikuti anjuran itu agar baterai bekerja optimal dan alat siap pakai kapan pun Anda butuh.",
+        "Simpan sprayer di tempat yang kering, teduh, dan jauh dari jangkauan anak-anak. Ruang lembap bisa memicu karat dan merusak komponen. Tempat penyimpanan yang aman juga mencegah alat membentur benda lain atau jatuh.",
+        "Biasakan memeriksa baterai, selang, nozzle, dan sambungan sebelum mulai bekerja, lalu cek lagi setelah selesai. Kebiasaan singkat ini membantu Anda menemukan masalah lebih dini sebelum berubah menjadi kerusakan besar.",
+        "Cara memilih hand sprayer sebenarnya tidak rumit selama Anda memperhatikan jenis sprayer, kapasitas tangki, material, sumber tenaga, tekanan semprot, kenyamanan, dan garansi. Dengan pilihan yang tepat, penyemprotan jadi lebih efisien dan alat lebih awet.",
+        "Setelah itu, rawat alat Anda secara rutin supaya performanya bertahan lama. Kalau Anda masih bingung menentukan sprayer yang cocok, tim Rumah Mesin siap membantu Anda berkonsultasi lewat WhatsApp.",
+        "Hand Sprayer Elektrik Swan memakai pompa berbaterai isi ulang, jadi Anda tidak perlu memompa manual. Tangki HDPE 17,1 liter tahan bahan kimia, pipa stainless steel tahan karat, dan sabuk gendong membuat penyemprotan pestisida, pupuk cair, hingga disinfektan lebih nyaman."
+      ],
+      "images": [
+        {
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/menyiram-padi-150kb-1024x768.jpeg",
+          "alt": "Petani Meyiram Padi",
+          "section": "Jenis-Jenis Hand Sprayer yang Perlu Anda Kenal",
+          "underH2": true
+        },
+        {
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/membersihkan-noozle-150kb-1.jpeg",
+          "alt": "Membersihkan nozzle hand sprayer setelah dipakai menyemprot",
+          "section": "Cara Merawat Hand Sprayer agar Awet",
+          "underH2": true
+        },
+        {
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/Salinan-dari-Salinan-dari-EDIT-Thumbnail-Artikel_RM.jpg",
+          "alt": "Hand Sprayer Elektrik Swan kapasitas 17,1 liter dari Rumah Mesin",
+          "section": "Rekomendasi Hand Sprayer Elektrik Swan",
+          "underH2": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rumahmesin.com/",
+          "text": "rekomendasi hand sprayer elektrik untuk usaha pertanian",
+          "inHeading": false
+        },
+        {
+          "href": "https://www.rumahmesin.com/produk/hand-sprayer-elektrik/",
+          "text": "Rekomendasi Hand Sprayer Elektrik Swan",
+          "inHeading": true,
+          "headingText": "Rekomendasi Hand Sprayer Elektrik Swan"
+        }
+      ],
+      "videoCount": 0,
+      "wordCount": 1386,
+      "h2Count": 4,
+      "h3Count": 14,
+      "inferredHeadings": false
+    }
+  },
+  "komposter": {
+    "wordCount": 1394,
+    "score": 96,
+    "status": "Siap Terbit",
+    "blockingFailed": 0,
+    "rules": [
+      {
+        "id": "wordCount",
+        "no": 1,
+        "title": "Jumlah Kata",
+        "standard": "1.200 – 1.500 kata",
+        "status": "ok",
+        "weight": 10,
+        "blocking": true,
+        "summary": "1.394 kata (hanya teks paragraf, tanpa heading/daftar isi/list)",
+        "ukur": {
+          "nilai": 1394,
+          "min": 1200,
+          "maks": 1500,
+          "satuan": "kata"
+        }
+      },
+      {
+        "id": "paragraphsPerSection",
+        "no": 2,
+        "title": "Paragraf dalam Heading 2 & 3",
+        "standard": "Setiap H2/H3 berisi 2–3 paragraf (heading CTA dikecualikan)",
+        "status": "ok",
+        "weight": 12,
+        "blocking": true,
+        "summary": "19 sub-judul sesuai (2–3 paragraf)"
+      },
+      {
+        "id": "h3Numbering",
+        "no": 3,
+        "title": "Numbering Heading 3",
+        "standard": "Bila ada lebih dari 1 H3 di bawah satu H2, wajib diberi nomor",
+        "status": "ok",
+        "weight": 6,
+        "blocking": false,
+        "summary": "Semua kelompok H3 yang berjumlah lebih dari satu sudah bernomor"
+      },
+      {
+        "id": "paragraphLength",
+        "no": 4,
+        "title": "Panjang Paragraf",
+        "standard": "2 – 3.5 baris per paragraf",
+        "status": "ok",
+        "weight": 8,
+        "blocking": false,
+        "summary": "Rata-rata 2.6 baris/paragraf (perkiraan 75 karakter/baris)",
+        "ukur": {
+          "nilai": 2.6,
+          "min": 2,
+          "maks": 3.5,
+          "satuan": "baris"
+        }
+      },
+      {
+        "id": "structure",
+        "no": 5,
+        "title": "Struktur Konten",
+        "standard": "Opening → Topik Pembahasan → Topik Pelengkap → Kesimpulan → CTA Rekomendasi → (Video opsional)",
+        "status": "ok",
+        "weight": 8,
+        "blocking": true,
+        "summary": "5/5 bagian struktur terpenuhi",
+        "detail": [
+          "✓ Opening (paragraf pembuka sebelum H2 pertama)",
+          "✓ Topik pembahasan & topik pelengkap (minimal 2 H2)",
+          "✓ Heading \"Kesimpulan\"",
+          "✓ Kesimpulan diletakkan di akhir, sebelum CTA",
+          "✓ CTA Rekomendasi Produk berada setelah kesimpulan"
+        ]
+      },
+      {
+        "id": "cta",
+        "no": 6,
+        "title": "Call To Action (CTA)",
+        "standard": "Heading 3 \"Rekomendasi + Nama Mesin\" + foto mesin + 1 paragraf penjelasan",
+        "status": "ok",
+        "weight": 12,
+        "blocking": true,
+        "summary": "\"Rekomendasi Tong Komposter 150 Liter\" — 1 paragraf, 1 gambar"
+      },
+      {
+        "id": "anchorHeading",
+        "no": 7,
+        "title": "Anchor Text 1 (Link Produk)",
+        "standard": "Anchor text 1 ditanamkan pada heading CTA",
+        "status": "ok",
+        "weight": 8,
+        "blocking": true,
+        "summary": "Heading CTA terhubung ke https://www.rumahmesin.com/produk/tong-komposter/"
+      },
+      {
+        "id": "outboundLink",
+        "no": 8,
+        "title": "Anchor Text 2 (Link Homepage)",
+        "standard": "Ada outbound link ke rumahmesin.com dengan anchor text rekomendasi",
+        "status": "ok",
+        "weight": 10,
+        "blocking": true,
+        "summary": "Anchor text: \"rekomendasi tong komposter untuk usaha pengolahan sampah organik\""
+      },
+      {
+        "id": "tags",
+        "no": 9,
+        "title": "Tag",
+        "standard": "Minimal 15 tag turunan keyword / sinonim / poin konten",
+        "status": "ok",
+        "weight": 6,
+        "blocking": false,
+        "summary": "19 tag terisi (minimal 15)",
+        "ukur": {
+          "nilai": 19,
+          "min": 15,
+          "satuan": "tag"
+        }
+      },
+      {
+        "id": "categories",
+        "no": 10,
+        "title": "Kategori Artikel",
+        "standard": "Minimal 2 kategori",
+        "status": "fail",
+        "weight": 4,
+        "blocking": false,
+        "summary": "1 kategori dipilih: Artikel Proses",
+        "detail": [
+          "Pilih minimal 2 kategori (standar menyebut Artikel Proses + Wawasan Produk)."
+        ],
+        "ukur": {
+          "nilai": 1,
+          "min": 2,
+          "satuan": "kategori"
+        }
+      },
+      {
+        "id": "imageCount",
+        "no": 11,
+        "title": "Gambar Dalam Konten",
+        "standard": "3–5 gambar, masing-masing maksimal 150 KB",
+        "status": "ok",
+        "weight": 8,
+        "blocking": true,
+        "summary": "4 gambar terdeteksi (target 3–5)",
+        "detail": [
+          "Ukuran file belum diukur — unggah gambar di panel input untuk cek batas 150 KB."
+        ],
+        "ukur": {
+          "nilai": 4,
+          "min": 3,
+          "maks": 5,
+          "satuan": "gambar"
+        }
+      },
+      {
+        "id": "featuredImage",
+        "no": 12,
+        "title": "Gambar Unggulan",
+        "standard": "Foto mesin dari internal link 1, background relevan, watermark RM",
+        "status": "info",
+        "weight": 4,
+        "blocking": false,
+        "summary": "Perlu dicek manual — foto mesin + background relevan + watermark RM."
+      },
+      {
+        "id": "imagePlacement",
+        "no": 13,
+        "title": "Posisi Gambar",
+        "standard": "Gambar dalam artikel diletakkan di bawah Heading 2",
+        "status": "ok",
+        "weight": 4,
+        "blocking": false,
+        "summary": "Semua 4 gambar berada di bawah Heading 2"
+      }
+    ],
+    "parsed": {
+      "title": "",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Sampah rumah tangga terus menumpuk, dan sebagian besar berasal dari sisa makanan. Salah satu solusinya adalah mengompos, dan Anda perlu mengenal jenis jenis komposter yang tersedia supaya bisa memilih yang paling cocok.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "World Bank memperkirakan jumlah sampah dunia naik sekitar 70% pada 2050 jika tidak ada tindakan mendesak. Di Indonesia, sisa makanan menyumbang sekitar 39,87% timbulan sampah nasional pada 2024, menurut data SIPSN Kementerian Lingkungan Hidup.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Mengompos adalah cara mengolah sampah organik menjadi pupuk, dan komposter adalah wadah atau alat untuk prosesnya. Bagi Anda yang mengelola usaha makanan, rekomendasi tong komposter untuk usaha pengolahan sampah organik bisa membantu mengurangi sampah dapur.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Jenis Jenis Komposter yang Perlu Kamu Ketahui"
+        },
+        {
+          "kind": "image",
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/jenis-jenis-komposter.jpeg",
+          "alt": "Jenis jenis komposter untuk mengolah sampah organik rumah tangga"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Setiap jenis komposter punya cara kerja dan kebutuhan lahan yang berbeda. Berikut lima jenis jenis komposter yang bisa Anda pilih sesuai kondisi dan jumlah sampah di rumah atau tempat usaha Anda.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sebagian jenis memakai wadah, sedangkan sebagian lain memanfaatkan tanah secara langsung. Anda juga bisa memadukan lebih dari satu jenis sekaligus supaya setiap jenis sampah organik punya tempat pengolahan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "1. Komposter Takakura"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Takakura adalah teknik mengompos memakai keranjang bekas yang berlubang. Anda melapisi bagian dalam keranjang dengan kardus, lalu menyusun sampah hijau, sampah cokelat, dan tanah secara berlapis.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sampah hijau berarti sisa sayur dan buah, sedangkan sampah cokelat berarti daun kering. Perpaduan keduanya menjaga kelembapan isi keranjang supaya proses penguraian berjalan baik dan tidak berbau.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kelebihannya, takakura mudah Anda buat dari barang bekas dan cocok untuk rumah dengan lahan terbatas. Anda perlu rajin mengecek kelembapan isi keranjang agar kompos tidak terlalu basah.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "2. Komposter Drum atau Kontainer"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jenis ini memakai drum atau kontainer bekas yang Anda lubangi di bagian bawah supaya udara bisa masuk (proses aerob). Ukurannya ringkas, jadi cocok untuk lahan yang sempit.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kalau tidak ingin membuat sendiri, Anda bisa memilih tong komposter siap pakai dari bahan HDPE yang tahan cuaca. Pilihan ini lebih rapi dan awet untuk pemakaian di luar ruangan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tutup drum dengan rapat setelah Anda mengisinya. Sirkulasi udara dari lubang bawah tetap menjaga proses aerob berjalan, sementara penutup mengurangi bau dan mencegah hewan masuk ke dalam drum.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "3. Komposter Gerabah"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Komposter gerabah mengikuti kearifan lokal. Anda membuat lubang di tanah untuk mengubur sampah organik, lalu menutupnya agar proses penguraian berjalan dengan baik di dalam tanah.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Bahan gerabah bersifat berpori, sehingga sirkulasi udaranya lebih baik daripada plastik. Jenis ini cocok untuk Anda yang punya halaman dan ingin memanfaatkan tanah sekitar secara langsung. Pilih lokasi yang jauh dari sumur.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "4. Worm Bin"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Worm bin memakai cacing sebagai pengurai sampah organik. Anda cukup menyiapkan kotak plastik bertutup berukuran sesuai jumlah sampah, lalu memasukkan cacing dan sampah organik ke dalamnya.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jenis ini pas untuk sampah dapur dalam jumlah kecil setiap hari. Karena ukurannya ringkas, Anda bisa menempatkannya di sudut teras atau halaman belakang, tanpa memakan banyak ruang.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jaga kelembapan media di dalam kotak, dan jangan masukkan sampah terlalu banyak sekaligus. Cacing bekerja lebih baik kalau Anda memberi makan secara bertahap sesuai jumlah cacing.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "5. Biopori"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Biopori adalah lubang di dalam tanah tempat Anda menimbun sampah organik. Anda membuatnya dari pipa paralon berdiameter sekitar 10 cm dengan lubang kecil-kecil, lalu menanamnya secara vertikal sedalam sekitar 100 cm.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Biopori cocok untuk halaman yang masih memiliki tanah terbuka tanpa lapisan beton. Selain mengolah sampah organik, lubang ini juga membantu air hujan meresap ke dalam tanah dengan lebih cepat.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Anda bisa membuat beberapa lubang di titik berbeda dan mengisinya bergantian. Dengan begitu, sampah organik dari dapur punya banyak tempat untuk hancur perlahan di sekitar rumah.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Jenis Sampah yang Bisa Masuk Komposter"
+        },
+        {
+          "kind": "image",
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/sampah-organik-untuk-komposter-1024x768.jpeg",
+          "alt": "Sisa sayur, kulit buah, dan daun kering sebagai bahan kompos"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tidak semua sampah cocok untuk komposter. Anda perlu memilah dulu agar proses pengomposan berjalan lancar dan tidak menimbulkan bau yang mengganggu di sekitar rumah atau tempat usaha.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Secara umum, sampah organik dari dapur dan kebun aman untuk komposter. Potong bahan menjadi ukuran kecil sebelum Anda memasukkannya, karena potongan kecil lebih cepat hancur menjadi kompos.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "1. Sampah yang Boleh Anda Masukkan"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ada dua kelompok sampah yang perlu Anda campur. Sampah hijau (basah) meliputi sisa sayur, kulit buah, nasi, ampas kopi, dan ampas teh, sedangkan sampah cokelat (kering) meliputi daun kering, ranting kecil, dan kardus bekas.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Campurkan sampah hijau dan cokelat secara seimbang. Isi yang terlalu basah akan berbau, sedangkan isi yang terlalu kering membuat prosesnya berjalan lambat. Cek kelembapan isi setiap kali Anda menambah sampah baru.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "2. Sampah yang Sebaiknya Anda Hindari"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sebagian sampah justru memperlambat pengomposan, menimbulkan bau menyengat, dan mengundang hama. Hindari memasukkan daging, ikan, tulang, minyak, lemak, dan sisa makanan berminyak ke dalam komposter.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jangan masukkan plastik, kaca, dan logam karena bahan itu tidak hancur menjadi kompos. Hindari juga kotoran hewan peliharaan. Dengan memilah sejak awal, kompos Anda lebih berkualitas.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Cara Memilih Jenis Jenis Komposter yang Tepat"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Setelah mengenal jenisnya, Anda perlu menentukan mana yang paling cocok. Pertimbangkan empat hal berikut sebelum Anda memutuskan memakai atau membeli komposter, supaya biaya dan tenaga Anda tidak sia-sia.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jenis jenis komposter di atas memiliki kelebihan masing-masing. Pilihan terbaik bergantung pada jumlah sampah, lahan, dan waktu yang Anda miliki untuk merawatnya setiap hari. Tidak ada jenis yang paling unggul untuk semua orang.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "1. Sesuaikan dengan Jumlah Sampah"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hitung dulu sampah organik yang Anda hasilkan setiap hari. Rumah tangga kecil cukup memakai takakura atau worm bin, karena jumlah sampahnya relatif sedikit dan mudah Anda kelola.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Restoran, kafe, atau katering menghasilkan sisa makanan lebih banyak, jadi Anda lebih cocok memakai komposter berkapasitas besar seperti tong komposter 150 liter agar sampah harian muat dalam satu wadah.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hitungan kasar ini membantu Anda memilih ukuran komposter. Lebih baik memilih kapasitas sedikit lebih besar daripada kebutuhan harian, supaya Anda tidak perlu menambah wadah dalam waktu dekat.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "2. Perhatikan Lahan dan Lokasi"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jika halaman Anda luas, komposter gerabah dan biopori memanfaatkan tanah secara langsung. Jika lahan sempit, pilih komposter drum atau kontainer yang ringkas supaya mudah Anda tempatkan.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tong komposter Rumah Mesin berukuran 50 x 50 x 100 cm, jadi Anda bisa menempatkannya di sudut halaman, dekat dapur, atau area belakang tempat usaha.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ukur dulu area yang akan Anda pakai sebelum membeli atau membuat komposter. Sisakan ruang secukupnya di sekeliling wadah agar Anda leluasa mengaduk dan mengambil kompos.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "3. Periksa Bahan dan Daya Tahan"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Komposter akan terkena panas dan hujan, jadi pilih bahan yang tahan cuaca. Bahan yang mudah lapuk atau berkarat membuat Anda sering mengganti wadah, sehingga biayanya justru membengkak.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Bahan HDPE, misalnya, tahan cuaca dan anti karat, sehingga awet untuk pemakaian di luar ruangan. Tutup yang rapat menjaga isi komposter tetap kering saat hujan dan mengurangi bau.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "4. Pertimbangkan Perawatan dan Garansi"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pilih jenis yang perawatannya sesuai dengan waktu Anda. Takakura dan worm bin butuh perhatian rutin, sedangkan komposter tertutup berbahan tahan cuaca umumnya lebih praktis untuk Anda yang sibuk.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kalau Anda membeli komposter siap pakai, pastikan ada garansi. Tong komposter Rumah Mesin bergaransi 6 bulan dan tersedia dalam kapasitas custom 100, 60, atau 35 liter dengan konsultasi lebih dulu.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tentukan juga siapa yang akan merawat komposter di tempat usaha Anda. Dengan pembagian tugas yang jelas, sampah organik tidak menumpuk dan kompos selalu siap Anda pakai.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Cara Merawat Komposter agar Hasil Kompos Maksimal"
+        },
+        {
+          "kind": "image",
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/cara-merawat-komposter-300x225.jpeg",
+          "alt": "engaduk isi komposter agar proses pengomposan merata"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Perawatan sederhana membuat proses pengomposan lebih cepat dan hasilnya lebih baik. Lakukan tiga langkah berikut secara rutin, baik untuk komposter wadah maupun komposter tanah, supaya hasilnya konsisten.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Langkah ini tidak membutuhkan alat khusus. Anda hanya perlu meluangkan beberapa menit setiap hari untuk mengecek kondisi isi komposter dan menambah sampah baru dengan takaran yang seimbang.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "1. Letakkan di Tempat yang Datar dan Teduh"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tempatkan komposter di permukaan datar yang teduh dan mudah Anda jangkau. Dengan begitu, Anda gampang mengisi sampah dan mengambil kompos tanpa harus berpindah-pindah tempat setiap hari.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hindari area yang sering banjir saat hujan atau menerima panas langsung sepanjang hari. Suhu dan kelembapan yang stabil membantu mikroorganisme bekerja lebih baik dalam menguraikan sampah.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "2. Tutup dan Aduk Isi Secara Berkala"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tutup komposter setiap selesai mengisi sampah, lalu pastikan penutupnya menutup rapat tanpa celah. Penutup melindungi isinya dari hujan, membantu mengurangi bau, dan mencegah lalat masuk ke dalam wadah.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Aduk isi komposter secara berkala agar udara masuk dan sampah hancur merata. Lama pengomposan bergantung pada jenis sampah dan kondisi lingkungan, jadi Anda perlu sabar.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "3. Kenali Tanda Kompos Siap Pakai"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kompos yang siap pakai menyerupai tanah, berwarna gelap, dan tidak lagi berbau menyengat. Bentuk sampah asalnya sudah sulit Anda kenali. Perhatikan perubahan ini sebelum Anda memanen kompos.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Setelah matang, Anda bisa menaburkan kompos di sekitar tanaman atau mencampurnya dengan tanah media tanam. Bersihkan wadah dengan air sebelum Anda mulai mengisinya lagi dengan sampah baru.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Kesimpulan Jenis Jenis Komposter"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jenis jenis komposter mencakup takakura, drum atau kontainer, gerabah, worm bin, dan biopori. Pilih jenis jenis komposter yang sesuai dengan jumlah sampah, lahan, bahan, dan kemudahan perawatan agar proses mengompos berjalan lancar.",
+          "boldOnly": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kalau Anda masih bingung menentukan jenis jenis komposter yang cocok untuk kebutuhan usaha, tim Rumah Mesin siap membantu Anda berkonsultasi lewat WhatsApp. Kami akan membantu Anda memilih kapasitas dan jenis yang sesuai dengan volume sampah harian.",
+          "boldOnly": false
+        },
+        {
+          "kind": "heading",
+          "level": 3,
+          "text": "Rekomendasi Tong Komposter 150 Liter",
+          "href": "https://www.rumahmesin.com/produk/tong-komposter/"
+        },
+        {
+          "kind": "image",
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/tong-kompos-150liter-rumahmesin-jenis.jpg",
+          "alt": "Tong Komposter 150 liter Rumah Mesin untuk mengolah sampah organik"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Tong Komposter 150 liter dari Rumah Mesin berbahan HDPE yang tahan cuaca dan anti karat. Ukurannya 50 x 50 x 100 cm dan menampung sekitar 20-25 kg sampah organik, jadi pas untuk rumah tangga, kafe, katering, hingga sekolah.",
+          "boldOnly": false
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "level": 2,
+          "level2Parent": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "paragraphs": [
+            "Setiap jenis komposter punya cara kerja dan kebutuhan lahan yang berbeda. Berikut lima jenis jenis komposter yang bisa Anda pilih sesuai kondisi dan jumlah sampah di rumah atau tempat usaha Anda.",
+            "Sebagian jenis memakai wadah, sedangkan sebagian lain memanfaatkan tanah secara langsung. Anda juga bisa memadukan lebih dari satu jenis sekaligus supaya setiap jenis sampah organik punya tempat pengolahan."
+          ],
+          "images": 1
+        },
+        {
+          "heading": "1. Komposter Takakura",
+          "level": 3,
+          "level2Parent": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "paragraphs": [
+            "Takakura adalah teknik mengompos memakai keranjang bekas yang berlubang. Anda melapisi bagian dalam keranjang dengan kardus, lalu menyusun sampah hijau, sampah cokelat, dan tanah secara berlapis.",
+            "Sampah hijau berarti sisa sayur dan buah, sedangkan sampah cokelat berarti daun kering. Perpaduan keduanya menjaga kelembapan isi keranjang supaya proses penguraian berjalan baik dan tidak berbau.",
+            "Kelebihannya, takakura mudah Anda buat dari barang bekas dan cocok untuk rumah dengan lahan terbatas. Anda perlu rajin mengecek kelembapan isi keranjang agar kompos tidak terlalu basah."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "2. Komposter Drum atau Kontainer",
+          "level": 3,
+          "level2Parent": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "paragraphs": [
+            "Jenis ini memakai drum atau kontainer bekas yang Anda lubangi di bagian bawah supaya udara bisa masuk (proses aerob). Ukurannya ringkas, jadi cocok untuk lahan yang sempit.",
+            "Kalau tidak ingin membuat sendiri, Anda bisa memilih tong komposter siap pakai dari bahan HDPE yang tahan cuaca. Pilihan ini lebih rapi dan awet untuk pemakaian di luar ruangan.",
+            "Tutup drum dengan rapat setelah Anda mengisinya. Sirkulasi udara dari lubang bawah tetap menjaga proses aerob berjalan, sementara penutup mengurangi bau dan mencegah hewan masuk ke dalam drum."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "3. Komposter Gerabah",
+          "level": 3,
+          "level2Parent": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "paragraphs": [
+            "Komposter gerabah mengikuti kearifan lokal. Anda membuat lubang di tanah untuk mengubur sampah organik, lalu menutupnya agar proses penguraian berjalan dengan baik di dalam tanah.",
+            "Bahan gerabah bersifat berpori, sehingga sirkulasi udaranya lebih baik daripada plastik. Jenis ini cocok untuk Anda yang punya halaman dan ingin memanfaatkan tanah sekitar secara langsung. Pilih lokasi yang jauh dari sumur."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "4. Worm Bin",
+          "level": 3,
+          "level2Parent": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "paragraphs": [
+            "Worm bin memakai cacing sebagai pengurai sampah organik. Anda cukup menyiapkan kotak plastik bertutup berukuran sesuai jumlah sampah, lalu memasukkan cacing dan sampah organik ke dalamnya.",
+            "Jenis ini pas untuk sampah dapur dalam jumlah kecil setiap hari. Karena ukurannya ringkas, Anda bisa menempatkannya di sudut teras atau halaman belakang, tanpa memakan banyak ruang.",
+            "Jaga kelembapan media di dalam kotak, dan jangan masukkan sampah terlalu banyak sekaligus. Cacing bekerja lebih baik kalau Anda memberi makan secara bertahap sesuai jumlah cacing."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "5. Biopori",
+          "level": 3,
+          "level2Parent": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "paragraphs": [
+            "Biopori adalah lubang di dalam tanah tempat Anda menimbun sampah organik. Anda membuatnya dari pipa paralon berdiameter sekitar 10 cm dengan lubang kecil-kecil, lalu menanamnya secara vertikal sedalam sekitar 100 cm.",
+            "Biopori cocok untuk halaman yang masih memiliki tanah terbuka tanpa lapisan beton. Selain mengolah sampah organik, lubang ini juga membantu air hujan meresap ke dalam tanah dengan lebih cepat.",
+            "Anda bisa membuat beberapa lubang di titik berbeda dan mengisinya bergantian. Dengan begitu, sampah organik dari dapur punya banyak tempat untuk hancur perlahan di sekitar rumah."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Jenis Sampah yang Bisa Masuk Komposter",
+          "level": 2,
+          "level2Parent": "Jenis Sampah yang Bisa Masuk Komposter",
+          "paragraphs": [
+            "Tidak semua sampah cocok untuk komposter. Anda perlu memilah dulu agar proses pengomposan berjalan lancar dan tidak menimbulkan bau yang mengganggu di sekitar rumah atau tempat usaha.",
+            "Secara umum, sampah organik dari dapur dan kebun aman untuk komposter. Potong bahan menjadi ukuran kecil sebelum Anda memasukkannya, karena potongan kecil lebih cepat hancur menjadi kompos."
+          ],
+          "images": 1
+        },
+        {
+          "heading": "1. Sampah yang Boleh Anda Masukkan",
+          "level": 3,
+          "level2Parent": "Jenis Sampah yang Bisa Masuk Komposter",
+          "paragraphs": [
+            "Ada dua kelompok sampah yang perlu Anda campur. Sampah hijau (basah) meliputi sisa sayur, kulit buah, nasi, ampas kopi, dan ampas teh, sedangkan sampah cokelat (kering) meliputi daun kering, ranting kecil, dan kardus bekas.",
+            "Campurkan sampah hijau dan cokelat secara seimbang. Isi yang terlalu basah akan berbau, sedangkan isi yang terlalu kering membuat prosesnya berjalan lambat. Cek kelembapan isi setiap kali Anda menambah sampah baru."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "2. Sampah yang Sebaiknya Anda Hindari",
+          "level": 3,
+          "level2Parent": "Jenis Sampah yang Bisa Masuk Komposter",
+          "paragraphs": [
+            "Sebagian sampah justru memperlambat pengomposan, menimbulkan bau menyengat, dan mengundang hama. Hindari memasukkan daging, ikan, tulang, minyak, lemak, dan sisa makanan berminyak ke dalam komposter.",
+            "Jangan masukkan plastik, kaca, dan logam karena bahan itu tidak hancur menjadi kompos. Hindari juga kotoran hewan peliharaan. Dengan memilah sejak awal, kompos Anda lebih berkualitas."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Cara Memilih Jenis Jenis Komposter yang Tepat",
+          "level": 2,
+          "level2Parent": "Cara Memilih Jenis Jenis Komposter yang Tepat",
+          "paragraphs": [
+            "Setelah mengenal jenisnya, Anda perlu menentukan mana yang paling cocok. Pertimbangkan empat hal berikut sebelum Anda memutuskan memakai atau membeli komposter, supaya biaya dan tenaga Anda tidak sia-sia.",
+            "Jenis jenis komposter di atas memiliki kelebihan masing-masing. Pilihan terbaik bergantung pada jumlah sampah, lahan, dan waktu yang Anda miliki untuk merawatnya setiap hari. Tidak ada jenis yang paling unggul untuk semua orang."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "1. Sesuaikan dengan Jumlah Sampah",
+          "level": 3,
+          "level2Parent": "Cara Memilih Jenis Jenis Komposter yang Tepat",
+          "paragraphs": [
+            "Hitung dulu sampah organik yang Anda hasilkan setiap hari. Rumah tangga kecil cukup memakai takakura atau worm bin, karena jumlah sampahnya relatif sedikit dan mudah Anda kelola.",
+            "Restoran, kafe, atau katering menghasilkan sisa makanan lebih banyak, jadi Anda lebih cocok memakai komposter berkapasitas besar seperti tong komposter 150 liter agar sampah harian muat dalam satu wadah.",
+            "Hitungan kasar ini membantu Anda memilih ukuran komposter. Lebih baik memilih kapasitas sedikit lebih besar daripada kebutuhan harian, supaya Anda tidak perlu menambah wadah dalam waktu dekat."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "2. Perhatikan Lahan dan Lokasi",
+          "level": 3,
+          "level2Parent": "Cara Memilih Jenis Jenis Komposter yang Tepat",
+          "paragraphs": [
+            "Jika halaman Anda luas, komposter gerabah dan biopori memanfaatkan tanah secara langsung. Jika lahan sempit, pilih komposter drum atau kontainer yang ringkas supaya mudah Anda tempatkan.",
+            "Tong komposter Rumah Mesin berukuran 50 x 50 x 100 cm, jadi Anda bisa menempatkannya di sudut halaman, dekat dapur, atau area belakang tempat usaha.",
+            "Ukur dulu area yang akan Anda pakai sebelum membeli atau membuat komposter. Sisakan ruang secukupnya di sekeliling wadah agar Anda leluasa mengaduk dan mengambil kompos."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "3. Periksa Bahan dan Daya Tahan",
+          "level": 3,
+          "level2Parent": "Cara Memilih Jenis Jenis Komposter yang Tepat",
+          "paragraphs": [
+            "Komposter akan terkena panas dan hujan, jadi pilih bahan yang tahan cuaca. Bahan yang mudah lapuk atau berkarat membuat Anda sering mengganti wadah, sehingga biayanya justru membengkak.",
+            "Bahan HDPE, misalnya, tahan cuaca dan anti karat, sehingga awet untuk pemakaian di luar ruangan. Tutup yang rapat menjaga isi komposter tetap kering saat hujan dan mengurangi bau."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "4. Pertimbangkan Perawatan dan Garansi",
+          "level": 3,
+          "level2Parent": "Cara Memilih Jenis Jenis Komposter yang Tepat",
+          "paragraphs": [
+            "Pilih jenis yang perawatannya sesuai dengan waktu Anda. Takakura dan worm bin butuh perhatian rutin, sedangkan komposter tertutup berbahan tahan cuaca umumnya lebih praktis untuk Anda yang sibuk.",
+            "Kalau Anda membeli komposter siap pakai, pastikan ada garansi. Tong komposter Rumah Mesin bergaransi 6 bulan dan tersedia dalam kapasitas custom 100, 60, atau 35 liter dengan konsultasi lebih dulu.",
+            "Tentukan juga siapa yang akan merawat komposter di tempat usaha Anda. Dengan pembagian tugas yang jelas, sampah organik tidak menumpuk dan kompos selalu siap Anda pakai."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Cara Merawat Komposter agar Hasil Kompos Maksimal",
+          "level": 2,
+          "level2Parent": "Cara Merawat Komposter agar Hasil Kompos Maksimal",
+          "paragraphs": [
+            "Perawatan sederhana membuat proses pengomposan lebih cepat dan hasilnya lebih baik. Lakukan tiga langkah berikut secara rutin, baik untuk komposter wadah maupun komposter tanah, supaya hasilnya konsisten.",
+            "Langkah ini tidak membutuhkan alat khusus. Anda hanya perlu meluangkan beberapa menit setiap hari untuk mengecek kondisi isi komposter dan menambah sampah baru dengan takaran yang seimbang."
+          ],
+          "images": 1
+        },
+        {
+          "heading": "1. Letakkan di Tempat yang Datar dan Teduh",
+          "level": 3,
+          "level2Parent": "Cara Merawat Komposter agar Hasil Kompos Maksimal",
+          "paragraphs": [
+            "Tempatkan komposter di permukaan datar yang teduh dan mudah Anda jangkau. Dengan begitu, Anda gampang mengisi sampah dan mengambil kompos tanpa harus berpindah-pindah tempat setiap hari.",
+            "Hindari area yang sering banjir saat hujan atau menerima panas langsung sepanjang hari. Suhu dan kelembapan yang stabil membantu mikroorganisme bekerja lebih baik dalam menguraikan sampah."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "2. Tutup dan Aduk Isi Secara Berkala",
+          "level": 3,
+          "level2Parent": "Cara Merawat Komposter agar Hasil Kompos Maksimal",
+          "paragraphs": [
+            "Tutup komposter setiap selesai mengisi sampah, lalu pastikan penutupnya menutup rapat tanpa celah. Penutup melindungi isinya dari hujan, membantu mengurangi bau, dan mencegah lalat masuk ke dalam wadah.",
+            "Aduk isi komposter secara berkala agar udara masuk dan sampah hancur merata. Lama pengomposan bergantung pada jenis sampah dan kondisi lingkungan, jadi Anda perlu sabar."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "3. Kenali Tanda Kompos Siap Pakai",
+          "level": 3,
+          "level2Parent": "Cara Merawat Komposter agar Hasil Kompos Maksimal",
+          "paragraphs": [
+            "Kompos yang siap pakai menyerupai tanah, berwarna gelap, dan tidak lagi berbau menyengat. Bentuk sampah asalnya sudah sulit Anda kenali. Perhatikan perubahan ini sebelum Anda memanen kompos.",
+            "Setelah matang, Anda bisa menaburkan kompos di sekitar tanaman atau mencampurnya dengan tanah media tanam. Bersihkan wadah dengan air sebelum Anda mulai mengisinya lagi dengan sampah baru."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Kesimpulan Jenis Jenis Komposter",
+          "level": 2,
+          "level2Parent": "Kesimpulan Jenis Jenis Komposter",
+          "paragraphs": [
+            "Jenis jenis komposter mencakup takakura, drum atau kontainer, gerabah, worm bin, dan biopori. Pilih jenis jenis komposter yang sesuai dengan jumlah sampah, lahan, bahan, dan kemudahan perawatan agar proses mengompos berjalan lancar.",
+            "Kalau Anda masih bingung menentukan jenis jenis komposter yang cocok untuk kebutuhan usaha, tim Rumah Mesin siap membantu Anda berkonsultasi lewat WhatsApp. Kami akan membantu Anda memilih kapasitas dan jenis yang sesuai dengan volume sampah harian."
+          ],
+          "images": 0
+        },
+        {
+          "heading": "Rekomendasi Tong Komposter 150 Liter",
+          "level": 3,
+          "level2Parent": "Kesimpulan Jenis Jenis Komposter",
+          "paragraphs": [
+            "Tong Komposter 150 liter dari Rumah Mesin berbahan HDPE yang tahan cuaca dan anti karat. Ukurannya 50 x 50 x 100 cm dan menampung sekitar 20-25 kg sampah organik, jadi pas untuk rumah tangga, kafe, katering, hingga sekolah."
+          ],
+          "images": 1,
+          "href": "https://www.rumahmesin.com/produk/tong-komposter/"
+        }
+      ],
+      "intro": [
+        "Sampah rumah tangga terus menumpuk, dan sebagian besar berasal dari sisa makanan. Salah satu solusinya adalah mengompos, dan Anda perlu mengenal jenis jenis komposter yang tersedia supaya bisa memilih yang paling cocok.",
+        "World Bank memperkirakan jumlah sampah dunia naik sekitar 70% pada 2050 jika tidak ada tindakan mendesak. Di Indonesia, sisa makanan menyumbang sekitar 39,87% timbulan sampah nasional pada 2024, menurut data SIPSN Kementerian Lingkungan Hidup.",
+        "Mengompos adalah cara mengolah sampah organik menjadi pupuk, dan komposter adalah wadah atau alat untuk prosesnya. Bagi Anda yang mengelola usaha makanan, rekomendasi tong komposter untuk usaha pengolahan sampah organik bisa membantu mengurangi sampah dapur."
+      ],
+      "paragraphs": [
+        "Sampah rumah tangga terus menumpuk, dan sebagian besar berasal dari sisa makanan. Salah satu solusinya adalah mengompos, dan Anda perlu mengenal jenis jenis komposter yang tersedia supaya bisa memilih yang paling cocok.",
+        "World Bank memperkirakan jumlah sampah dunia naik sekitar 70% pada 2050 jika tidak ada tindakan mendesak. Di Indonesia, sisa makanan menyumbang sekitar 39,87% timbulan sampah nasional pada 2024, menurut data SIPSN Kementerian Lingkungan Hidup.",
+        "Mengompos adalah cara mengolah sampah organik menjadi pupuk, dan komposter adalah wadah atau alat untuk prosesnya. Bagi Anda yang mengelola usaha makanan, rekomendasi tong komposter untuk usaha pengolahan sampah organik bisa membantu mengurangi sampah dapur.",
+        "Setiap jenis komposter punya cara kerja dan kebutuhan lahan yang berbeda. Berikut lima jenis jenis komposter yang bisa Anda pilih sesuai kondisi dan jumlah sampah di rumah atau tempat usaha Anda.",
+        "Sebagian jenis memakai wadah, sedangkan sebagian lain memanfaatkan tanah secara langsung. Anda juga bisa memadukan lebih dari satu jenis sekaligus supaya setiap jenis sampah organik punya tempat pengolahan.",
+        "Takakura adalah teknik mengompos memakai keranjang bekas yang berlubang. Anda melapisi bagian dalam keranjang dengan kardus, lalu menyusun sampah hijau, sampah cokelat, dan tanah secara berlapis.",
+        "Sampah hijau berarti sisa sayur dan buah, sedangkan sampah cokelat berarti daun kering. Perpaduan keduanya menjaga kelembapan isi keranjang supaya proses penguraian berjalan baik dan tidak berbau.",
+        "Kelebihannya, takakura mudah Anda buat dari barang bekas dan cocok untuk rumah dengan lahan terbatas. Anda perlu rajin mengecek kelembapan isi keranjang agar kompos tidak terlalu basah.",
+        "Jenis ini memakai drum atau kontainer bekas yang Anda lubangi di bagian bawah supaya udara bisa masuk (proses aerob). Ukurannya ringkas, jadi cocok untuk lahan yang sempit.",
+        "Kalau tidak ingin membuat sendiri, Anda bisa memilih tong komposter siap pakai dari bahan HDPE yang tahan cuaca. Pilihan ini lebih rapi dan awet untuk pemakaian di luar ruangan.",
+        "Tutup drum dengan rapat setelah Anda mengisinya. Sirkulasi udara dari lubang bawah tetap menjaga proses aerob berjalan, sementara penutup mengurangi bau dan mencegah hewan masuk ke dalam drum.",
+        "Komposter gerabah mengikuti kearifan lokal. Anda membuat lubang di tanah untuk mengubur sampah organik, lalu menutupnya agar proses penguraian berjalan dengan baik di dalam tanah.",
+        "Bahan gerabah bersifat berpori, sehingga sirkulasi udaranya lebih baik daripada plastik. Jenis ini cocok untuk Anda yang punya halaman dan ingin memanfaatkan tanah sekitar secara langsung. Pilih lokasi yang jauh dari sumur.",
+        "Worm bin memakai cacing sebagai pengurai sampah organik. Anda cukup menyiapkan kotak plastik bertutup berukuran sesuai jumlah sampah, lalu memasukkan cacing dan sampah organik ke dalamnya.",
+        "Jenis ini pas untuk sampah dapur dalam jumlah kecil setiap hari. Karena ukurannya ringkas, Anda bisa menempatkannya di sudut teras atau halaman belakang, tanpa memakan banyak ruang.",
+        "Jaga kelembapan media di dalam kotak, dan jangan masukkan sampah terlalu banyak sekaligus. Cacing bekerja lebih baik kalau Anda memberi makan secara bertahap sesuai jumlah cacing.",
+        "Biopori adalah lubang di dalam tanah tempat Anda menimbun sampah organik. Anda membuatnya dari pipa paralon berdiameter sekitar 10 cm dengan lubang kecil-kecil, lalu menanamnya secara vertikal sedalam sekitar 100 cm.",
+        "Biopori cocok untuk halaman yang masih memiliki tanah terbuka tanpa lapisan beton. Selain mengolah sampah organik, lubang ini juga membantu air hujan meresap ke dalam tanah dengan lebih cepat.",
+        "Anda bisa membuat beberapa lubang di titik berbeda dan mengisinya bergantian. Dengan begitu, sampah organik dari dapur punya banyak tempat untuk hancur perlahan di sekitar rumah.",
+        "Tidak semua sampah cocok untuk komposter. Anda perlu memilah dulu agar proses pengomposan berjalan lancar dan tidak menimbulkan bau yang mengganggu di sekitar rumah atau tempat usaha.",
+        "Secara umum, sampah organik dari dapur dan kebun aman untuk komposter. Potong bahan menjadi ukuran kecil sebelum Anda memasukkannya, karena potongan kecil lebih cepat hancur menjadi kompos.",
+        "Ada dua kelompok sampah yang perlu Anda campur. Sampah hijau (basah) meliputi sisa sayur, kulit buah, nasi, ampas kopi, dan ampas teh, sedangkan sampah cokelat (kering) meliputi daun kering, ranting kecil, dan kardus bekas.",
+        "Campurkan sampah hijau dan cokelat secara seimbang. Isi yang terlalu basah akan berbau, sedangkan isi yang terlalu kering membuat prosesnya berjalan lambat. Cek kelembapan isi setiap kali Anda menambah sampah baru.",
+        "Sebagian sampah justru memperlambat pengomposan, menimbulkan bau menyengat, dan mengundang hama. Hindari memasukkan daging, ikan, tulang, minyak, lemak, dan sisa makanan berminyak ke dalam komposter.",
+        "Jangan masukkan plastik, kaca, dan logam karena bahan itu tidak hancur menjadi kompos. Hindari juga kotoran hewan peliharaan. Dengan memilah sejak awal, kompos Anda lebih berkualitas.",
+        "Setelah mengenal jenisnya, Anda perlu menentukan mana yang paling cocok. Pertimbangkan empat hal berikut sebelum Anda memutuskan memakai atau membeli komposter, supaya biaya dan tenaga Anda tidak sia-sia.",
+        "Jenis jenis komposter di atas memiliki kelebihan masing-masing. Pilihan terbaik bergantung pada jumlah sampah, lahan, dan waktu yang Anda miliki untuk merawatnya setiap hari. Tidak ada jenis yang paling unggul untuk semua orang.",
+        "Hitung dulu sampah organik yang Anda hasilkan setiap hari. Rumah tangga kecil cukup memakai takakura atau worm bin, karena jumlah sampahnya relatif sedikit dan mudah Anda kelola.",
+        "Restoran, kafe, atau katering menghasilkan sisa makanan lebih banyak, jadi Anda lebih cocok memakai komposter berkapasitas besar seperti tong komposter 150 liter agar sampah harian muat dalam satu wadah.",
+        "Hitungan kasar ini membantu Anda memilih ukuran komposter. Lebih baik memilih kapasitas sedikit lebih besar daripada kebutuhan harian, supaya Anda tidak perlu menambah wadah dalam waktu dekat.",
+        "Jika halaman Anda luas, komposter gerabah dan biopori memanfaatkan tanah secara langsung. Jika lahan sempit, pilih komposter drum atau kontainer yang ringkas supaya mudah Anda tempatkan.",
+        "Tong komposter Rumah Mesin berukuran 50 x 50 x 100 cm, jadi Anda bisa menempatkannya di sudut halaman, dekat dapur, atau area belakang tempat usaha.",
+        "Ukur dulu area yang akan Anda pakai sebelum membeli atau membuat komposter. Sisakan ruang secukupnya di sekeliling wadah agar Anda leluasa mengaduk dan mengambil kompos.",
+        "Komposter akan terkena panas dan hujan, jadi pilih bahan yang tahan cuaca. Bahan yang mudah lapuk atau berkarat membuat Anda sering mengganti wadah, sehingga biayanya justru membengkak.",
+        "Bahan HDPE, misalnya, tahan cuaca dan anti karat, sehingga awet untuk pemakaian di luar ruangan. Tutup yang rapat menjaga isi komposter tetap kering saat hujan dan mengurangi bau.",
+        "Pilih jenis yang perawatannya sesuai dengan waktu Anda. Takakura dan worm bin butuh perhatian rutin, sedangkan komposter tertutup berbahan tahan cuaca umumnya lebih praktis untuk Anda yang sibuk.",
+        "Kalau Anda membeli komposter siap pakai, pastikan ada garansi. Tong komposter Rumah Mesin bergaransi 6 bulan dan tersedia dalam kapasitas custom 100, 60, atau 35 liter dengan konsultasi lebih dulu.",
+        "Tentukan juga siapa yang akan merawat komposter di tempat usaha Anda. Dengan pembagian tugas yang jelas, sampah organik tidak menumpuk dan kompos selalu siap Anda pakai.",
+        "Perawatan sederhana membuat proses pengomposan lebih cepat dan hasilnya lebih baik. Lakukan tiga langkah berikut secara rutin, baik untuk komposter wadah maupun komposter tanah, supaya hasilnya konsisten.",
+        "Langkah ini tidak membutuhkan alat khusus. Anda hanya perlu meluangkan beberapa menit setiap hari untuk mengecek kondisi isi komposter dan menambah sampah baru dengan takaran yang seimbang.",
+        "Tempatkan komposter di permukaan datar yang teduh dan mudah Anda jangkau. Dengan begitu, Anda gampang mengisi sampah dan mengambil kompos tanpa harus berpindah-pindah tempat setiap hari.",
+        "Hindari area yang sering banjir saat hujan atau menerima panas langsung sepanjang hari. Suhu dan kelembapan yang stabil membantu mikroorganisme bekerja lebih baik dalam menguraikan sampah.",
+        "Tutup komposter setiap selesai mengisi sampah, lalu pastikan penutupnya menutup rapat tanpa celah. Penutup melindungi isinya dari hujan, membantu mengurangi bau, dan mencegah lalat masuk ke dalam wadah.",
+        "Aduk isi komposter secara berkala agar udara masuk dan sampah hancur merata. Lama pengomposan bergantung pada jenis sampah dan kondisi lingkungan, jadi Anda perlu sabar.",
+        "Kompos yang siap pakai menyerupai tanah, berwarna gelap, dan tidak lagi berbau menyengat. Bentuk sampah asalnya sudah sulit Anda kenali. Perhatikan perubahan ini sebelum Anda memanen kompos.",
+        "Setelah matang, Anda bisa menaburkan kompos di sekitar tanaman atau mencampurnya dengan tanah media tanam. Bersihkan wadah dengan air sebelum Anda mulai mengisinya lagi dengan sampah baru.",
+        "Jenis jenis komposter mencakup takakura, drum atau kontainer, gerabah, worm bin, dan biopori. Pilih jenis jenis komposter yang sesuai dengan jumlah sampah, lahan, bahan, dan kemudahan perawatan agar proses mengompos berjalan lancar.",
+        "Kalau Anda masih bingung menentukan jenis jenis komposter yang cocok untuk kebutuhan usaha, tim Rumah Mesin siap membantu Anda berkonsultasi lewat WhatsApp. Kami akan membantu Anda memilih kapasitas dan jenis yang sesuai dengan volume sampah harian.",
+        "Tong Komposter 150 liter dari Rumah Mesin berbahan HDPE yang tahan cuaca dan anti karat. Ukurannya 50 x 50 x 100 cm dan menampung sekitar 20-25 kg sampah organik, jadi pas untuk rumah tangga, kafe, katering, hingga sekolah."
+      ],
+      "images": [
+        {
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/jenis-jenis-komposter.jpeg",
+          "alt": "Jenis jenis komposter untuk mengolah sampah organik rumah tangga",
+          "section": "Jenis Jenis Komposter yang Perlu Kamu Ketahui",
+          "underH2": true
+        },
+        {
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/sampah-organik-untuk-komposter-1024x768.jpeg",
+          "alt": "Sisa sayur, kulit buah, dan daun kering sebagai bahan kompos",
+          "section": "Jenis Sampah yang Bisa Masuk Komposter",
+          "underH2": true
+        },
+        {
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/cara-merawat-komposter-300x225.jpeg",
+          "alt": "engaduk isi komposter agar proses pengomposan merata",
+          "section": "Cara Merawat Komposter agar Hasil Kompos Maksimal",
+          "underH2": true
+        },
+        {
+          "src": "https://www.rumahmesin.com/wp-content/uploads/2026/12/tong-kompos-150liter-rumahmesin-jenis.jpg",
+          "alt": "Tong Komposter 150 liter Rumah Mesin untuk mengolah sampah organik",
+          "section": "Rekomendasi Tong Komposter 150 Liter",
+          "underH2": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rumahmesin.com/",
+          "text": "rekomendasi tong komposter untuk usaha pengolahan sampah organik",
+          "inHeading": false
+        },
+        {
+          "href": "https://www.rumahmesin.com/produk/tong-komposter/",
+          "text": "Rekomendasi Tong Komposter 150 Liter",
+          "inHeading": true,
+          "headingText": "Rekomendasi Tong Komposter 150 Liter"
+        }
+      ],
+      "videoCount": 0,
+      "wordCount": 1394,
+      "h2Count": 5,
+      "h3Count": 15,
+      "inferredHeadings": false
+    }
+  }
+}

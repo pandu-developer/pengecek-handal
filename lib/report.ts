@@ -1,3 +1,4 @@
+import { getModeConfig } from "./standards";
 import type { AnalysisResult, RuleResult, RuleStatus } from "./types";
 
 export const STATUS_LABEL: Record<RuleStatus, string> = {
@@ -5,14 +6,16 @@ export const STATUS_LABEL: Record<RuleStatus, string> = {
   warn: "Peringatan",
   fail: "Gagal",
   info: "Manual",
+  manual: "Perlu cek manual",
 };
 
 export function buildReportText(result: AnalysisResult): string {
   const lines: string[] = [];
   const date = new Date(result.checkedAt).toLocaleString("id-ID");
+  const modeConfig = getModeConfig(result.mode);
 
   lines.push("LAPORAN PENGECEKAN ARTIKEL");
-  lines.push("Standar Konten Artikel Pendukung (Produk) — Rumah Mesin");
+  lines.push(modeConfig.reportTitle);
   lines.push("=".repeat(64));
   lines.push(`Tanggal        : ${date}`);
   lines.push(`Skor           : ${result.score}/100`);
@@ -22,7 +25,7 @@ export function buildReportText(result: AnalysisResult): string {
   lines.push(`Heading        : ${result.parsed.h2Count} H2, ${result.parsed.h3Count} H3`);
   lines.push(`Gambar         : ${result.parsed.images.length}`);
   lines.push("");
-  lines.push("RINCIAN 13 POIN STANDAR");
+  lines.push(`RINCIAN ${result.rules.length} POIN STANDAR`);
   lines.push("-".repeat(64));
 
   for (const rule of result.rules) {

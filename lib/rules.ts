@@ -1,7 +1,17 @@
 import { STANDARD, WEIGHTS } from "./config";
 import { countWords } from "./parse";
+import { analyzeKonten } from "./rules-konten";
+import {
+  abstractTagList,
+  isHomepageRumahMesin,
+  isRumahMesinLink,
+  paragraphLines,
+  truncate,
+} from "./rules-shared";
+import { getModeConfig } from "./standards";
 import type {
   AnalysisResult,
+  CheckerMode,
   CheckInput,
   ParsedArticle,
   RuleFinding,
@@ -11,43 +21,12 @@ import type {
   SectionInfo,
 } from "./types";
 
-const RM_HOST = /(^|\.)rumahmesin\.com$/i;
-
-function resolveUrl(href: string): URL | null {
-  try {
-    return new URL(href, "https://www.rumahmesin.com/");
-  } catch {
-    return null;
-  }
-}
-
-export function isHomepageRumahMesin(href: string): boolean {
-  const url = resolveUrl(href);
-  if (!url) return false;
-  if (!RM_HOST.test(url.hostname)) return false;
-  return url.pathname === "/" || url.pathname === "";
-}
+export { abstractTagList, isHomepageRumahMesin } from "./rules-shared";
 
 function isInternalProductLink(href: string): boolean {
   if (!href || href.startsWith("#")) return false;
   if (isHomepageRumahMesin(href)) return false;
-  const url = resolveUrl(href);
-  if (!url) return false;
-  return RM_HOST.test(url.hostname);
-}
-
-export function abstractTagList(input: string): string[] {
-  const seen = new Set<string>();
-  const tags: string[] = [];
-  for (const raw of input.split(/[,\n;]+/)) {
-    const tag = raw.trim().replace(/\s+/g, " ");
-    if (!tag) continue;
-    const key = tag.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    tags.push(tag);
-  }
-  return tags;
+  return isRumahMesinLink(href);
 }
 
 function findCta(parsed: ParsedArticle): SectionInfo | null {
@@ -57,10 +36,6 @@ function findCta(parsed: ParsedArticle): SectionInfo | null {
     h3.find((section) => /rekomendasi/i.test(section.heading)) ??
     null
   );
-}
-
-function truncate(text: string, max = 90): string {
-  return text.length <= max ? text : `${text.slice(0, max - 1)}…`;
 }
 
 function rule(
@@ -89,7 +64,12 @@ function rule(
   };
 }
 
-export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResult {
+export function analyze(
+  parsed: ParsedArticle,
+  input: CheckInput,
+  mode: CheckerMode = "pendukung",
+): AnalysisResult {
+  if (mode === "konten") return analyzeKonten(parsed, input);
   const rules: RuleResult[] = [];
   const cta = findCta(parsed);
 
@@ -217,7 +197,7 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
     const measured = parsed.paragraphs.map((text, indeks) => ({
       text,
       indeks,
-      lines: text.length / charsPerLine,
+      lines: paragraphLines(text, charsPerLine),
     }));
     const bad = measured.filter((item) => item.lines < low || item.lines > high);
     const average =
@@ -661,5 +641,7 @@ export function analyze(parsed: ParsedArticle, input: CheckInput): AnalysisResul
     parsed,
     inputs: input,
     checkedAt: new Date().toISOString(),
+    mode: "pendukung",
+    modeLabel: getModeConfig("pendukung").label,
   };
 }

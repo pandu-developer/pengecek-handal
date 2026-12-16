@@ -1,8 +1,17 @@
 import StatusBadge from "./StatusBadge";
+import { getModeConfig } from "@/lib/standards";
 import type { AnalysisResult } from "@/lib/types";
 
-function JumlahParagraf({ jumlah }: { jumlah: number }) {
-  const ok = jumlah >= 2 && jumlah <= 3;
+function JumlahParagraf({
+  jumlah,
+  min,
+  max,
+}: {
+  jumlah: number;
+  min: number;
+  max?: number;
+}) {
+  const ok = jumlah >= min && (typeof max !== "number" || jumlah <= max);
   return (
     <span className="flex shrink-0 items-center gap-1.5">
       {!ok && <StatusBadge status="warn" ukuran="sm" tampilkanKata={false} />}
@@ -16,6 +25,8 @@ function JumlahParagraf({ jumlah }: { jumlah: number }) {
 export default function StructurePreview({ result }: { result: AnalysisResult }) {
   const { parsed } = result;
   const h2Sections = parsed.sections.filter((section) => section.level === 2);
+  const { min: minParagraf, max: maxParagraf } =
+    getModeConfig(result.mode).standard.paragraphPerSection;
 
   return (
     <section className="px-4 py-3">
@@ -40,7 +51,7 @@ export default function StructurePreview({ result }: { result: AnalysisResult })
                     {section.heading}
                   </span>
                 </span>
-                <JumlahParagraf jumlah={jumlah} />
+                <JumlahParagraf jumlah={jumlah} min={minParagraf} max={maxParagraf} />
               </div>
 
               {parsed.sections
@@ -58,7 +69,11 @@ export default function StructurePreview({ result }: { result: AnalysisResult })
                       <span className="min-w-0 truncate text-12 text-baja-sedang">
                         {child.heading}
                       </span>
-                      <JumlahParagraf jumlah={jumlahAnak} />
+                      <JumlahParagraf
+                        jumlah={jumlahAnak}
+                        min={minParagraf}
+                        max={maxParagraf}
+                      />
                     </div>
                   );
                 })}
