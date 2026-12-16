@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pengecek Artikel">
+  <title>Pengecek Artikel</title>
+  <rect width="64" height="64" rx="14" fill="#c8102e"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="3.2">
+      <path d="M14.4 10.4H33l9.4 9.4V51q0 2.4-2.4 2.4H14.4Q12 53.4 12 51V12.8q0-2.4 2.4-2.4Z"/>
+      <path d="M33 10.4v7q0 2.4 2.4 2.4h7"/>
+    </g>
+    <path d="M16.5 25.4h12M16.5 31.8h13.5M16.5 38.2h11.5M16.5 44.6h10.5M16.5 50.8h22" stroke-width="3"/>
+    <circle cx="33.9" cy="34.4" r="10.5" fill="#c8102e" stroke-width="3.2"/>
+    <path d="M42.2 42.8l11.6 11.6" stroke-width="3.6"/>
+    <path d="M29.3 34.6l3.6 3.6 6.3-7.1" stroke-width="3.1"/>
+  </g>
+</svg>

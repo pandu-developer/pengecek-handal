@@ -142,18 +142,21 @@ function kelasHeading(level: number): string {
   return `${dasar} text-[1rem]`;
 }
 
-function jarakBlok(block: Block): string {
-  if (block.kind === "paragraph") return "mb-3";
-  if (block.kind === "list") return "mb-3";
-  if (block.kind === "image") return "my-4";
+function jarakBlok(block: Block): { mt: number; mb: number } {
+  if (block.kind === "paragraph" || block.kind === "list") return { mt: 0, mb: 12 };
+  if (block.kind === "image") return { mt: 16, mb: 16 };
   if (block.kind === "heading") {
     const level = block.level ?? 2;
-    if (level === 1) return "mb-4";
-    if (level === 2) return "mt-6 mb-2";
-    if (level === 3) return "mt-4 mb-1.5";
-    return "mt-3 mb-1";
+    if (level === 1) return { mt: 0, mb: 16 };
+    if (level === 2) return { mt: 24, mb: 8 };
+    if (level === 3) return { mt: 16, mb: 6 };
+    return { mt: 12, mb: 4 };
   }
-  return "";
+  return { mt: 0, mb: 0 };
+}
+
+function tinggiCatatan(jumlah: number): number {
+  return jumlah > 0 ? jumlah * 16 + (jumlah - 1) * 2 : 0;
 }
 
 function statusTerburuk(marks: Mark[]): RuleStatus {
@@ -311,6 +314,11 @@ export default function NaskahView({
           const bayangan =
             status === "warn" ? "0 0 0 1px var(--color-baja)" : undefined;
           const gutter = labelGutter(block, meta);
+          const punyaTanda = marks.length > 0;
+          const tandaBerikut = data.marksByBlock.get(index + 1)?.length ?? 0;
+          const jarak = jarakBlok(block);
+          const mt = Math.max(jarak.mt, tinggiCatatan(marks.length));
+          const mb = Math.max(jarak.mb, tinggiCatatan(tandaBerikut));
 
           return (
             <div
@@ -324,12 +332,13 @@ export default function NaskahView({
               data-lokasi-teks={
                 block.kind === "image" ? (block.alt ?? "") : (block.text ?? "")
               }
-              className={`scroll-mt-16 ${jarakBlok(block)} ${
+              style={{ marginTop: mt, marginBottom: mb }}
+              className={`relative scroll-mt-16 ${
                 kilat === index ? "kilat-sorot" : ""
               }`}
             >
-              {marks.length > 0 && (
-                <div className="mb-1 grid grid-cols-[32px_3px_minmax(0,1fr)] gap-x-2 sm:grid-cols-[44px_3px_minmax(0,1fr)]">
+              {punyaTanda && (
+                <div className="absolute bottom-full left-0 right-0 grid grid-cols-[32px_3px_minmax(0,1fr)] gap-x-2 sm:grid-cols-[44px_3px_minmax(0,1fr)]">
                   <span aria-hidden />
                   <span aria-hidden />
                   <div className="min-w-0 max-w-[68ch] space-y-0.5">

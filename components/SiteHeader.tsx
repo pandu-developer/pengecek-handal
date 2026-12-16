@@ -70,9 +70,13 @@ export default function SiteHeader() {
       <header className="no-print relative flex h-11 shrink-0 items-center border-b-2 border-merah-rm bg-baja text-lembar md:h-12">
         <div className="flex w-full items-center gap-4 px-3 lg:px-4">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-kontrol bg-merah-rm text-12 font-bold text-lembar">
-              RM
-            </span>
+            <img
+              src="/logo-icon.svg"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0"
+            />
             <span className="text-14 font-semibold">Pengecek Artikel</span>
           </Link>
 
