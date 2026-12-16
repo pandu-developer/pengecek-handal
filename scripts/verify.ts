@@ -68,6 +68,37 @@ async function main() {
 
   line("");
   line("=".repeat(70));
+  line("UJI REGRESI: teks CTA di wadah selain <p> harus tetap terbaca.");
+  const ctaBody =
+    'Jika usaha Anda membutuhkan alat press, kunjungi <a href="https://www.rumahmesin.com/produk/alat-press-sampah-plastik/">Rumah Mesin</a> untuk konsultasi harga dan konfigurasi mesin.';
+  const ctaHead =
+    '<h2>Kesimpulan</h2><p>Ringkasan kesimpulan.</p><h3><a href="https://www.rumahmesin.com/produk/alat-press-sampah-plastik/">Rekomendasi Alat Press Sampah Plastik</a></h3>';
+  const regressionCases: { name: string; html: string }[] = [
+    {
+      name: "figure + figcaption",
+      html: `<div>${ctaHead}<figure><img src="https://x/a.jpg" alt="mesin" /><figcaption>${ctaBody}</figcaption></figure></div>`,
+    },
+    {
+      name: "div tanpa <p>",
+      html: `<div>${ctaHead}<picture><img src="https://x/a.jpg" alt="mesin" /></picture><div class="cta">${ctaBody}</div></div>`,
+    },
+    {
+      name: "span tanpa <p>",
+      html: `<div>${ctaHead}<p><img src="https://x/a.jpg" alt="mesin" /></p><span>${ctaBody}</span></div>`,
+    },
+  ];
+  for (const regression of regressionCases) {
+    const parsed = parseArticle(regression.html);
+    const ctaSection = parsed.sections.find((section) => /^rekomendasi/i.test(section.heading));
+    const ok = Boolean(ctaSection) && ctaSection!.paragraphs.length === 1 && ctaSection!.images === 1;
+    if (!ok) failures += 1;
+    line(
+      `${regression.name.padEnd(22)}: ${ctaSection?.paragraphs.length ?? 0} paragraf, ${ctaSection?.images ?? 0} gambar ${ok ? "OK" : "GAGAL"}`,
+    );
+  }
+
+  line("");
+  line("=".repeat(70));
   line("UJI NEGATIF: artikel yang sama dengan heading CTA dihapus harus TIDAK lolos.");
   const broken = { ...fixtures[0], html: fixtures[0].html.replace(/<h3\b[^>]*>(?:(?!<\/h3>)[\s\S])*?Rekomendasi(?:(?!<\/h3>)[\s\S])*?<\/h3>/i, "") };
   const brokenParsed = parseArticle(broken.html);

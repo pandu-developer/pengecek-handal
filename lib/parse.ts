@@ -145,63 +145,6 @@ function addImage(img: Element, ctx: CollectContext): void {
   });
 }
 
-function walk(el: Element, ctx: CollectContext): void {
-  for (const child of Array.from(el.children)) {
-    const tag = child.tagName.toUpperCase();
-
-    if (/^H[1-6]$/.test(tag)) {
-      const level = Number(tag.slice(1));
-      const text = normalizeText(child.textContent);
-      if (!text) continue;
-      const anchor = child.querySelector("a[href]");
-      const href = anchor ? (anchor.getAttribute("href") ?? undefined) : undefined;
-      if (level === 1 && !ctx.title) ctx.title = text;
-      ctx.blocks.push({ kind: "heading", level, text, href });
-      continue;
-    }
-
-    if (tag === "P") {
-      for (const img of Array.from(child.querySelectorAll("img"))) addImage(img, ctx);
-      for (const frame of Array.from(child.querySelectorAll("iframe"))) {
-        if (isYoutube(frame)) ctx.videoCount += 1;
-      }
-      const text = paragraphText(child);
-      if (text && !JUNK_PARAGRAPHS.has(text.toLowerCase())) {
-        ctx.blocks.push({ kind: "paragraph", text, boldOnly: isFullyBold(child) });
-      }
-      continue;
-    }
-
-    if (tag === "FIGURE") {
-      for (const img of Array.from(child.querySelectorAll("img"))) addImage(img, ctx);
-      continue;
-    }
-
-    if (tag === "IMG") {
-      addImage(child, ctx);
-      continue;
-    }
-
-    if (tag === "IFRAME" || tag === "VIDEO") {
-      if (isYoutube(child)) ctx.videoCount += 1;
-      continue;
-    }
-
-    if (tag === "UL" || tag === "OL" || tag === "TABLE") {
-      ctx.blocks.push({ kind: "list", text: normalizeText(child.textContent) });
-      continue;
-    }
-
-    if (tag === "BLOCKQUOTE") {
-      const text = normalizeText(child.textContent);
-      if (text) ctx.blocks.push({ kind: "paragraph", text });
-      continue;
-    }
-
-    walk(child, ctx);
-  }
-}
-
 function collectLinks(doc: Document): ArticleLink[] {
   const links: ArticleLink[] = [];
   documentRoot(doc).querySelectorAll("a[href]").forEach((anchor) => {
@@ -284,6 +227,130 @@ function buildStructure(blocks: Block[], title: string, videoCount: number, infe
     h3Count: sections.filter((section) => section.level === 3).length,
     inferredHeadings,
   };
+}
+
+const INLINE_TAGS = new Set([
+  "A", "ABBR", "B", "BDI", "BDO", "BR", "CITE", "CODE", "DATA", "DEL",
+  "DFN", "EM", "FONT", "I", "INS", "KBD", "MARK", "Q", "S", "SAMP",
+  "SMALL", "SPAN", "STRONG", "SUB", "SUP", "TIME", "U", "VAR", "WBR",
+]);
+
+const BLOCK_CONTENT_SELECTOR =
+  "h1,h2,h3,h4,h5,h6,p,div,section,article,main,figure,figcaption,blockquote,ul,ol,li,table,pre,hr";
+
+const CAPTION_PARAGRAPH_MIN_WORDS = 20;
+
+function hasBlockContent(el: Element): boolean {
+  return Boolean(el.querySelector(BLOCK_CONTENT_SELECTOR));
+}
+
+function inlineText(el: Element): string {
+  const clone = el.cloneNode(true) as Element;
+  clone
+    .querySelectorAll("img,picture,figure,figcaption,script,style,iframe,video,button,svg")
+    .forEach((node) => node.remove());
+  return normalizeText(clone.textContent);
+}
+
+function collectMedia(el: Element, ctx: CollectContext): void {
+  for (const img of Array.from(el.querySelectorAll("img"))) addImage(img, ctx);
+  for (const frame of Array.from(el.querySelectorAll("iframe,video"))) {
+    if (isYoutube(frame)) ctx.videoCount += 1;
+  }
+}
+
+function addCaptionParagraph(el: Element, ctx: CollectContext): void {
+  const text = paragraphText(el);
+  if (!text || JUNK_PARAGRAPHS.has(text.toLowerCase())) return;
+  if (!el.querySelector("a[href]") && countWords(text) < CAPTION_PARAGRAPH_MIN_WORDS) return;
+  ctx.blocks.push({ kind: "paragraph", text });
+}
+
+function visitBlock(el: Element, ctx: CollectContext): void {
+  const tag = el.tagName.toUpperCase();
+
+  if (/^H[1-6]$/.test(tag)) {
+    const level = Number(tag.slice(1));
+    const text = normalizeText(el.textContent);
+    if (!text) return;
+    const anchor = el.querySelector("a[href]");
+    const href = anchor ? (anchor.getAttribute("href") ?? undefined) : undefined;
+    if (level === 1 && !ctx.title) ctx.title = text;
+    ctx.blocks.push({ kind: "heading", level, text, href });
+    return;
+  }
+
+  if (tag === "P") {
+    for (const img of Array.from(el.querySelectorAll("img"))) addImage(img, ctx);
+    for (const frame of Array.from(el.querySelectorAll("iframe"))) {
+      if (isYoutube(frame)) ctx.videoCount += 1;
+    }
+    const text = paragraphText(el);
+    if (text && !JUNK_PARAGRAPHS.has(text.toLowerCase())) {
+      ctx.blocks.push({ kind: "paragraph", text, boldOnly: isFullyBold(el) });
+    }
+    return;
+  }
+
+  if (tag === "FIGCAPTION") {
+    addCaptionParagraph(el, ctx);
+    return;
+  }
+
+  if (tag === "IMG") {
+    addImage(el, ctx);
+    return;
+  }
+
+  if (tag === "IFRAME" || tag === "VIDEO") {
+    if (isYoutube(el)) ctx.videoCount += 1;
+    return;
+  }
+
+  if (tag === "UL" || tag === "OL" || tag === "TABLE") {
+    ctx.blocks.push({ kind: "list", text: normalizeText(el.textContent) });
+    return;
+  }
+
+  if (tag === "BLOCKQUOTE") {
+    const text = normalizeText(el.textContent);
+    if (text) ctx.blocks.push({ kind: "paragraph", text });
+    return;
+  }
+
+  walk(el, ctx);
+}
+
+function walk(el: Element, ctx: CollectContext): void {
+  let buffer = "";
+
+  const flush = () => {
+    const text = normalizeText(buffer);
+    buffer = "";
+    if (!text || JUNK_PARAGRAPHS.has(text.toLowerCase())) return;
+    ctx.blocks.push({ kind: "paragraph", text });
+  };
+
+  for (const node of Array.from(el.childNodes)) {
+    if (node.nodeType === 3) {
+      buffer += node.textContent ?? "";
+      continue;
+    }
+    if (node.nodeType !== 1) continue;
+    const child = node as Element;
+    const tag = child.tagName.toUpperCase();
+
+    if (INLINE_TAGS.has(tag) && !hasBlockContent(child)) {
+      collectMedia(child, ctx);
+      buffer += ` ${inlineText(child)} `;
+      continue;
+    }
+
+    flush();
+    visitBlock(child, ctx);
+  }
+
+  flush();
 }
 
 export function parseArticle(raw: string): ParsedArticle {
